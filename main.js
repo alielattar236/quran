@@ -13705,8 +13705,11 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     const stream = response.body.pipeThrough(new DecompressionStream("gzip"));
     const text = await new Response(stream).text();
     const parsed = JSON.parse(text);
-    cache = parsed;
-    return parsed;
+    cache = {
+      sections: parsed.sections,
+      hadiths: parsed.hadiths.map(([n, sec, text2]) => ({ n, sec, text: text2 }))
+    };
+    return cache;
   }
   var MARKS2 = /[\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06ED\u0640]/g;
   var plain = (value) => value.replace(MARKS2, "").replace(/[\u0622\u0623\u0625\u0671]/g, "\u0627").replace(/\u0649/g, "\u064A").replace(/\u0629/g, "\u0647");
