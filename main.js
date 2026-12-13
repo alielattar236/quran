@@ -13246,6 +13246,29 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     }
     return count;
   }
+  function readWird() {
+    try {
+      const raw = localStorage.getItem(WIRD_KEY);
+      if (!raw) return null;
+      const parsed = JSON.parse(raw);
+      if (!parsed || typeof parsed !== "object") return null;
+      return {
+        mode: parsed.mode === "ayahs" ? "ayahs" : "pages",
+        pages: Number(parsed.pages) > 0 ? Number(parsed.pages) : DEFAULT_WIRD.pages,
+        ayahs: Number(parsed.ayahs) > 0 ? Number(parsed.ayahs) : DEFAULT_WIRD.ayahs,
+        cursor: parsed.cursor && Number(parsed.cursor.s) > 0 && Number(parsed.cursor.a) > 0 ? { s: Number(parsed.cursor.s), a: Number(parsed.cursor.a) } : { ...DEFAULT_WIRD.cursor },
+        done: Array.isArray(parsed.done) ? parsed.done.filter((day) => typeof day === "string").slice(-400) : []
+      };
+    } catch {
+      return null;
+    }
+  }
+  function writeWird(wird) {
+    try {
+      localStorage.setItem(WIRD_KEY, JSON.stringify(wird));
+    } catch {
+    }
+  }
 
   // src/App.tsx
   var import_jsx_runtime27 = __toESM(require_jsx_runtime());
@@ -13662,17 +13685,28 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     if (days <= 10) return `${arNum(days)} \u0623\u064A\u0627\u0645 \u0645\u062A\u062A\u0627\u0644\u064A\u0629`;
     return `${arNum(days)} \u064A\u0648\u0645 \u0645\u062A\u062A\u0627\u0644\u064A`;
   }
+  function useWird() {
+    const [wird, setWird] = (0, import_react30.useState)(() => readWird() ?? DEFAULT_WIRD);
+    (0, import_react30.useEffect)(() => {
+      const stored = readWird();
+      if (stored) setWird(stored);
+    }, []);
+    const save = (0, import_react30.useCallback)((next) => {
+      setWird(next);
+      writeWird(next);
+    }, []);
+    return [wird, save];
+  }
   function WirdCard() {
-    const [wird, setWird, saved] = yl(WIRD_KEY, DEFAULT_WIRD);
+    const [state, setWird] = useWird();
     const [editing, setEditing] = (0, import_react30.useState)(false);
-    const state = wird ?? DEFAULT_WIRD;
     const today = cairoDate();
     const portion = portionFor(state);
     const doneToday = state.done.includes(today);
     const streak = streakOf(state.done, today);
     const next = portionFor({ ...state, cursor: portion.next });
     const markDone = () => {
-      if (!saved.ready || doneToday) return;
+      if (doneToday) return;
       setWird({
         ...state,
         cursor: portion.next,
@@ -14011,7 +14045,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     const [fontSize, setFontSize, fontSaved] = yl("qg.font.v1", 26);
     const [bookmarks, setBookmarks, bookmarksSaved] = yl("qg.bookmarks.v1", []);
     const [lastRead, setLastRead, lastSaved] = yl("qg.last.v1", null);
-    const [wird] = yl(WIRD_KEY, DEFAULT_WIRD);
+    const [wird] = useWird();
     const [reciterId] = yl("qg.reciter.v1", DEFAULT_RECITER);
     const [ayahs, setAyahs] = (0, import_react30.useState)(() => cachedSurahText(surah.n));
     const [textError, setTextError] = (0, import_react30.useState)(false);
