@@ -13668,6 +13668,42 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       /* @__PURE__ */ (0, import_jsx_runtime29.jsx)("circle", { cx: "33.6", cy: "26.4", r: "2.2", fill: `url(#${id2}-gold)`, opacity: "0.8" })
     ] });
   }
+  function IconBukhari({ id: id2 = "i-buk" }) {
+    return /* @__PURE__ */ (0, import_jsx_runtime29.jsxs)("svg", { viewBox: VB, width: "40", height: "40", "aria-hidden": "true", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(Defs, { id: id2 }),
+      /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(Ground, { id: id2 }),
+      /* @__PURE__ */ (0, import_jsx_runtime29.jsx)("rect", { x: "13", y: "8", width: "22", height: "28", rx: "2.5", fill: `url(#${id2}-body)`, stroke: `url(#${id2}-gold)`, strokeWidth: "1.2" }),
+      /* @__PURE__ */ (0, import_jsx_runtime29.jsx)("rect", { x: "15.6", y: "11", width: "16.8", height: "22", rx: "1.4", fill: "none", stroke: `url(#${id2}-gold)`, strokeWidth: "0.9", opacity: "0.85" }),
+      /* @__PURE__ */ (0, import_jsx_runtime29.jsx)("path", { d: "M13 12.5h-3.2a1.6 1.6 0 0 0-1.6 1.6v19.8a1.6 1.6 0 0 0 1.6 1.6H13z", fill: `url(#${id2}-gold)`, opacity: "0.9" }),
+      /* @__PURE__ */ (0, import_jsx_runtime29.jsx)("path", { d: "M18 15.5h12M18 19h12M18 22.5h8", stroke: `url(#${id2}-ivory)`, strokeWidth: "1.1", strokeLinecap: "round", opacity: "0.75" }),
+      /* @__PURE__ */ (0, import_jsx_runtime29.jsx)("circle", { cx: "24", cy: "28.4", r: "2.6", fill: `url(#${id2}-gold)`, opacity: "0.95" })
+    ] });
+  }
+  function IconMuslim({ id: id2 = "i-mus" }) {
+    return /* @__PURE__ */ (0, import_jsx_runtime29.jsxs)("svg", { viewBox: VB, width: "40", height: "40", "aria-hidden": "true", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(Defs, { id: id2 }),
+      /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(Ground, { id: id2 }),
+      /* @__PURE__ */ (0, import_jsx_runtime29.jsx)("path", { d: "M24 11.5c-4.2-2.4-9.4-3.2-15.4-3v20.6c6-.2 11.2.6 15.4 3z", fill: `url(#${id2}-body)`, stroke: `url(#${id2}-gold)`, strokeWidth: "1" }),
+      /* @__PURE__ */ (0, import_jsx_runtime29.jsx)("path", { d: "M24 11.5c4.2-2.4 9.4-3.2 15.4-3v20.6c-6-.2-11.2.6-15.4 3z", fill: `url(#${id2}-body)`, stroke: `url(#${id2}-gold)`, strokeWidth: "1" }),
+      /* @__PURE__ */ (0, import_jsx_runtime29.jsx)("path", { d: "M11 11.4c5-.2 9.2.5 12.4 2.6v16.4c-3.2-2.1-7.4-2.8-12.4-2.6z", fill: `url(#${id2}-ivory)` }),
+      /* @__PURE__ */ (0, import_jsx_runtime29.jsx)("path", { d: "M37 11.4c-5-.2-9.2.5-12.4 2.6v16.4c3.2-2.1 7.4-2.8 12.4-2.6z", fill: `url(#${id2}-ivory)` }),
+      /* @__PURE__ */ (0, import_jsx_runtime29.jsx)("path", { d: "M24 14v16.4", stroke: `url(#${id2}-gold)`, strokeWidth: "1.1" }),
+      /* @__PURE__ */ (0, import_jsx_runtime29.jsx)("path", { d: "M30.5 7.2c1.6 1.2 2.6 2.6 2.6 4.2h-5.2c0-1.6 1-3 2.6-4.2z", fill: `url(#${id2}-gold)`, opacity: "0.9" }),
+      /* @__PURE__ */ (0, import_jsx_runtime29.jsx)("path", { d: "M13.5 15.5c2.6 0 4.9.3 6.7 1M13.5 18.6c2.6 0 4.9.3 6.7 1M34.5 15.5c-2.6 0-4.9.3-6.7 1", stroke: "#b9ab8c", strokeWidth: "0.8", strokeLinecap: "round" })
+    ] });
+  }
+  function IconTirmidhi({ id: id2 = "i-tir" }) {
+    return /* @__PURE__ */ (0, import_jsx_runtime29.jsxs)("svg", { viewBox: VB, width: "40", height: "40", "aria-hidden": "true", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(Defs, { id: id2 }),
+      /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(Ground, { id: id2 }),
+      /* @__PURE__ */ (0, import_jsx_runtime29.jsx)("rect", { x: "9", y: "26", width: "28", height: "8", rx: "2", fill: `url(#${id2}-body)`, stroke: `url(#${id2}-gold)`, strokeWidth: "1.1" }),
+      /* @__PURE__ */ (0, import_jsx_runtime29.jsx)("rect", { x: "11.5", y: "19.5", width: "23", height: "7", rx: "2", fill: `url(#${id2}-body)`, stroke: `url(#${id2}-gold)`, strokeWidth: "1.1" }),
+      /* @__PURE__ */ (0, import_jsx_runtime29.jsx)("rect", { x: "14", y: "12.5", width: "18", height: "7.5", rx: "2", fill: `url(#${id2}-body)`, stroke: `url(#${id2}-gold)`, strokeWidth: "1.1" }),
+      /* @__PURE__ */ (0, import_jsx_runtime29.jsx)("path", { d: "M9.8 30h26.4M12.3 23h21.4M14.8 16h16.4", stroke: `url(#${id2}-ivory)`, strokeWidth: "0.9", opacity: "0.55" }),
+      /* @__PURE__ */ (0, import_jsx_runtime29.jsx)("path", { d: "M34.4 8.2l3.4 3.4-9.2 9.2-4.4 1 1-4.4z", fill: `url(#${id2}-gold)` }),
+      /* @__PURE__ */ (0, import_jsx_runtime29.jsx)("path", { d: "M34.4 8.2l1.4-1.4a1.3 1.3 0 0 1 1.9 0l1.5 1.5a1.3 1.3 0 0 1 0 1.9l-1.4 1.4z", fill: `url(#${id2}-ivory)` })
+    ] });
+  }
   var TILE_ART = {
     mushaf: IconMushaf,
     beads: IconBeads,
@@ -13676,20 +13712,20 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     phones: IconHeadphones,
     mark: IconBookmark,
     wird: IconWird,
-    palette: IconPalette
+    palette: IconPalette,
+    bukhari: IconBukhari,
+    muslim: IconMuslim,
+    tirmidhi: IconTirmidhi
   };
 
-  // src/Bukhari.tsx
+  // src/Collection.tsx
   var import_react33 = __toESM(require_react());
 
-  // src/bukhari-data.ts
-  var BUKHARI_FILE = "bukhari.json.gz";
-  var BUKHARI_COUNT = 7580;
-  var BUKHARI_SKIPPED = [5710, 5711, 5712, 5774, 5775, 6074, 6075, 6174, 6175];
-  var cache = null;
-  async function bukhariSize() {
+  // src/collection-data.ts
+  var cache = /* @__PURE__ */ new Map();
+  async function collectionSize(file) {
     try {
-      const response = await fetch(BUKHARI_FILE, { method: "HEAD" });
+      const response = await fetch(file, { method: "HEAD" });
       if (!response.ok) return null;
       const length = response.headers.get("content-length");
       return length ? Number(length) : null;
@@ -13697,28 +13733,30 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       return null;
     }
   }
-  async function loadBukhari() {
-    if (cache) return cache;
-    const response = await fetch(BUKHARI_FILE);
+  async function loadCollection(collection) {
+    const hit = cache.get(collection.file);
+    if (hit) return hit;
+    const response = await fetch(collection.file);
     if (!response.ok) throw new Error("unavailable");
     if (!response.body || typeof DecompressionStream === "undefined") throw new Error("unsupported");
     const stream = response.body.pipeThrough(new DecompressionStream("gzip"));
     const text = await new Response(stream).text();
     const parsed = JSON.parse(text);
-    cache = {
+    const data2 = {
       sections: parsed.sections,
       hadiths: parsed.hadiths.map(([n, sec, text2]) => ({ n, sec, text: text2 }))
     };
-    return cache;
+    cache.set(collection.file, data2);
+    return data2;
   }
   var MARKS2 = /[\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06ED\u0640]/g;
   var plain = (value) => value.replace(MARKS2, "").replace(/[\u0622\u0623\u0625\u0671]/g, "\u0627").replace(/\u0649/g, "\u064A").replace(/\u0629/g, "\u0647");
 
-  // src/Bukhari.tsx
+  // src/Collection.tsx
   var import_jsx_runtime30 = __toESM(require_jsx_runtime());
   var megabytes2 = (bytes) => `${arNum((bytes / 1048576).toFixed(1))} \u0645\u064A\u062C\u0627`;
   var PAGE = 40;
-  function Bukhari() {
+  function CollectionScreen({ collection }) {
     const [size, setSize] = (0, import_react33.useState)(null);
     const [state, setState] = (0, import_react33.useState)("idle");
     const [data2, setData] = (0, import_react33.useState)(null);
@@ -13727,25 +13765,22 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     const [shown, setShown] = (0, import_react33.useState)(PAGE);
     (0, import_react33.useEffect)(() => {
       let alive = true;
-      bukhariSize().then((bytes) => alive && setSize(bytes));
+      collectionSize(collection.file).then((bytes) => alive && setSize(bytes));
       return () => {
         alive = false;
       };
-    }, []);
+    }, [collection.file]);
     const start = async () => {
       setState("loading");
       try {
-        const loaded = await loadBukhari();
+        const loaded = await loadCollection(collection);
         setData(loaded);
         setState("ready");
       } catch {
         setState("error");
       }
     };
-    const index = (0, import_react33.useMemo)(() => {
-      if (!data2) return [];
-      return data2.hadiths.map((item) => ({ item, hay: plain(item.text) }));
-    }, [data2]);
+    const index = (0, import_react33.useMemo)(() => data2 ? data2.hadiths.map((item) => ({ item, hay: plain(item.text) })) : [], [data2]);
     const results = (0, import_react33.useMemo)(() => {
       if (!index.length) return [];
       const needle = plain(query.trim());
@@ -13755,29 +13790,33 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     if (state !== "ready" || !data2) {
       return /* @__PURE__ */ (0, import_jsx_runtime30.jsxs)("div", { className: "qg-view", children: [
         /* @__PURE__ */ (0, import_jsx_runtime30.jsxs)("div", { className: "qg-hero", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime30.jsx)("h1", { className: "qg-h1", children: "\u0635\u062D\u064A\u062D \u0627\u0644\u0628\u062E\u0627\u0631\u064A" }),
-          /* @__PURE__ */ (0, import_jsx_runtime30.jsx)("p", { className: "qg-hero-sub", children: "\u0627\u0644\u0646\u0635 \u0643\u0627\u0645\u0644 \u0628\u0627\u0644\u062A\u0631\u0642\u064A\u0645 \u0627\u0644\u0645\u062A\u0639\u0627\u0631\u0641 \u0639\u0644\u064A\u0647" }),
+          /* @__PURE__ */ (0, import_jsx_runtime30.jsx)("h1", { className: "qg-h1", children: collection.title }),
+          /* @__PURE__ */ (0, import_jsx_runtime30.jsx)("p", { className: "qg-hero-sub", children: collection.sub }),
           /* @__PURE__ */ (0, import_jsx_runtime30.jsx)(Ornament3, {})
         ] }),
         /* @__PURE__ */ (0, import_jsx_runtime30.jsxs)("div", { className: "qg-qibla-card", children: [
           /* @__PURE__ */ (0, import_jsx_runtime30.jsxs)("p", { className: "qg-qibla-lead", children: [
-            arNum(BUKHARI_COUNT),
+            arNum(collection.count),
             " \u062D\u062F\u064A\u062B \xB7 ",
-            arNum(Object.keys(data2?.sections ?? {}).length || 97),
+            arNum(collection.books),
             " \u0643\u062A\u0627\u0628"
           ] }),
           /* @__PURE__ */ (0, import_jsx_runtime30.jsx)("p", { className: "qg-note qg-note-center", children: size ? `\u062D\u062C\u0645 \u0627\u0644\u062A\u0646\u0632\u064A\u0644 ${megabytes2(size)}\u060C \u0648\u0628\u0639\u062F\u0647\u0627 \u064A\u0642\u0631\u0623 \u0645\u0646 \u063A\u064A\u0631 \u0646\u062A.` : "\u0627\u0644\u062A\u0646\u0632\u064A\u0644 \u0628\u064A\u062A\u0645 \u0645\u0631\u0629 \u0648\u0627\u062D\u062F\u0629\u060C \u0648\u0628\u0639\u062F\u0647\u0627 \u064A\u0642\u0631\u0623 \u0645\u0646 \u063A\u064A\u0631 \u0646\u062A." }),
           /* @__PURE__ */ (0, import_jsx_runtime30.jsx)("button", { type: "button", className: "qg-qibla-cta", onClick: start, disabled: state === "loading", children: state === "loading" ? "\u0628\u064A\u0646\u0632\u0644\u2026" : "\u0646\u0632\u0651\u0644 \u0648\u0627\u0641\u062A\u062D" }),
           state === "error" ? /* @__PURE__ */ (0, import_jsx_runtime30.jsx)("p", { className: "qg-note qg-note-center", children: "\u0627\u0644\u062A\u0646\u0632\u064A\u0644 \u0645\u0634 \u0631\u0627\u0636\u064A \u064A\u0634\u062A\u063A\u0644. \u062C\u0631\u0651\u0628 \u062A\u0627\u0646\u064A \u0644\u0645\u0627 \u0627\u0644\u0627\u062A\u0635\u0627\u0644 \u064A\u0631\u062C\u0639." }) : null,
-          /* @__PURE__ */ (0, import_jsx_runtime30.jsx)("p", { className: "qg-note qg-note-center", children: "\u0627\u0644\u0646\u0635 \u0648\u0627\u0644\u062A\u0631\u0642\u064A\u0645: \u0635\u062D\u064A\u062D \u0627\u0644\u0628\u062E\u0627\u0631\u064A \u0628\u062A\u0631\u0642\u064A\u0645 sunnah.com. \u062A\u0633\u0639 \u062A\u0631\u062C\u0645\u0627\u062A \u0641\u064A \u062F\u064A \u0627\u0644\u0646\u0633\u062E\u0629 \u0628\u062F\u0648\u0646 \u0646\u0635\u060C \u0641\u0627\u0644\u0645\u062C\u0645\u0648\u0639 \u0667\u066C\u0665\u0668\u0660 \u062D\u062F\u064A\u062B." })
+          /* @__PURE__ */ (0, import_jsx_runtime30.jsxs)("p", { className: "qg-note qg-note-center", children: [
+            collection.source,
+            ". ",
+            collection.gapNote
+          ] })
         ] })
       ] });
     }
     return /* @__PURE__ */ (0, import_jsx_runtime30.jsxs)("div", { className: "qg-view", children: [
       /* @__PURE__ */ (0, import_jsx_runtime30.jsxs)("div", { className: "qg-hero", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime30.jsx)("h1", { className: "qg-h1", children: "\u0635\u062D\u064A\u062D \u0627\u0644\u0628\u062E\u0627\u0631\u064A" }),
+        /* @__PURE__ */ (0, import_jsx_runtime30.jsx)("h1", { className: "qg-h1", children: collection.title }),
         /* @__PURE__ */ (0, import_jsx_runtime30.jsxs)("p", { className: "qg-hero-sub", children: [
-          arNum(BUKHARI_COUNT),
+          arNum(collection.count),
           " \u062D\u062F\u064A\u062B \xB7 ",
           arNum(Object.keys(data2.sections).length),
           " \u0643\u062A\u0627\u0628"
@@ -13795,8 +13834,8 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
             type: "text",
             value: query,
             onChange: (event) => setQuery(event.target.value),
-            placeholder: "\u0627\u0628\u062D\u062B \u0641\u064A \u0646\u0635 \u0627\u0644\u0628\u062E\u0627\u0631\u064A",
-            "aria-label": "\u0627\u0628\u062D\u062B \u0641\u064A \u0635\u062D\u064A\u062D \u0627\u0644\u0628\u062E\u0627\u0631\u064A"
+            placeholder: `\u0627\u0628\u062D\u062B \u0641\u064A ${collection.title}`,
+            "aria-label": `\u0627\u0628\u062D\u062B \u0641\u064A ${collection.title}`
           }
         )
       ] }),
@@ -13820,7 +13859,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       /* @__PURE__ */ (0, import_jsx_runtime30.jsxs)("p", { className: "qg-note qg-note-center", children: [
         arNum(results.length),
         " \u0645\u0646 ",
-        arNum(BUKHARI_COUNT),
+        arNum(collection.count),
         " \u062D\u062F\u064A\u062B"
       ] }),
       /* @__PURE__ */ (0, import_jsx_runtime30.jsx)("div", { className: "qg-hadiths", children: results.map((item) => /* @__PURE__ */ (0, import_jsx_runtime30.jsxs)("article", { className: "qg-hadith", children: [
@@ -13829,9 +13868,9 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       ] }, String(item.n))) }),
       results.length >= shown ? /* @__PURE__ */ (0, import_jsx_runtime30.jsx)("button", { type: "button", className: "qg-qibla-ghost", onClick: () => setShown((value) => value + PAGE), children: "\u0639\u0631\u0636 \u0627\u0644\u0645\u0632\u064A\u062F" }) : null,
       /* @__PURE__ */ (0, import_jsx_runtime30.jsxs)("p", { className: "qg-note qg-note-center", children: [
-        "\u0627\u0644\u0646\u0635 \u0648\u0627\u0644\u062A\u0631\u0642\u064A\u0645: \u0635\u062D\u064A\u062D \u0627\u0644\u0628\u062E\u0627\u0631\u064A \u0628\u062A\u0631\u0642\u064A\u0645 sunnah.com. \u062A\u0633\u0639 \u062A\u0631\u062C\u0645\u0627\u062A \u0641\u064A \u062F\u064A \u0627\u0644\u0646\u0633\u062E\u0629 \u0628\u062F\u0648\u0646 \u0646\u0635 (",
-        BUKHARI_SKIPPED.slice(0, 3).map((n) => arNum(n)).join("\u060C "),
-        "\u2026)\u060C \u0641\u0627\u0644\u0645\u062C\u0645\u0648\u0639 \u0667\u066C\u0665\u0668\u0660 \u062D\u062F\u064A\u062B."
+        collection.source,
+        ". ",
+        collection.gapNote
       ] })
     ] });
   }
@@ -13843,6 +13882,41 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       /* @__PURE__ */ (0, import_jsx_runtime30.jsx)("path", { d: "M76 6h44", stroke: "currentColor", strokeWidth: "1" })
     ] });
   }
+
+  // src/collections.ts
+  var COLLECTIONS = {
+    bukhari: {
+      id: "bukhari",
+      file: "bukhari.json.gz",
+      title: "\u0635\u062D\u064A\u062D \u0627\u0644\u0628\u062E\u0627\u0631\u064A",
+      sub: "\u0627\u0644\u0646\u0635 \u0643\u0627\u0645\u0644 \u0628\u0627\u0644\u062A\u0631\u0642\u064A\u0645 \u0627\u0644\u0645\u062A\u0639\u0627\u0631\u0641 \u0639\u0644\u064A\u0647",
+      source: "\u0627\u0644\u0646\u0635 \u0648\u0627\u0644\u062A\u0631\u0642\u064A\u0645: \u0635\u062D\u064A\u062D \u0627\u0644\u0628\u062E\u0627\u0631\u064A \u0628\u062A\u0631\u0642\u064A\u0645 sunnah.com",
+      count: 7580,
+      books: 97,
+      gapNote: "\u0627\u0644\u062A\u0631\u0642\u064A\u0645 \u0632\u064A \u0627\u0644\u0645\u0631\u062C\u0639 \u0628\u0627\u0644\u0638\u0628\u0637."
+    },
+    muslim: {
+      id: "muslim",
+      file: "muslim.json.gz",
+      title: "\u0635\u062D\u064A\u062D \u0645\u0633\u0644\u0645",
+      sub: "\u0627\u0644\u0646\u0635 \u0643\u0627\u0645\u0644 \u0628\u0627\u0644\u062A\u0631\u0642\u064A\u0645 \u0627\u0644\u0645\u062A\u0639\u0627\u0631\u0641 \u0639\u0644\u064A\u0647",
+      source: "\u0627\u0644\u0646\u0635 \u0648\u0627\u0644\u062A\u0631\u0642\u064A\u0645: \u0635\u062D\u064A\u062D \u0645\u0633\u0644\u0645 \u0628\u062A\u0631\u0642\u064A\u0645 sunnah.com",
+      count: 7360,
+      books: 56,
+      gapNote: "\u0627\u0644\u062A\u0631\u0642\u064A\u0645 \u0632\u064A \u0627\u0644\u0645\u0631\u062C\u0639 \u0628\u0627\u0644\u0638\u0628\u0637."
+    },
+    tirmidhi: {
+      id: "tirmidhi",
+      file: "tirmidhi.json.gz",
+      title: "\u0633\u0646\u0646 \u0627\u0644\u062A\u0631\u0645\u0630\u064A",
+      sub: "\u0627\u0644\u0646\u0635 \u0643\u0627\u0645\u0644 \u0628\u0627\u0644\u062A\u0631\u0642\u064A\u0645 \u0627\u0644\u0645\u062A\u0639\u0627\u0631\u0641 \u0639\u0644\u064A\u0647",
+      source: "\u0627\u0644\u0646\u0635 \u0648\u0627\u0644\u062A\u0631\u0642\u064A\u0645: \u0633\u0646\u0646 \u0627\u0644\u062A\u0631\u0645\u0630\u064A \u0628\u062A\u0631\u0642\u064A\u0645 sunnah.com",
+      count: 3924,
+      books: 49,
+      gapNote: "\u0627\u0644\u062A\u0631\u0642\u064A\u0645 \u0632\u064A \u0627\u0644\u0645\u0631\u062C\u0639 \u0628\u0627\u0644\u0638\u0628\u0637."
+    }
+  };
+  var COLLECTION_LIST = [COLLECTIONS.bukhari, COLLECTIONS.muslim, COLLECTIONS.tirmidhi];
 
   // src/theme.ts
   var BGS = [
@@ -14580,7 +14654,9 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     { to: "/", label: "\u0627\u0644\u0645\u0635\u062D\u0641", icon: "mushaf" },
     { to: "/wird", label: "\u0648\u0631\u062F \u0627\u0644\u064A\u0648\u0645", icon: "wird" },
     { to: "/adhkar", label: "\u0627\u0644\u0623\u0630\u0643\u0627\u0631", icon: "beads" },
-    { to: "/bukhari", label: "\u0627\u0644\u0628\u062E\u0627\u0631\u064A", icon: "mark" },
+    { to: "/bukhari", label: "\u0627\u0644\u0628\u062E\u0627\u0631\u064A", icon: "bukhari" },
+    { to: "/muslim", label: "\u0645\u0633\u0644\u0645", icon: "muslim" },
+    { to: "/tirmidhi", label: "\u0627\u0644\u062A\u0631\u0645\u0630\u064A", icon: "tirmidhi" },
     { to: "/prayer", label: "\u0645\u0648\u0627\u0642\u064A\u062A \u0627\u0644\u0635\u0644\u0627\u0629", icon: "clock" },
     { to: "/qibla", label: "\u0627\u0644\u0642\u0628\u0644\u0629", icon: "compass" },
     { to: "/listen", label: "\u0627\u0644\u0627\u0633\u062A\u0645\u0627\u0639", icon: "phones" },
@@ -15312,7 +15388,9 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     if (segments[0] === "qibla") return /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(Qibla, {});
     if (segments[0] === "prayer") return /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(Prayer, {});
     if (segments[0] === "wird") return /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(WirdPage, {});
-    if (segments[0] === "bukhari") return /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(Bukhari, {});
+    if (segments[0] === "bukhari") return /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(CollectionScreen, { collection: COLLECTIONS.bukhari });
+    if (segments[0] === "muslim") return /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(CollectionScreen, { collection: COLLECTIONS.muslim });
+    if (segments[0] === "tirmidhi") return /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(CollectionScreen, { collection: COLLECTIONS.tirmidhi });
     if (segments[0] === "appearance") return /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(Appearance, { bg, accent, onBg, onAccent });
     return /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(Home, {});
   }
