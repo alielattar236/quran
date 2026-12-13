@@ -13758,6 +13758,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
   var PAGE = 40;
   function CollectionScreen({ collection }) {
     const [size, setSize] = (0, import_react33.useState)(null);
+    const [checked, setChecked] = (0, import_react33.useState)(false);
     const [state, setState] = (0, import_react33.useState)("idle");
     const [data2, setData] = (0, import_react33.useState)(null);
     const [query, setQuery] = (0, import_react33.useState)("");
@@ -13765,7 +13766,11 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     const [shown, setShown] = (0, import_react33.useState)(PAGE);
     (0, import_react33.useEffect)(() => {
       let alive = true;
-      collectionSize(collection.file).then((bytes) => alive && setSize(bytes));
+      collectionSize(collection.file).then((bytes) => {
+        if (!alive) return;
+        setSize(bytes);
+        setChecked(true);
+      });
       return () => {
         alive = false;
       };
@@ -13801,8 +13806,11 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
             arNum(collection.books),
             " \u0643\u062A\u0627\u0628"
           ] }),
-          /* @__PURE__ */ (0, import_jsx_runtime30.jsx)("p", { className: "qg-note qg-note-center", children: size ? `\u062D\u062C\u0645 \u0627\u0644\u062A\u0646\u0632\u064A\u0644 ${megabytes2(size)}\u060C \u0648\u0628\u0639\u062F\u0647\u0627 \u064A\u0642\u0631\u0623 \u0645\u0646 \u063A\u064A\u0631 \u0646\u062A.` : "\u0627\u0644\u062A\u0646\u0632\u064A\u0644 \u0628\u064A\u062A\u0645 \u0645\u0631\u0629 \u0648\u0627\u062D\u062F\u0629\u060C \u0648\u0628\u0639\u062F\u0647\u0627 \u064A\u0642\u0631\u0623 \u0645\u0646 \u063A\u064A\u0631 \u0646\u062A." }),
-          /* @__PURE__ */ (0, import_jsx_runtime30.jsx)("button", { type: "button", className: "qg-qibla-cta", onClick: start, disabled: state === "loading", children: state === "loading" ? "\u0628\u064A\u0646\u0632\u0644\u2026" : "\u0646\u0632\u0651\u0644 \u0648\u0627\u0641\u062A\u062D" }),
+          size ? /* @__PURE__ */ (0, import_jsx_runtime30.jsx)("p", { className: "qg-note qg-note-center", children: `\u062D\u062C\u0645 \u0627\u0644\u062A\u0646\u0632\u064A\u0644 ${megabytes2(size)}\u060C \u0648\u0628\u0639\u062F\u0647\u0627 \u064A\u0642\u0631\u0623 \u0645\u0646 \u063A\u064A\u0631 \u0646\u062A.` }) : null,
+          checked && size === null ? /* @__PURE__ */ (0, import_jsx_runtime30.jsxs)(import_jsx_runtime30.Fragment, { children: [
+            /* @__PURE__ */ (0, import_jsx_runtime30.jsx)("p", { className: "qg-note qg-note-center", children: "\u0627\u0644\u0645\u062C\u0645\u0648\u0639\u0629 \u062F\u064A \u0628\u062A\u062A\u0641\u062A\u062D \u0645\u0646 \u0646\u0633\u062E\u0629 GitHub\u060C \u0644\u0623\u0646 \u0627\u0644\u0635\u0641\u062D\u0629 \u0627\u0644\u0645\u0633\u062A\u0636\u0627\u0641\u0629 \u0645\u0634 \u0628\u062A\u0642\u062F\u0651\u0645 \u0645\u0644\u0641 \u0627\u0644\u062A\u0646\u0632\u064A\u0644." }),
+            /* @__PURE__ */ (0, import_jsx_runtime30.jsx)("a", { className: "qg-qibla-cta", href: "https://alielattar236.github.io/quran/", target: "_blank", rel: "noreferrer", children: "\u0627\u0641\u062A\u062D \u0645\u0646 \u0644\u064A\u0646\u0643 GitHub" })
+          ] }) : /* @__PURE__ */ (0, import_jsx_runtime30.jsx)("button", { type: "button", className: "qg-qibla-cta", onClick: start, disabled: state === "loading" || !size, children: state === "loading" ? "\u0628\u064A\u0646\u0632\u0644\u2026" : "\u0646\u0632\u0651\u0644 \u0648\u0627\u0641\u062A\u062D" }),
           state === "error" ? /* @__PURE__ */ (0, import_jsx_runtime30.jsx)("p", { className: "qg-note qg-note-center", children: "\u0627\u0644\u062A\u0646\u0632\u064A\u0644 \u0645\u0634 \u0631\u0627\u0636\u064A \u064A\u0634\u062A\u063A\u0644. \u062C\u0631\u0651\u0628 \u062A\u0627\u0646\u064A \u0644\u0645\u0627 \u0627\u0644\u0627\u062A\u0635\u0627\u0644 \u064A\u0631\u062C\u0639." }) : null,
           /* @__PURE__ */ (0, import_jsx_runtime30.jsxs)("p", { className: "qg-note qg-note-center", children: [
             collection.source,
