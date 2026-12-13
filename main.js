@@ -12529,50 +12529,6 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
   // src/data/surahs.json
   var surahs_default = [{ n: 1, name: "\u0627\u0644\u0641\u0627\u062A\u062D\u0629", type: "\u0645\u0643\u064A\u0629", ayahCount: 7 }, { n: 2, name: "\u0627\u0644\u0628\u0642\u0631\u0629", type: "\u0645\u062F\u0646\u064A\u0629", ayahCount: 286 }, { n: 3, name: "\u0622\u0644 \u0639\u0645\u0631\u0627\u0646", type: "\u0645\u062F\u0646\u064A\u0629", ayahCount: 200 }, { n: 4, name: "\u0627\u0644\u0646\u0633\u0627\u0621", type: "\u0645\u062F\u0646\u064A\u0629", ayahCount: 176 }, { n: 5, name: "\u0627\u0644\u0645\u0627\u0626\u062F\u0629", type: "\u0645\u062F\u0646\u064A\u0629", ayahCount: 120 }, { n: 6, name: "\u0627\u0644\u0623\u0646\u0639\u0627\u0645", type: "\u0645\u0643\u064A\u0629", ayahCount: 165 }, { n: 7, name: "\u0627\u0644\u0623\u0639\u0631\u0627\u0641", type: "\u0645\u0643\u064A\u0629", ayahCount: 206 }, { n: 8, name: "\u0627\u0644\u0623\u0646\u0641\u0627\u0644", type: "\u0645\u062F\u0646\u064A\u0629", ayahCount: 75 }, { n: 9, name: "\u0627\u0644\u062A\u0648\u0628\u0629", type: "\u0645\u062F\u0646\u064A\u0629", ayahCount: 129 }, { n: 10, name: "\u064A\u0648\u0646\u0633", type: "\u0645\u0643\u064A\u0629", ayahCount: 109 }, { n: 11, name: "\u0647\u0648\u062F", type: "\u0645\u0643\u064A\u0629", ayahCount: 123 }, { n: 12, name: "\u064A\u0648\u0633\u0641", type: "\u0645\u0643\u064A\u0629", ayahCount: 111 }, { n: 13, name: "\u0627\u0644\u0631\u0639\u062F", type: "\u0645\u062F\u0646\u064A\u0629", ayahCount: 43 }, { n: 14, name: "\u0625\u0628\u0631\u0627\u0647\u064A\u0645", type: "\u0645\u0643\u064A\u0629", ayahCount: 52 }, { n: 15, name: "\u0627\u0644\u062D\u062C\u0631", type: "\u0645\u0643\u064A\u0629", ayahCount: 99 }, { n: 16, name: "\u0627\u0644\u0646\u062D\u0644", type: "\u0645\u0643\u064A\u0629", ayahCount: 128 }, { n: 17, name: "\u0627\u0644\u0625\u0633\u0631\u0627\u0621", type: "\u0645\u0643\u064A\u0629", ayahCount: 111 }, { n: 18, name: "\u0627\u0644\u0643\u0647\u0641", type: "\u0645\u0643\u064A\u0629", ayahCount: 110 }, { n: 19, name: "\u0645\u0631\u064A\u0645", type: "\u0645\u0643\u064A\u0629", ayahCount: 98 }, { n: 20, name: "\u0637\u0647", type: "\u0645\u0643\u064A\u0629", ayahCount: 135 }, { n: 21, name: "\u0627\u0644\u0623\u0646\u0628\u064A\u0627\u0621", type: "\u0645\u0643\u064A\u0629", ayahCount: 112 }, { n: 22, name: "\u0627\u0644\u062D\u062C", type: "\u0645\u062F\u0646\u064A\u0629", ayahCount: 78 }, { n: 23, name: "\u0627\u0644\u0645\u0624\u0645\u0646\u0648\u0646", type: "\u0645\u0643\u064A\u0629", ayahCount: 118 }, { n: 24, name: "\u0627\u0644\u0646\u0648\u0631", type: "\u0645\u062F\u0646\u064A\u0629", ayahCount: 64 }, { n: 25, name: "\u0627\u0644\u0641\u0631\u0642\u0627\u0646", type: "\u0645\u0643\u064A\u0629", ayahCount: 77 }, { n: 26, name: "\u0627\u0644\u0634\u0639\u0631\u0627\u0621", type: "\u0645\u0643\u064A\u0629", ayahCount: 227 }, { n: 27, name: "\u0627\u0644\u0646\u0645\u0644", type: "\u0645\u0643\u064A\u0629", ayahCount: 93 }, { n: 28, name: "\u0627\u0644\u0642\u0635\u0635", type: "\u0645\u0643\u064A\u0629", ayahCount: 88 }, { n: 29, name: "\u0627\u0644\u0639\u0646\u0643\u0628\u0648\u062A", type: "\u0645\u0643\u064A\u0629", ayahCount: 69 }, { n: 30, name: "\u0627\u0644\u0631\u0648\u0645", type: "\u0645\u0643\u064A\u0629", ayahCount: 60 }, { n: 31, name: "\u0644\u0642\u0645\u0627\u0646", type: "\u0645\u0643\u064A\u0629", ayahCount: 34 }, { n: 32, name: "\u0627\u0644\u0633\u062C\u062F\u0629", type: "\u0645\u0643\u064A\u0629", ayahCount: 30 }, { n: 33, name: "\u0627\u0644\u0623\u062D\u0632\u0627\u0628", type: "\u0645\u062F\u0646\u064A\u0629", ayahCount: 73 }, { n: 34, name: "\u0633\u0628\u0623", type: "\u0645\u0643\u064A\u0629", ayahCount: 54 }, { n: 35, name: "\u0641\u0627\u0637\u0631", type: "\u0645\u0643\u064A\u0629", ayahCount: 45 }, { n: 36, name: "\u064A\u0633", type: "\u0645\u0643\u064A\u0629", ayahCount: 83 }, { n: 37, name: "\u0627\u0644\u0635\u0627\u0641\u0627\u062A", type: "\u0645\u0643\u064A\u0629", ayahCount: 182 }, { n: 38, name: "\u0635", type: "\u0645\u0643\u064A\u0629", ayahCount: 88 }, { n: 39, name: "\u0627\u0644\u0632\u0645\u0631", type: "\u0645\u0643\u064A\u0629", ayahCount: 75 }, { n: 40, name: "\u063A\u0627\u0641\u0631", type: "\u0645\u0643\u064A\u0629", ayahCount: 85 }, { n: 41, name: "\u0641\u0635\u0644\u062A", type: "\u0645\u0643\u064A\u0629", ayahCount: 54 }, { n: 42, name: "\u0627\u0644\u0634\u0648\u0631\u0649", type: "\u0645\u0643\u064A\u0629", ayahCount: 53 }, { n: 43, name: "\u0627\u0644\u0632\u062E\u0631\u0641", type: "\u0645\u0643\u064A\u0629", ayahCount: 89 }, { n: 44, name: "\u0627\u0644\u062F\u062E\u0627\u0646", type: "\u0645\u0643\u064A\u0629", ayahCount: 59 }, { n: 45, name: "\u0627\u0644\u062C\u0627\u062B\u064A\u0629", type: "\u0645\u0643\u064A\u0629", ayahCount: 37 }, { n: 46, name: "\u0627\u0644\u0623\u062D\u0642\u0627\u0641", type: "\u0645\u0643\u064A\u0629", ayahCount: 35 }, { n: 47, name: "\u0645\u062D\u0645\u062F", type: "\u0645\u062F\u0646\u064A\u0629", ayahCount: 38 }, { n: 48, name: "\u0627\u0644\u0641\u062A\u062D", type: "\u0645\u062F\u0646\u064A\u0629", ayahCount: 29 }, { n: 49, name: "\u0627\u0644\u062D\u062C\u0631\u0627\u062A", type: "\u0645\u062F\u0646\u064A\u0629", ayahCount: 18 }, { n: 50, name: "\u0642", type: "\u0645\u0643\u064A\u0629", ayahCount: 45 }, { n: 51, name: "\u0627\u0644\u0630\u0627\u0631\u064A\u0627\u062A", type: "\u0645\u0643\u064A\u0629", ayahCount: 60 }, { n: 52, name: "\u0627\u0644\u0637\u0648\u0631", type: "\u0645\u0643\u064A\u0629", ayahCount: 49 }, { n: 53, name: "\u0627\u0644\u0646\u062C\u0645", type: "\u0645\u0643\u064A\u0629", ayahCount: 62 }, { n: 54, name: "\u0627\u0644\u0642\u0645\u0631", type: "\u0645\u0643\u064A\u0629", ayahCount: 55 }, { n: 55, name: "\u0627\u0644\u0631\u062D\u0645\u0646", type: "\u0645\u062F\u0646\u064A\u0629", ayahCount: 78 }, { n: 56, name: "\u0627\u0644\u0648\u0627\u0642\u0639\u0629", type: "\u0645\u0643\u064A\u0629", ayahCount: 96 }, { n: 57, name: "\u0627\u0644\u062D\u062F\u064A\u062F", type: "\u0645\u062F\u0646\u064A\u0629", ayahCount: 29 }, { n: 58, name: "\u0627\u0644\u0645\u062C\u0627\u062F\u0644\u0629", type: "\u0645\u062F\u0646\u064A\u0629", ayahCount: 22 }, { n: 59, name: "\u0627\u0644\u062D\u0634\u0631", type: "\u0645\u062F\u0646\u064A\u0629", ayahCount: 24 }, { n: 60, name: "\u0627\u0644\u0645\u0645\u062A\u062D\u0646\u0629", type: "\u0645\u062F\u0646\u064A\u0629", ayahCount: 13 }, { n: 61, name: "\u0627\u0644\u0635\u0641", type: "\u0645\u062F\u0646\u064A\u0629", ayahCount: 14 }, { n: 62, name: "\u0627\u0644\u062C\u0645\u0639\u0629", type: "\u0645\u062F\u0646\u064A\u0629", ayahCount: 11 }, { n: 63, name: "\u0627\u0644\u0645\u0646\u0627\u0641\u0642\u0648\u0646", type: "\u0645\u062F\u0646\u064A\u0629", ayahCount: 11 }, { n: 64, name: "\u0627\u0644\u062A\u063A\u0627\u0628\u0646", type: "\u0645\u062F\u0646\u064A\u0629", ayahCount: 18 }, { n: 65, name: "\u0627\u0644\u0637\u0644\u0627\u0642", type: "\u0645\u062F\u0646\u064A\u0629", ayahCount: 12 }, { n: 66, name: "\u0627\u0644\u062A\u062D\u0631\u064A\u0645", type: "\u0645\u062F\u0646\u064A\u0629", ayahCount: 12 }, { n: 67, name: "\u0627\u0644\u0645\u0644\u0643", type: "\u0645\u0643\u064A\u0629", ayahCount: 30 }, { n: 68, name: "\u0627\u0644\u0642\u0644\u0645", type: "\u0645\u0643\u064A\u0629", ayahCount: 52 }, { n: 69, name: "\u0627\u0644\u062D\u0627\u0642\u0629", type: "\u0645\u0643\u064A\u0629", ayahCount: 52 }, { n: 70, name: "\u0627\u0644\u0645\u0639\u0627\u0631\u062C", type: "\u0645\u0643\u064A\u0629", ayahCount: 44 }, { n: 71, name: "\u0646\u0648\u062D", type: "\u0645\u0643\u064A\u0629", ayahCount: 28 }, { n: 72, name: "\u0627\u0644\u062C\u0646", type: "\u0645\u0643\u064A\u0629", ayahCount: 28 }, { n: 73, name: "\u0627\u0644\u0645\u0632\u0645\u0644", type: "\u0645\u0643\u064A\u0629", ayahCount: 20 }, { n: 74, name: "\u0627\u0644\u0645\u062F\u062B\u0631", type: "\u0645\u0643\u064A\u0629", ayahCount: 56 }, { n: 75, name: "\u0627\u0644\u0642\u064A\u0627\u0645\u0629", type: "\u0645\u0643\u064A\u0629", ayahCount: 40 }, { n: 76, name: "\u0627\u0644\u0625\u0646\u0633\u0627\u0646", type: "\u0645\u062F\u0646\u064A\u0629", ayahCount: 31 }, { n: 77, name: "\u0627\u0644\u0645\u0631\u0633\u0644\u0627\u062A", type: "\u0645\u0643\u064A\u0629", ayahCount: 50 }, { n: 78, name: "\u0627\u0644\u0646\u0628\u0623", type: "\u0645\u0643\u064A\u0629", ayahCount: 40 }, { n: 79, name: "\u0627\u0644\u0646\u0627\u0632\u0639\u0627\u062A", type: "\u0645\u0643\u064A\u0629", ayahCount: 46 }, { n: 80, name: "\u0639\u0628\u0633", type: "\u0645\u0643\u064A\u0629", ayahCount: 42 }, { n: 81, name: "\u0627\u0644\u062A\u0643\u0648\u064A\u0631", type: "\u0645\u0643\u064A\u0629", ayahCount: 29 }, { n: 82, name: "\u0627\u0644\u0627\u0646\u0641\u0637\u0627\u0631", type: "\u0645\u0643\u064A\u0629", ayahCount: 19 }, { n: 83, name: "\u0627\u0644\u0645\u0637\u0641\u0641\u064A\u0646", type: "\u0645\u0643\u064A\u0629", ayahCount: 36 }, { n: 84, name: "\u0627\u0644\u0627\u0646\u0634\u0642\u0627\u0642", type: "\u0645\u0643\u064A\u0629", ayahCount: 25 }, { n: 85, name: "\u0627\u0644\u0628\u0631\u0648\u062C", type: "\u0645\u0643\u064A\u0629", ayahCount: 22 }, { n: 86, name: "\u0627\u0644\u0637\u0627\u0631\u0642", type: "\u0645\u0643\u064A\u0629", ayahCount: 17 }, { n: 87, name: "\u0627\u0644\u0623\u0639\u0644\u0649", type: "\u0645\u0643\u064A\u0629", ayahCount: 19 }, { n: 88, name: "\u0627\u0644\u063A\u0627\u0634\u064A\u0629", type: "\u0645\u0643\u064A\u0629", ayahCount: 26 }, { n: 89, name: "\u0627\u0644\u0641\u062C\u0631", type: "\u0645\u0643\u064A\u0629", ayahCount: 30 }, { n: 90, name: "\u0627\u0644\u0628\u0644\u062F", type: "\u0645\u0643\u064A\u0629", ayahCount: 20 }, { n: 91, name: "\u0627\u0644\u0634\u0645\u0633", type: "\u0645\u0643\u064A\u0629", ayahCount: 15 }, { n: 92, name: "\u0627\u0644\u0644\u064A\u0644", type: "\u0645\u0643\u064A\u0629", ayahCount: 21 }, { n: 93, name: "\u0627\u0644\u0636\u062D\u0649", type: "\u0645\u0643\u064A\u0629", ayahCount: 11 }, { n: 94, name: "\u0627\u0644\u0634\u0631\u062D", type: "\u0645\u0643\u064A\u0629", ayahCount: 8 }, { n: 95, name: "\u0627\u0644\u062A\u064A\u0646", type: "\u0645\u0643\u064A\u0629", ayahCount: 8 }, { n: 96, name: "\u0627\u0644\u0639\u0644\u0642", type: "\u0645\u0643\u064A\u0629", ayahCount: 19 }, { n: 97, name: "\u0627\u0644\u0642\u062F\u0631", type: "\u0645\u0643\u064A\u0629", ayahCount: 5 }, { n: 98, name: "\u0627\u0644\u0628\u064A\u0646\u0629", type: "\u0645\u062F\u0646\u064A\u0629", ayahCount: 8 }, { n: 99, name: "\u0627\u0644\u0632\u0644\u0632\u0644\u0629", type: "\u0645\u062F\u0646\u064A\u0629", ayahCount: 8 }, { n: 100, name: "\u0627\u0644\u0639\u0627\u062F\u064A\u0627\u062A", type: "\u0645\u0643\u064A\u0629", ayahCount: 11 }, { n: 101, name: "\u0627\u0644\u0642\u0627\u0631\u0639\u0629", type: "\u0645\u0643\u064A\u0629", ayahCount: 11 }, { n: 102, name: "\u0627\u0644\u062A\u0643\u0627\u062B\u0631", type: "\u0645\u0643\u064A\u0629", ayahCount: 8 }, { n: 103, name: "\u0627\u0644\u0639\u0635\u0631", type: "\u0645\u0643\u064A\u0629", ayahCount: 3 }, { n: 104, name: "\u0627\u0644\u0647\u0645\u0632\u0629", type: "\u0645\u0643\u064A\u0629", ayahCount: 9 }, { n: 105, name: "\u0627\u0644\u0641\u064A\u0644", type: "\u0645\u0643\u064A\u0629", ayahCount: 5 }, { n: 106, name: "\u0642\u0631\u064A\u0634", type: "\u0645\u0643\u064A\u0629", ayahCount: 4 }, { n: 107, name: "\u0627\u0644\u0645\u0627\u0639\u0648\u0646", type: "\u0645\u0643\u064A\u0629", ayahCount: 7 }, { n: 108, name: "\u0627\u0644\u0643\u0648\u062B\u0631", type: "\u0645\u0643\u064A\u0629", ayahCount: 3 }, { n: 109, name: "\u0627\u0644\u0643\u0627\u0641\u0631\u0648\u0646", type: "\u0645\u0643\u064A\u0629", ayahCount: 6 }, { n: 110, name: "\u0627\u0644\u0646\u0635\u0631", type: "\u0645\u062F\u0646\u064A\u0629", ayahCount: 3 }, { n: 111, name: "\u0627\u0644\u0645\u0633\u062F", type: "\u0645\u0643\u064A\u0629", ayahCount: 5 }, { n: 112, name: "\u0627\u0644\u0625\u062E\u0644\u0627\u0635", type: "\u0645\u0643\u064A\u0629", ayahCount: 4 }, { n: 113, name: "\u0627\u0644\u0641\u0644\u0642", type: "\u0645\u0643\u064A\u0629", ayahCount: 5 }, { n: 114, name: "\u0627\u0644\u0646\u0627\u0633", type: "\u0645\u0643\u064A\u0629", ayahCount: 6 }];
 
-  // src/data/daily.json
-  var daily_default = [
-    {
-      n: 2,
-      a: 152,
-      text: "\u0641\u064E\u0671\u0630\u0652\u0643\u064F\u0631\u064F\u0648\u0646\u0650\u0649\u0653 \u0623\u064E\u0630\u0652\u0643\u064F\u0631\u0652\u0643\u064F\u0645\u0652 \u0648\u064E\u0671\u0634\u0652\u0643\u064F\u0631\u064F\u0648\u0627\u06DF \u0644\u0650\u0649 \u0648\u064E\u0644\u064E\u0627 \u062A\u064E\u0643\u0652\u0641\u064F\u0631\u064F\u0648\u0646\u0650"
-    },
-    {
-      n: 2,
-      a: 153,
-      text: "\u064A\u064E\u0670\u0653\u0623\u064E\u064A\u0651\u064F\u0647\u064E\u0627 \u0671\u0644\u0651\u064E\u0630\u0650\u064A\u0646\u064E \u0621\u064E\u0627\u0645\u064E\u0646\u064F\u0648\u0627\u06DF \u0671\u0633\u0652\u062A\u064E\u0639\u0650\u064A\u0646\u064F\u0648\u0627\u06DF \u0628\u0650\u0671\u0644\u0635\u0651\u064E\u0628\u0652\u0631\u0650 \u0648\u064E\u0671\u0644\u0635\u0651\u064E\u0644\u064E\u0648\u0670\u0629\u0650 \u06DA \u0625\u0650\u0646\u0651\u064E \u0671\u0644\u0644\u0651\u064E\u0647\u064E \u0645\u064E\u0639\u064E \u0671\u0644\u0635\u0651\u064E\u0670\u0628\u0650\u0631\u0650\u064A\u0646\u064E"
-    },
-    {
-      n: 3,
-      a: 139,
-      text: "\u0648\u064E\u0644\u064E\u0627 \u062A\u064E\u0647\u0650\u0646\u064F\u0648\u0627\u06DF \u0648\u064E\u0644\u064E\u0627 \u062A\u064E\u062D\u0652\u0632\u064E\u0646\u064F\u0648\u0627\u06DF \u0648\u064E\u0623\u064E\u0646\u062A\u064F\u0645\u064F \u0671\u0644\u0652\u0623\u064E\u0639\u0652\u0644\u064E\u0648\u0652\u0646\u064E \u0625\u0650\u0646 \u0643\u064F\u0646\u062A\u064F\u0645 \u0645\u0651\u064F\u0624\u0652\u0645\u0650\u0646\u0650\u064A\u0646\u064E"
-    },
-    {
-      n: 13,
-      a: 28,
-      text: "\u0671\u0644\u0651\u064E\u0630\u0650\u064A\u0646\u064E \u0621\u064E\u0627\u0645\u064E\u0646\u064F\u0648\u0627\u06DF \u0648\u064E\u062A\u064E\u0637\u0652\u0645\u064E\u0626\u0650\u0646\u0651\u064F \u0642\u064F\u0644\u064F\u0648\u0628\u064F\u0647\u064F\u0645 \u0628\u0650\u0630\u0650\u0643\u0652\u0631\u0650 \u0671\u0644\u0644\u0651\u064E\u0647\u0650 \u06D7 \u0623\u064E\u0644\u064E\u0627 \u0628\u0650\u0630\u0650\u0643\u0652\u0631\u0650 \u0671\u0644\u0644\u0651\u064E\u0647\u0650 \u062A\u064E\u0637\u0652\u0645\u064E\u0626\u0650\u0646\u0651\u064F \u0671\u0644\u0652\u0642\u064F\u0644\u064F\u0648\u0628\u064F"
-    },
-    {
-      n: 33,
-      a: 41,
-      text: "\u064A\u064E\u0670\u0653\u0623\u064E\u064A\u0651\u064F\u0647\u064E\u0627 \u0671\u0644\u0651\u064E\u0630\u0650\u064A\u0646\u064E \u0621\u064E\u0627\u0645\u064E\u0646\u064F\u0648\u0627\u06DF \u0671\u0630\u0652\u0643\u064F\u0631\u064F\u0648\u0627\u06DF \u0671\u0644\u0644\u0651\u064E\u0647\u064E \u0630\u0650\u0643\u0652\u0631\u064B\u06ED\u0627 \u0643\u064E\u062B\u0650\u064A\u0631\u064B\u06ED\u0627"
-    },
-    {
-      n: 55,
-      a: 13,
-      text: "\u0641\u064E\u0628\u0650\u0623\u064E\u0649\u0651\u0650 \u0621\u064E\u0627\u0644\u064E\u0627\u0653\u0621\u0650 \u0631\u064E\u0628\u0651\u0650\u0643\u064F\u0645\u064E\u0627 \u062A\u064F\u0643\u064E\u0630\u0651\u0650\u0628\u064E\u0627\u0646\u0650"
-    },
-    {
-      n: 94,
-      a: 5,
-      text: "\u0641\u064E\u0625\u0650\u0646\u0651\u064E \u0645\u064E\u0639\u064E \u0671\u0644\u0652\u0639\u064F\u0633\u0652\u0631\u0650 \u064A\u064F\u0633\u0652\u0631\u064B\u0627"
-    },
-    {
-      n: 2,
-      a: 45,
-      text: "\u0648\u064E\u0671\u0633\u0652\u062A\u064E\u0639\u0650\u064A\u0646\u064F\u0648\u0627\u06DF \u0628\u0650\u0671\u0644\u0635\u0651\u064E\u0628\u0652\u0631\u0650 \u0648\u064E\u0671\u0644\u0635\u0651\u064E\u0644\u064E\u0648\u0670\u0629\u0650 \u06DA \u0648\u064E\u0625\u0650\u0646\u0651\u064E\u0647\u064E\u0627 \u0644\u064E\u0643\u064E\u0628\u0650\u064A\u0631\u064E\u0629\u064C \u0625\u0650\u0644\u0651\u064E\u0627 \u0639\u064E\u0644\u064E\u0649 \u0671\u0644\u0652\u062E\u064E\u0670\u0634\u0650\u0639\u0650\u064A\u0646\u064E"
-    }
-  ];
-
   // src/data/adhkar.json
   var adhkar_default = {
     cats: [
@@ -13001,7 +12957,6 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
   var surahs = surahs_default;
   var adhkarCats = adhkar_default.cats;
   var reciters = reciters_default.reciters;
-  var DAILY_VERSES = daily_default;
   var MUSHAF_PAGES = pages_default;
   var TOTAL_AYAHS = surahs.reduce((sum, s) => sum + s.ayahCount, 0);
   var DEFAULT_RECITER = "abdulbasit-abdulsamad-r1";
@@ -13357,6 +13312,18 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       weekday: get("weekday")
     };
   }
+  function hijriDate(instant, timeZone) {
+    try {
+      return new Intl.DateTimeFormat("ar-SA-u-ca-islamic-umalqura", {
+        timeZone,
+        day: "numeric",
+        month: "long",
+        year: "numeric"
+      }).format(instant);
+    } catch {
+      return "";
+    }
+  }
   function sunAt(julianDay) {
     const d = julianDay - 2451545;
     const g = rad2((357.529 + 0.98560028 * d) % 360);
@@ -13574,7 +13541,9 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     { id: "navy", label: "\u0643\u062D\u0644\u064A", note: "\u0627\u0644\u0623\u0632\u0631\u0642 \u0627\u0644\u062F\u0627\u0643\u0646 \u0645\u0646 \u0635\u0648\u0631\u062A\u0643", hex: "#0d1730", dark: true },
     { id: "black", label: "\u0623\u0633\u0648\u062F", note: "\u0642\u0631\u064A\u0628 \u0645\u0646 \u0627\u0644\u0623\u0633\u0648\u062F", hex: "#080a10", dark: true },
     { id: "wine", label: "\u0646\u0628\u064A\u062A\u064A", note: "\u0646\u0628\u064A\u062A\u064A \u063A\u0627\u0645\u0642", hex: "#3b1220", dark: true },
-    { id: "light", label: "\u0641\u0627\u062A\u062D", note: "\u0623\u0628\u064A\u0636 \u0645\u0631\u064A\u062D \u0644\u0644\u0646\u0647\u0627\u0631", hex: "#fdfdfe", dark: false }
+    { id: "light", label: "\u0641\u0627\u062A\u062D", note: "\u0623\u0628\u064A\u0636 \u0645\u0631\u064A\u062D \u0644\u0644\u0646\u0647\u0627\u0631", hex: "#fdfdfe", dark: false },
+    { id: "emerald", label: "\u0632\u0645\u0631\u062F\u064A", note: "\u0623\u062E\u0636\u0631 \u063A\u0627\u0645\u0642 \u0647\u0627\u062F\u064A", hex: "#0b2a22", dark: true },
+    { id: "teal", label: "\u0623\u0632\u0631\u0642 \u0645\u062E\u0636\u0631", note: "\u062A\u064A\u0644 \u0645\u0646\u062A\u0635\u0641 \u0627\u0644\u0644\u064A\u0644", hex: "#062026", dark: true }
   ];
   var ACCENTS = [
     { id: "blue", label: "\u0623\u0632\u0631\u0642", hex: "#4a86f7" },
@@ -13582,7 +13551,12 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     { id: "green", label: "\u0623\u062E\u0636\u0631", hex: "#3f9c7a" },
     { id: "sky", label: "\u0633\u0645\u0627\u0648\u064A", hex: "#4fb6d8" },
     { id: "maroon", label: "\u0646\u0628\u064A\u062A\u064A", hex: "#9c2f42" },
-    { id: "golden", label: "\u0623\u0635\u0641\u0631 \u0630\u0647\u0628\u064A", hex: "#eec25c" }
+    { id: "golden", label: "\u0623\u0635\u0641\u0631 \u0630\u0647\u0628\u064A", hex: "#eec25c" },
+    { id: "silver", label: "\u0641\u0636\u064A", hex: "#c8ced9" },
+    { id: "copper", label: "\u0646\u062D\u0627\u0633\u064A", hex: "#c47a4a" },
+    { id: "ruby", label: "\u064A\u0627\u0642\u0648\u062A\u064A", hex: "#c33a5c" },
+    { id: "violet", label: "\u0628\u0646\u0641\u0633\u062C\u064A", hex: "#8b6ee0" },
+    { id: "amber", label: "\u0639\u0646\u0628\u0631\u064A", hex: "#e0a13c" }
   ];
   var hexToRgb = (hex) => {
     const value = hex.replace("#", "");
@@ -13608,6 +13582,16 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     const t = Math.abs(amount) / 100;
     return toHex(rgb.map((v) => v + (target - v) * t));
   };
+  function metallic(hex) {
+    const top = shift(hex, 42);
+    const mid = hex;
+    const low = shift(hex, -22);
+    const foot = shift(hex, -38);
+    return {
+      grad: `linear-gradient(165deg, ${top} 0%, ${mid} 36%, ${low} 68%, ${foot} 100%)`,
+      glow: "inset 0 1px 0 rgba(255, 255, 255, 0.5), inset 0 -1px 0 rgba(0, 0, 0, 0.32), 0 1px 3px rgba(0, 0, 0, 0.26)"
+    };
+  }
   function accentVars(hex, bgHex, darkBg) {
     let accent = hex;
     for (let step = 0; step < 24 && contrast(accent, bgHex) < 3; step += 1) {
@@ -13617,7 +13601,8 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     const night = contrast("#0b1020", accent);
     const ink = white >= night ? "#ffffff" : "#0b1020";
     const [r, g, b] = hexToRgb(accent);
-    return { accent, ink, soft: `rgba(${r}, ${g}, ${b}, 0.34)` };
+    const surface = metallic(accent);
+    return { accent, ink, soft: `rgba(${r}, ${g}, ${b}, 0.34)`, grad: surface.grad, glow: surface.glow };
   }
 
   // src/wird.ts
@@ -13754,27 +13739,6 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       /* @__PURE__ */ (0, import_jsx_runtime29.jsxs)(Link, { className: "qg-mast-appearance", to: "/appearance", children: [
         /* @__PURE__ */ (0, import_jsx_runtime29.jsx)("span", { className: "qg-mast-dot", style: { background: accent }, "aria-hidden": "true" }),
         "\u0627\u0644\u0645\u0638\u0647\u0631"
-      ] })
-    ] });
-  }
-  function verseOfDay() {
-    const day = Math.floor(Date.now() / 864e5);
-    const verse = DAILY_VERSES[day % DAILY_VERSES.length];
-    const surah = surahByNumber(verse.n);
-    return { n: verse.n, a: verse.a, name: surah?.name ?? "", text: verse.text };
-  }
-  function VerseCover() {
-    const verse = (0, import_react33.useMemo)(verseOfDay, []);
-    return /* @__PURE__ */ (0, import_jsx_runtime29.jsxs)("section", { className: "qg-cover", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime29.jsx)("span", { className: "qg-cover-frame", "aria-hidden": "true" }),
-      /* @__PURE__ */ (0, import_jsx_runtime29.jsx)("span", { className: "qg-cover-kicker", children: "\u0622\u064A\u0629 \u0627\u0644\u064A\u0648\u0645" }),
-      /* @__PURE__ */ (0, import_jsx_runtime29.jsx)("p", { className: "qg-cover-verse", children: verse.text }),
-      /* @__PURE__ */ (0, import_jsx_runtime29.jsx)("span", { className: "qg-cover-orn", children: /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(Ornament3, { small: true }) }),
-      /* @__PURE__ */ (0, import_jsx_runtime29.jsxs)(Link, { className: "qg-cover-ref", to: `/surah/${verse.n}`, children: [
-        "\u0633\u0648\u0631\u0629 ",
-        verse.name,
-        " \xB7 \u0622\u064A\u0629 ",
-        arNum(verse.a)
       ] })
     ] });
   }
@@ -14256,6 +14220,110 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       ] }) : null
     ] });
   }
+  var TILE_ICONS = {
+    book: /* @__PURE__ */ (0, import_jsx_runtime29.jsxs)("svg", { viewBox: "0 0 24 24", width: "24", height: "24", "aria-hidden": "true", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime29.jsx)("path", { d: "M4 5.5A2.5 2.5 0 0 1 6.5 3H19v15H6.5A2.5 2.5 0 0 0 4 20.5z", fill: "none", stroke: "currentColor", strokeWidth: "1.6", strokeLinejoin: "round" }),
+      /* @__PURE__ */ (0, import_jsx_runtime29.jsx)("path", { d: "M4 20.5A2.5 2.5 0 0 1 6.5 18H19v3H6.5", fill: "none", stroke: "currentColor", strokeWidth: "1.6", strokeLinejoin: "round" }),
+      /* @__PURE__ */ (0, import_jsx_runtime29.jsx)("path", { d: "M9 7h6M9 10.5h4", stroke: "currentColor", strokeWidth: "1.4", strokeLinecap: "round" })
+    ] }),
+    wird: /* @__PURE__ */ (0, import_jsx_runtime29.jsxs)("svg", { viewBox: "0 0 24 24", width: "24", height: "24", "aria-hidden": "true", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime29.jsx)("rect", { x: "4", y: "4", width: "16", height: "16", rx: "4", fill: "none", stroke: "currentColor", strokeWidth: "1.6" }),
+      /* @__PURE__ */ (0, import_jsx_runtime29.jsx)("path", { d: "M8 12.5l2.6 2.6L16 9.5", fill: "none", stroke: "currentColor", strokeWidth: "1.8", strokeLinecap: "round", strokeLinejoin: "round" })
+    ] }),
+    beads: /* @__PURE__ */ (0, import_jsx_runtime29.jsxs)("svg", { viewBox: "0 0 24 24", width: "24", height: "24", "aria-hidden": "true", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime29.jsx)("circle", { cx: "12", cy: "12", r: "7.5", fill: "none", stroke: "currentColor", strokeWidth: "1.5" }),
+      /* @__PURE__ */ (0, import_jsx_runtime29.jsx)("circle", { cx: "12", cy: "4.5", r: "1.7", fill: "currentColor" }),
+      /* @__PURE__ */ (0, import_jsx_runtime29.jsx)("circle", { cx: "18.4", cy: "8.2", r: "1.4", fill: "currentColor", opacity: "0.75" }),
+      /* @__PURE__ */ (0, import_jsx_runtime29.jsx)("circle", { cx: "18.4", cy: "15.8", r: "1.4", fill: "currentColor", opacity: "0.75" }),
+      /* @__PURE__ */ (0, import_jsx_runtime29.jsx)("circle", { cx: "12", cy: "19.5", r: "1.4", fill: "currentColor", opacity: "0.75" }),
+      /* @__PURE__ */ (0, import_jsx_runtime29.jsx)("circle", { cx: "5.6", cy: "15.8", r: "1.4", fill: "currentColor", opacity: "0.75" }),
+      /* @__PURE__ */ (0, import_jsx_runtime29.jsx)("circle", { cx: "5.6", cy: "8.2", r: "1.4", fill: "currentColor", opacity: "0.75" })
+    ] }),
+    clock: /* @__PURE__ */ (0, import_jsx_runtime29.jsxs)("svg", { viewBox: "0 0 24 24", width: "24", height: "24", "aria-hidden": "true", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime29.jsx)("circle", { cx: "12", cy: "12", r: "8.5", fill: "none", stroke: "currentColor", strokeWidth: "1.6" }),
+      /* @__PURE__ */ (0, import_jsx_runtime29.jsx)("path", { d: "M12 7.5V12l3.2 2", fill: "none", stroke: "currentColor", strokeWidth: "1.8", strokeLinecap: "round", strokeLinejoin: "round" })
+    ] }),
+    compass: /* @__PURE__ */ (0, import_jsx_runtime29.jsxs)("svg", { viewBox: "0 0 24 24", width: "24", height: "24", "aria-hidden": "true", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime29.jsx)("circle", { cx: "12", cy: "12", r: "8.5", fill: "none", stroke: "currentColor", strokeWidth: "1.6" }),
+      /* @__PURE__ */ (0, import_jsx_runtime29.jsx)("path", { d: "M12 6.5l2.4 6.2-2.4 4.8-2.4-4.8z", fill: "currentColor" })
+    ] }),
+    speaker: /* @__PURE__ */ (0, import_jsx_runtime29.jsxs)("svg", { viewBox: "0 0 24 24", width: "24", height: "24", "aria-hidden": "true", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime29.jsx)("path", { d: "M4 10v4h3l4 3.5v-11L7 10z", fill: "currentColor" }),
+      /* @__PURE__ */ (0, import_jsx_runtime29.jsx)("path", { d: "M15 9.2a4 4 0 0 1 0 5.6M17.6 6.6a7.5 7.5 0 0 1 0 10.8", fill: "none", stroke: "currentColor", strokeWidth: "1.6", strokeLinecap: "round" })
+    ] }),
+    bookmark: /* @__PURE__ */ (0, import_jsx_runtime29.jsx)("svg", { viewBox: "0 0 24 24", width: "24", height: "24", "aria-hidden": "true", children: /* @__PURE__ */ (0, import_jsx_runtime29.jsx)("path", { d: "M7 4h10a1 1 0 0 1 1 1v15l-6-4-6 4V5a1 1 0 0 1 1-1z", fill: "none", stroke: "currentColor", strokeWidth: "1.6", strokeLinejoin: "round" }) }),
+    palette: /* @__PURE__ */ (0, import_jsx_runtime29.jsxs)("svg", { viewBox: "0 0 24 24", width: "24", height: "24", "aria-hidden": "true", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime29.jsx)("path", { d: "M12 4a8 8 0 0 0 0 16c1.2 0 1.8-.8 1.8-1.7 0-1-.8-1.4-.8-2.3 0-.9.7-1.6 1.7-1.6H17a3.5 3.5 0 0 0 3.5-3.5C20.5 7 16.7 4 12 4z", fill: "none", stroke: "currentColor", strokeWidth: "1.5", strokeLinejoin: "round" }),
+      /* @__PURE__ */ (0, import_jsx_runtime29.jsx)("circle", { cx: "8.5", cy: "10", r: "1.2", fill: "currentColor" }),
+      /* @__PURE__ */ (0, import_jsx_runtime29.jsx)("circle", { cx: "12", cy: "7.8", r: "1.2", fill: "currentColor" }),
+      /* @__PURE__ */ (0, import_jsx_runtime29.jsx)("circle", { cx: "15.5", cy: "10", r: "1.2", fill: "currentColor" })
+    ] })
+  };
+  var HOME_TILES = [
+    { to: "/", label: "\u0627\u0644\u0645\u0635\u062D\u0641", icon: "book" },
+    { to: "/wird", label: "\u0648\u0631\u062F \u0627\u0644\u064A\u0648\u0645", icon: "wird" },
+    { to: "/adhkar", label: "\u0627\u0644\u0623\u0630\u0643\u0627\u0631", icon: "beads" },
+    { to: "/prayer", label: "\u0645\u0648\u0627\u0642\u064A\u062A \u0627\u0644\u0635\u0644\u0627\u0629", icon: "clock" },
+    { to: "/qibla", label: "\u0627\u0644\u0642\u0628\u0644\u0629", icon: "compass" },
+    { to: "/listen", label: "\u0627\u0644\u0627\u0633\u062A\u0645\u0627\u0639", icon: "speaker" },
+    { to: "/saved", label: "\u0627\u0644\u0645\u062D\u0641\u0648\u0638\u0627\u062A", icon: "bookmark" },
+    { to: "/appearance", label: "\u0627\u0644\u0645\u0638\u0647\u0631", icon: "palette" }
+  ];
+  function clockShort(date, tz) {
+    return new Intl.DateTimeFormat("ar-EG", { timeZone: tz, hour: "2-digit", minute: "2-digit", hour12: true }).format(date);
+  }
+  function homeCountdown(ms2) {
+    const total = Math.max(0, Math.round(ms2 / 1e3));
+    const hours = Math.floor(total / 3600);
+    const minutes = Math.floor(total % 3600 / 60);
+    return hours > 0 ? `${arNum(hours)} \u0633 ${arNum(minutes)} \u062F` : `${arNum(minutes)} \u062F`;
+  }
+  function HomeHead() {
+    const [cityId] = useDeviceState("qg.prayer.city.v1", DEFAULT_CITY.id);
+    const [methodId] = useDeviceState("qg.prayer.method.v1", DEFAULT_METHOD.id);
+    const [place] = useDeviceState("qg.prayer.place.v1", null);
+    const [now, setNow] = (0, import_react33.useState)(() => /* @__PURE__ */ new Date());
+    (0, import_react33.useEffect)(() => {
+      const timer = window.setInterval(() => setNow(/* @__PURE__ */ new Date()), 3e4);
+      return () => window.clearInterval(timer);
+    }, []);
+    const city = place ? { id: "mine", name: place.name, lat: place.lat, lon: place.lon, tz: "Africa/Cairo" } : CITIES.find((item) => item.id === cityId) ?? DEFAULT_CITY;
+    const method = METHODS.find((item) => item.id === methodId) ?? DEFAULT_METHOD;
+    const next = nextPrayer(now, city, method);
+    const hijri = hijriDate(now, city.tz);
+    return /* @__PURE__ */ (0, import_jsx_runtime29.jsxs)("header", { className: "qg-home-head", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime29.jsxs)("div", { className: "qg-hh-top", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime29.jsx)("span", { className: "qg-hh-hijri", children: hijri }),
+        /* @__PURE__ */ (0, import_jsx_runtime29.jsx)("span", { className: "qg-hh-city", children: city.name })
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime29.jsx)("h1", { className: "qg-hh-greet", children: "\u0627\u0644\u0633\u0644\u0627\u0645 \u0639\u0644\u064A\u0643\u0645 \u064A\u0627 \u0639\u0644\u064A" }),
+      next ? /* @__PURE__ */ (0, import_jsx_runtime29.jsxs)(Link, { className: "qg-hh-next", to: "/prayer", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime29.jsx)("span", { className: "qg-hh-next-name", children: next.tomorrow ? "\u0641\u062C\u0631 \u0628\u0643\u0631\u0629" : next.prayer.label }),
+        /* @__PURE__ */ (0, import_jsx_runtime29.jsx)("span", { className: "qg-hh-next-time", children: clockShort(next.at, city.tz) }),
+        /* @__PURE__ */ (0, import_jsx_runtime29.jsxs)("span", { className: "qg-hh-next-left", children: [
+          "\u0628\u0627\u0642\u064A ",
+          homeCountdown(next.at.getTime() - now.getTime())
+        ] })
+      ] }) : null
+    ] });
+  }
+  function TileGrid() {
+    return /* @__PURE__ */ (0, import_jsx_runtime29.jsx)("div", { className: "qg-tiles", children: HOME_TILES.map((tile) => /* @__PURE__ */ (0, import_jsx_runtime29.jsxs)(Link, { className: "qg-tile", to: tile.to, children: [
+      /* @__PURE__ */ (0, import_jsx_runtime29.jsx)("span", { className: "qg-tile-icon", children: TILE_ICONS[tile.icon] }),
+      /* @__PURE__ */ (0, import_jsx_runtime29.jsx)("span", { className: "qg-tile-label", children: tile.label })
+    ] }, tile.to + tile.label)) });
+  }
+  function WirdPage() {
+    return /* @__PURE__ */ (0, import_jsx_runtime29.jsxs)("div", { className: "qg-view", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime29.jsxs)("div", { className: "qg-hero", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime29.jsx)("h1", { className: "qg-h1", children: "\u0648\u0631\u062F \u0627\u0644\u064A\u0648\u0645" }),
+        /* @__PURE__ */ (0, import_jsx_runtime29.jsx)("p", { className: "qg-hero-sub", children: "\u062C\u0632\u0621\u0643 \u0627\u0644\u064A\u0648\u0645\u064A \u0645\u0646 \u0627\u0644\u0642\u0631\u0622\u0646 \xB7 \u0628\u064A\u062A\u062D\u0641\u0638 \u0639\u0644\u0649 \u062C\u0647\u0627\u0632\u0643" }),
+        /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(Ornament3, {})
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(WirdCard, {}),
+      /* @__PURE__ */ (0, import_jsx_runtime29.jsx)("p", { className: "qg-note qg-note-center", children: "\u0627\u0644\u0648\u0631\u062F \u0628\u064A\u062A\u0642\u062F\u0651\u0645 \u0644\u0645\u0627 \u062A\u062F\u0648\u0633 \xAB\u062A\u0645\u0651 \u0627\u0644\u0648\u0631\u062F\xBB\u060C \u0648\u0644\u0648 \u0641\u0648\u0651\u062A \u064A\u0648\u0645 \u0628\u062A\u0628\u062F\u0623 \u0645\u0646 \u0646\u0641\u0633 \u0627\u0644\u0645\u0643\u0627\u0646 \u0627\u0644\u0644\u064A \u0648\u0642\u0641\u062A \u0639\u0646\u062F\u0647." })
+    ] });
+  }
   function Home() {
     const [query, setQuery] = (0, import_react33.useState)("");
     const [bookmarks] = useDeviceState("qg.bookmarks.v1", []);
@@ -14282,25 +14350,9 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     const markedSurahs = (0, import_react33.useMemo)(() => new Set((bookmarks ?? []).map((b) => b.n)), [bookmarks]);
     const lastSurah = lastRead ? surahByNumber(lastRead.n) : void 0;
     return /* @__PURE__ */ (0, import_jsx_runtime29.jsxs)("div", { className: "qg-view", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(VerseCover, {}),
+      /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(HomeHead, {}),
+      /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(TileGrid, {}),
       /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(Greeting, {}),
-      /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(WirdCard, {}),
-      /* @__PURE__ */ (0, import_jsx_runtime29.jsxs)(Link, { className: "qg-qibla-link", to: "/prayer", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime29.jsx)("span", { className: "qg-qibla-glyph", "aria-hidden": "true", children: /* @__PURE__ */ (0, import_jsx_runtime29.jsxs)("svg", { viewBox: "0 0 24 24", width: "18", height: "18", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime29.jsx)("circle", { cx: "12", cy: "12", r: "9", fill: "none", stroke: "currentColor", strokeWidth: "1.6" }),
-          /* @__PURE__ */ (0, import_jsx_runtime29.jsx)("path", { d: "M12 7v5l3 2", fill: "none", stroke: "currentColor", strokeWidth: "1.6", strokeLinecap: "round" })
-        ] }) }),
-        /* @__PURE__ */ (0, import_jsx_runtime29.jsx)("span", { className: "qg-qibla-link-text", children: "\u0645\u0648\u0627\u0642\u064A\u062A \u0627\u0644\u0635\u0644\u0627\u0629" }),
-        /* @__PURE__ */ (0, import_jsx_runtime29.jsx)("span", { className: "qg-qibla-link-go", children: "\u0627\u0641\u062A\u062D" })
-      ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime29.jsxs)(Link, { className: "qg-qibla-link", to: "/qibla", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime29.jsx)("span", { className: "qg-qibla-glyph", "aria-hidden": "true", children: /* @__PURE__ */ (0, import_jsx_runtime29.jsxs)("svg", { viewBox: "0 0 24 24", width: "18", height: "18", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime29.jsx)("circle", { cx: "12", cy: "12", r: "9", fill: "none", stroke: "currentColor", strokeWidth: "1.6" }),
-          /* @__PURE__ */ (0, import_jsx_runtime29.jsx)("path", { d: "M12 5l2.6 7L12 19l-2.6-7z", fill: "currentColor" })
-        ] }) }),
-        /* @__PURE__ */ (0, import_jsx_runtime29.jsx)("span", { className: "qg-qibla-link-text", children: "\u0627\u062A\u062C\u0627\u0647 \u0627\u0644\u0642\u0628\u0644\u0629" }),
-        /* @__PURE__ */ (0, import_jsx_runtime29.jsx)("span", { className: "qg-qibla-link-go", children: "\u0627\u0641\u062A\u062D" })
-      ] }),
       /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(NowPlaying, {}),
       lastSurah && !trimmed ? /* @__PURE__ */ (0, import_jsx_runtime29.jsxs)(Link, { className: "qg-continue", to: `/surah/${lastSurah.n}`, children: [
         /* @__PURE__ */ (0, import_jsx_runtime29.jsx)("span", { className: "qg-continue-label", children: "\u0623\u0643\u0645\u0644 \u0645\u0646 \u062D\u064A\u062B \u0648\u0642\u0641\u062A" }),
@@ -14827,6 +14879,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     if (segments[0] === "listen") return /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(Listen, {});
     if (segments[0] === "qibla") return /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(Qibla, {});
     if (segments[0] === "prayer") return /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(Prayer, {});
+    if (segments[0] === "wird") return /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(WirdPage, {});
     if (segments[0] === "appearance") return /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(Appearance, { bg, accent, onBg, onAccent });
     return /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(Home, {});
   }
@@ -14909,7 +14962,9 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
         style: {
           ["--qg-accent"]: accent.accent,
           ["--qg-accent-ink"]: accent.ink,
-          ["--qg-accent-soft"]: accent.soft
+          ["--qg-accent-soft"]: accent.soft,
+          ["--qg-accent-grad"]: accent.grad,
+          ["--qg-accent-glow"]: accent.glow
         },
         children: [
           /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(Masthead, { accent: accent.accent }),
@@ -15081,8 +15136,8 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     return /* @__PURE__ */ (0, import_jsx_runtime29.jsxs)("section", { className: "qg-greet", children: [
       /* @__PURE__ */ (0, import_jsx_runtime29.jsx)("span", { className: "qg-greet-mark", "aria-hidden": "true", children: /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(IconStar4, {}) }),
       /* @__PURE__ */ (0, import_jsx_runtime29.jsxs)("span", { className: "qg-greet-text", children: [
-        text,
-        voiceChecked && !voice ? /* @__PURE__ */ (0, import_jsx_runtime29.jsx)("span", { className: "qg-greet-sub", children: "\u0627\u0644\u062A\u0631\u062D\u064A\u0628 \u0645\u0643\u062A\u0648\u0628 \u0644\u0623\u0646 \u0627\u0644\u062C\u0647\u0627\u0632 \u0645\u0627\u0644\u0648\u0634 \u0635\u0648\u062A \u0639\u0631\u0628\u064A." }) : null
+        "\u062A\u0631\u062D\u064A\u0628 \u0635\u0648\u062A\u064A",
+        voiceChecked && !voice ? /* @__PURE__ */ (0, import_jsx_runtime29.jsx)("span", { className: "qg-greet-sub", children: "\u0627\u0644\u062C\u0647\u0627\u0632 \u0645\u0627\u0644\u0648\u0634 \u0635\u0648\u062A \u0639\u0631\u0628\u064A\u060C \u0641\u0627\u0644\u062A\u0631\u062D\u064A\u0628 \u0645\u0643\u062A\u0648\u0628." }) : null
       ] }),
       /* @__PURE__ */ (0, import_jsx_runtime29.jsxs)("button", { type: "button", className: "qg-greet-say", onClick: speak, disabled: !on2, "aria-label": "\u0627\u0633\u062A\u0645\u0639 \u0644\u0644\u062A\u0631\u062D\u064A\u0628", children: [
         /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(IconSpeaker, {}),

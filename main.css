@@ -7287,4 +7287,170 @@ body {
   border-color: var(--qg-accent);
   color: var(--qg-accent);
 }
+.qg-home-head {
+  margin-bottom: 16px;
+  padding: 16px 16px 14px;
+  border-radius: 20px;
+  border: 1px solid var(--qg-line);
+  background:
+    linear-gradient(
+      180deg,
+      var(--qg-panel),
+      var(--qg-card));
+}
+.qg-hh-top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 12px;
+  color: var(--qg-ink3);
+}
+.qg-hh-city {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.qg-hh-greet {
+  margin: 10px 0 12px;
+  font-size: 21px;
+  font-weight: 700;
+  color: var(--qg-ink);
+}
+.qg-hh-next {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  padding: 10px 12px;
+  border-radius: 14px;
+  border: 1px solid var(--qg-line);
+  background: var(--qg-card);
+  color: var(--qg-ink);
+  text-decoration: none;
+}
+.qg-hh-next-name {
+  font-size: 13.5px;
+  font-weight: 600;
+}
+.qg-hh-next-time {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--qg-accent);
+}
+.qg-hh-next-left {
+  margin-inline-start: auto;
+  font-size: 12px;
+  color: var(--qg-ink3);
+}
+.qg-tiles {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(96px, 1fr));
+  gap: 10px;
+  margin-bottom: 16px;
+}
+.qg-tile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 96px;
+  padding: 14px 8px;
+  border-radius: 18px;
+  border: 1px solid var(--qg-line);
+  background:
+    linear-gradient(
+      180deg,
+      var(--qg-panel),
+      var(--qg-card));
+  color: var(--qg-ink);
+  text-decoration: none;
+  text-align: center;
+  transition: border-color 260ms ease, transform 160ms ease;
+}
+.qg-tile:active {
+  transform: scale(0.98);
+}
+.qg-tile:hover {
+  border-color: var(--qg-accent-soft);
+}
+.qg-tile-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 13px;
+  background-image: var(--qg-accent-grad, none);
+  background-color: color-mix(in srgb, var(--qg-accent) 18%, transparent);
+  box-shadow: var(--qg-accent-glow, none);
+  color: var(--qg-accent);
+}
+.qg-tile-label {
+  font-size: 12.5px;
+  line-height: 1.35;
+  color: var(--qg-ink);
+}
+.qg-app[data-bg=emerald] {
+  --qg-bg: #0b2a22;
+  --qg-panel: #0e3229;
+  --qg-panel-2: #123d32;
+  --qg-card: #103529;
+  --qg-ink: #eaf6f0;
+  --qg-ink2: #a7c6ba;
+  --qg-ink3: #7aa294;
+  --qg-accent: #3f9c7a;
+  --qg-accent-ink: #04160f;
+  --qg-accent2: #6ec3a2;
+  --qg-accent-soft: rgba(63, 156, 122, 0.34);
+  --qg-line: #1b4a3c;
+  --qg-hair: rgba(234, 246, 240, 0.08);
+  --qg-hero-a: #123d32;
+  --qg-hero-b: #071c17;
+  --qg-hero-ink: #f0faf5;
+  --qg-hero-ink2: rgba(240, 250, 245, 0.66);
+  --qg-hero-line: rgba(110, 195, 162, 0.26);
+  --qg-paper: #12392e;
+  --qg-paper-line: #1d5241;
+  --qg-paper-inner: #154134;
+  --qg-mark: #e0c179;
+  --qg-mark-bg: #123d32;
+  --qg-mark-line: rgba(224, 193, 121, 0.45);
+  --qg-player-a: #15493a;
+  --qg-player-b: #092019;
+  --qg-on-player: #eaf6f0;
+  --qg-on-player2: rgba(234, 246, 240, 0.7);
+  --qg-shadow: 0 1px 2px rgba(2, 12, 9, 0.45);
+}
+.qg-app[data-bg=teal] {
+  --qg-bg: #062026;
+  --qg-panel: #08282f;
+  --qg-panel-2: #0b333c;
+  --qg-card: #0a2d35;
+  --qg-ink: #e8f5f7;
+  --qg-ink2: #a3c3c9;
+  --qg-ink3: #7499a0;
+  --qg-accent: #4fb6d8;
+  --qg-accent-ink: #04181d;
+  --qg-accent2: #86d2e8;
+  --qg-accent-soft: rgba(79, 182, 216, 0.32);
+  --qg-line: #10414c;
+  --qg-hair: rgba(232, 245, 247, 0.08);
+  --qg-hero-a: #0b333c;
+  --qg-hero-b: #04161b;
+  --qg-hero-ink: #eef9fb;
+  --qg-hero-ink2: rgba(238, 249, 251, 0.66);
+  --qg-hero-line: rgba(134, 210, 232, 0.24);
+  --qg-paper: #0b3038;
+  --qg-paper-line: #13505c;
+  --qg-paper-inner: #0d3742;
+  --qg-mark: #e0c179;
+  --qg-mark-bg: #0b333c;
+  --qg-mark-line: rgba(224, 193, 121, 0.45);
+  --qg-player-a: #0e3d48;
+  --qg-player-b: #04181e;
+  --qg-on-player: #e8f5f7;
+  --qg-on-player2: rgba(232, 245, 247, 0.7);
+  --qg-shadow: 0 1px 2px rgba(2, 10, 13, 0.45);
+}
 /*! tailwindcss v3.4.19 | MIT License | https://tailwindcss.com*/
