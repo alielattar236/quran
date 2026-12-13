@@ -7208,4 +7208,83 @@ body {
 .qg-qibla-actions {
   margin-bottom: 10px;
 }
+.qg-next {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 12px;
+  padding: 14px 16px;
+  border-radius: 18px;
+  border: 1px solid var(--qg-line);
+  background: var(--qg-card);
+}
+.qg-next-label {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--qg-ink);
+}
+.qg-next-time {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--qg-accent);
+}
+.qg-next-count {
+  font-size: 12.5px;
+  color: var(--qg-ink3);
+}
+.qg-times {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+.qg-trow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 14px;
+  border-radius: 14px;
+  border: 1px solid var(--qg-line);
+  background: var(--qg-panel);
+}
+.qg-trow.is-next {
+  border-color: var(--qg-accent);
+}
+.qg-trow-name {
+  font-size: 14px;
+  color: var(--qg-ink);
+}
+.qg-trow-time {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--qg-ink);
+}
+.qg-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+.qg-chip {
+  padding: 8px 13px;
+  border-radius: 999px;
+  border: 1px solid var(--qg-line);
+  background: transparent;
+  color: var(--qg-ink);
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+.qg-chip.is-on {
+  border-color: var(--qg-accent);
+  color: var(--qg-accent);
+}
+.qg-app .qg-chip.is-on {
+  background: transparent;
+  background-image: none;
+  box-shadow: none;
+  border-color: var(--qg-accent);
+  color: var(--qg-accent);
+}
 /*! tailwindcss v3.4.19 | MIT License | https://tailwindcss.com*/
