@@ -13121,7 +13121,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     return /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("div", { className: "qg-now", children: [
       /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("button", { type: "button", className: "qg-now-btn", onClick: player.toggle, "aria-label": player.playing ? "\u0625\u064A\u0642\u0627\u0641 \u0645\u0624\u0642\u062A" : "\u062A\u0634\u063A\u064A\u0644", children: player.playing ? /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(IconPause, {}) : /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(IconPlay, {}) }),
       /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("div", { className: "qg-now-text", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("span", { className: "qg-now-title", children: player.loading !== null ? `\u0628\u064A\u062D\u0645\u0651\u0644 \u0633\u0648\u0631\u0629 ${surah?.name ?? ""}\u2026` : `\u0628\u064A\u062A\u0644\u0627 \u0633\u0648\u0631\u0629 ${surah?.name ?? ""}` }),
+        /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("span", { className: "qg-now-title", children: player.loading !== null ? `\u0628\u064A\u062D\u0645\u0651\u0644 \u0633\u0648\u0631\u0629 ${surah?.name ?? ""}\u2026` : `\u0628\u064A\u062A\u0644\u0648 \u0633\u0648\u0631\u0629 ${surah?.name ?? ""}` }),
         /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("span", { className: "qg-now-sub", children: reciter.name })
       ] }),
       /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(Link, { className: "qg-now-open", to: `/surah/${player.track.surah}`, children: "\u0627\u0641\u062A\u062D" })
@@ -13374,7 +13374,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       ] }) : null,
       player.loading !== null ? /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("p", { className: "qg-player-hint", children: [
         "\u0628\u064A\u0646\u0632\u0651\u0644 \u0627\u0644\u0633\u0648\u0631\u0629",
-        player.loadingMb ? ` (${arNum(Math.round(player.loadingMb))} \u0645\u064A\u062C\u0627)` : "",
+        player.loadingMb ? `\u060C \u062D\u0648\u0627\u0644\u064A ${arNum(Math.round(player.loadingMb))} \u0645\u064A\u062C\u0627\u060C` : "",
         " \u0642\u0628\u0644 \u0645\u0627 \u062A\u0628\u062F\u0623\u2026 ",
         arNum(player.loading),
         "\u066A"
