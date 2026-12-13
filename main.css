@@ -802,14 +802,7 @@ body {
   font-style: normal;
   font-display: swap;
 }
-@font-face {
-  font-family: KMR Melange Grotesk;
-  src: url("assets/WM77GZQE.ttf") format("truetype");
-  font-weight: 350;
-  font-style: normal;
-  font-display: swap;
-  font-feature-settings: "pnum";
-}
+
 @font-face {
   font-family: KMR Melange Grotesk;
   src: url("assets/EDUFJISK.woff2") format("woff2");
@@ -826,14 +819,7 @@ body {
   font-display: swap;
   font-feature-settings: "pnum";
 }
-@font-face {
-  font-family: KMR Melange Grotesk;
-  src: url("assets/PQNVRRKH.otf") format("opentype");
-  font-weight: 600;
-  font-style: normal;
-  font-display: swap;
-  font-feature-settings: "pnum";
-}
+
 :root {
   --ds-terracotta:#c95f5b;
   --ds-orange:#e36d42;
