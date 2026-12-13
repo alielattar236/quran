@@ -7453,4 +7453,68 @@ body {
   --qg-on-player2: rgba(232, 245, 247, 0.7);
   --qg-shadow: 0 1px 2px rgba(2, 10, 13, 0.45);
 }
+.qg-tile-art {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+}
+.qg-tile-art svg {
+  width: 44px;
+  height: 44px;
+  filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.35));
+}
+.qg-select {
+  width: 100%;
+  margin-bottom: 10px;
+  padding: 11px 14px;
+  border-radius: 14px;
+  border: 1px solid var(--qg-line);
+  background: var(--qg-card);
+  color: var(--qg-ink);
+  font: inherit;
+  font-size: 13.5px;
+}
+.qg-hadiths {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+.qg-hadith {
+  position: relative;
+  padding: 14px 16px 14px;
+  border-radius: 16px;
+  border: 1px solid var(--qg-line);
+  background: var(--qg-paper);
+}
+.qg-hadith-n {
+  display: inline-block;
+  margin-bottom: 8px;
+  padding: 2px 9px;
+  border-radius: 999px;
+  border: 1px solid var(--qg-mark-line);
+  color: var(--qg-mark);
+  font-size: 11.5px;
+}
+.qg-hadith-text {
+  margin: 0;
+  font-family:
+    "Amiri Quran",
+    "Cairo Arabic",
+    serif;
+  font-size: 17px;
+  line-height: 2.05;
+  color: var(--qg-ink);
+}
+.qg-listen-wird {
+  margin-top: 16px;
+}
+.qg-listen-note {
+  margin: 0 0 10px;
+  font-size: 13px;
+  line-height: 1.8;
+  color: var(--qg-ink3);
+}
 /*! tailwindcss v3.4.19 | MIT License | https://tailwindcss.com*/
