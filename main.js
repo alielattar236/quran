@@ -7753,53 +7753,6 @@
     let t = (0, import_react4.useContext)(rt2);
     return e2 ? fr(e2) : t;
   }
-  var xn = () => window.instinctFile;
-  function yl(e2, t) {
-    let n = R2(), [r, o] = (0, import_react3.useState)({ scope: { key: e2, initialValue: t }, value: t, status: "loading", ready: false });
-    r.scope.key !== e2 && o({ scope: { key: e2, initialValue: t }, value: t, status: "loading", ready: false });
-    let { scope: i, value: a, status: s, ready: l2 } = r, c = (0, import_react3.useRef)(null), u = (0, import_react3.useCallback)((f2) => {
-      o((g) => g.scope === i ? { ...g, ...f2 } : g);
-    }, [i]);
-    (0, import_react3.useEffect)(() => {
-      let f2 = { scope: i, value: i.initialValue, hydrated: false, sequence: 0 };
-      c.current = f2;
-      let g = xn(), b = (m) => {
-        if (c.current !== f2) return;
-        let v = i.initialValue;
-        try {
-          typeof m.value == "string" && (v = JSON.parse(m.value));
-        } catch {
-          m = { status: "invalid" };
-        }
-        f2.value = v, f2.hydrated = m.status === "saved" || m.status === "memory", u({ value: v, status: m.status ?? "memory", ready: true });
-      };
-      return g?.request ? g.request("local.read", { key: i.key }).then(b) : b({ status: "memory" }), () => {
-        c.current === f2 && (c.current = null);
-      };
-    }, [i, u]);
-    let d = (0, import_react3.useCallback)((f2) => {
-      let g = c.current;
-      if (!l2 || g?.scope !== i) return;
-      let b = typeof f2 == "function" ? f2(g.value) : f2;
-      g.value = b;
-      let m = ++g.sequence, v;
-      try {
-        if (v = JSON.stringify(b), v === void 0) throw new Error("Invalid local state");
-      } catch {
-        u({ value: b, status: "invalid" });
-        return;
-      }
-      let L2 = xn();
-      if (!L2?.request || !g.hydrated) {
-        u({ value: b, status: "memory" });
-        return;
-      }
-      u({ value: b, status: "saving" }), L2.request("local.write", { key: i.key, value: v }).then(($) => {
-        c.current === g && g.sequence === m && u({ status: $.status ?? "unknown" });
-      });
-    }, [i, l2, u]), p = s === "loading" ? n.loadingState : s === "saving" ? n.savingState : s === "saved" ? n.savedState : n.unsavedState;
-    return [a, d, { ready: l2, status: s, message: p }];
-  }
   var xl = "root";
   var wl = "Region";
   var It = "Collection";
@@ -12486,7 +12439,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
   }
 
   // src/App.tsx
-  var import_react30 = __toESM(require_react());
+  var import_react31 = __toESM(require_react());
 
   // src/audio-net.ts
   var sizeCache = /* @__PURE__ */ new Map();
@@ -12531,6 +12484,43 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     const blob = await readPartial(response, limit);
     onBytes?.(blob.size);
     return { url: URL.createObjectURL(blob), bytes: blob.size };
+  }
+
+  // src/store.ts
+  var import_react30 = __toESM(require_react());
+  function readDevice(key, fallback) {
+    try {
+      const raw = localStorage.getItem(key);
+      if (raw === null) return fallback;
+      return JSON.parse(raw);
+    } catch {
+      return fallback;
+    }
+  }
+  function writeDevice(key, value) {
+    try {
+      localStorage.setItem(key, JSON.stringify(value));
+    } catch {
+    }
+  }
+  function useDeviceState(key, initial) {
+    const [value, setValue] = (0, import_react30.useState)(() => readDevice(key, initial));
+    const [ready, setReady] = (0, import_react30.useState)(false);
+    (0, import_react30.useEffect)(() => {
+      setValue(readDevice(key, initial));
+      setReady(true);
+    }, [key]);
+    const set = (0, import_react30.useCallback)(
+      (next) => {
+        setValue((prev) => {
+          const resolved = typeof next === "function" ? next(prev) : next;
+          writeDevice(key, resolved);
+          return resolved;
+        });
+      },
+      [key]
+    );
+    return [value, set, { ready }];
   }
 
   // src/theme.ts
@@ -13290,7 +13280,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     return { n: verse.n, a: verse.a, name: surah?.name ?? "", text: verse.text };
   }
   function VerseCover() {
-    const verse = (0, import_react30.useMemo)(verseOfDay, []);
+    const verse = (0, import_react31.useMemo)(verseOfDay, []);
     return /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("section", { className: "qg-cover", children: [
       /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("span", { className: "qg-cover-frame", "aria-hidden": "true" }),
       /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("span", { className: "qg-cover-kicker", children: "\u0622\u064A\u0629 \u0627\u0644\u064A\u0648\u0645" }),
@@ -13321,9 +13311,9 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       strokeLinejoin: "round"
     }
   ) });
-  var PlayerContext = (0, import_react30.createContext)(null);
+  var PlayerContext = (0, import_react31.createContext)(null);
   var usePlayer = () => {
-    const value = (0, import_react30.useContext)(PlayerContext);
+    const value = (0, import_react31.useContext)(PlayerContext);
     if (!value) throw new Error("player missing");
     return value;
   };
@@ -13374,22 +13364,22 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     autoplay,
     setAutoplay
   }) {
-    const audioRef = (0, import_react30.useRef)(null);
-    const cacheRef = (0, import_react30.useRef)(null);
-    const graphRef = (0, import_react30.useRef)(null);
-    const [track, setTrack] = (0, import_react30.useState)(null);
-    const [playing, setPlaying] = (0, import_react30.useState)(false);
-    const [loading, setLoading] = (0, import_react30.useState)(null);
-    const [loadingMb, setLoadingMb] = (0, import_react30.useState)(null);
-    const [time, setTime] = (0, import_react30.useState)(0);
-    const [duration, setDuration] = (0, import_react30.useState)(0);
-    const [error, setError] = (0, import_react30.useState)(null);
-    const [previewing, setPreviewing] = (0, import_react30.useState)(false);
-    const [previewBytes, setPreviewBytes] = (0, import_react30.useState)(null);
-    const [echoOn, setEchoOn, echoSaved] = yl("qg.echo.v1", false);
-    const [echoAmount, setEchoAmount, echoAmountSaved] = yl("qg.echo.amount.v1", 0.42);
+    const audioRef = (0, import_react31.useRef)(null);
+    const cacheRef = (0, import_react31.useRef)(null);
+    const graphRef = (0, import_react31.useRef)(null);
+    const [track, setTrack] = (0, import_react31.useState)(null);
+    const [playing, setPlaying] = (0, import_react31.useState)(false);
+    const [loading, setLoading] = (0, import_react31.useState)(null);
+    const [loadingMb, setLoadingMb] = (0, import_react31.useState)(null);
+    const [time, setTime] = (0, import_react31.useState)(0);
+    const [duration, setDuration] = (0, import_react31.useState)(0);
+    const [error, setError] = (0, import_react31.useState)(null);
+    const [previewing, setPreviewing] = (0, import_react31.useState)(false);
+    const [previewBytes, setPreviewBytes] = (0, import_react31.useState)(null);
+    const [echoOn, setEchoOn, echoSaved] = useDeviceState("qg.echo.v1", false);
+    const [echoAmount, setEchoAmount, echoAmountSaved] = useDeviceState("qg.echo.amount.v1", 0.42);
     const echo = { on: echoSaved.ready ? echoOn : false, amount: echoAmountSaved.ready ? echoAmount : 0.42 };
-    const ensureGraph = (0, import_react30.useCallback)(() => {
+    const ensureGraph = (0, import_react31.useCallback)(() => {
       if (graphRef.current) return graphRef.current;
       const audio = audioRef.current;
       if (!audio) return null;
@@ -13415,7 +13405,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       graphRef.current = { ctx, dry, wet };
       return graphRef.current;
     }, []);
-    const applyEcho = (0, import_react30.useCallback)(
+    const applyEcho = (0, import_react31.useCallback)(
       (on2, amount) => {
         const graph = ensureGraph();
         if (!graph) return;
@@ -13427,7 +13417,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       },
       [ensureGraph]
     );
-    const preview = (0, import_react30.useCallback)(
+    const preview = (0, import_react31.useCallback)(
       async (surah) => {
         const reciter = reciterById(reciterId);
         if (!reciter.surahs.includes(surah)) {
@@ -13460,7 +13450,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       },
       [reciterId, applyEcho, echo.on, echo.amount]
     );
-    const play = (0, import_react30.useCallback)(
+    const play = (0, import_react31.useCallback)(
       async (surah, requestedReciter) => {
         setPreviewing(false);
         setPreviewBytes(null);
@@ -13502,16 +13492,16 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       },
       [reciterId, applyEcho, echo.on, echo.amount]
     );
-    const nextSurah = (0, import_react30.useMemo)(() => {
+    const nextSurah = (0, import_react31.useMemo)(() => {
       if (!track) return null;
       const reciter = reciterById(track.reciterId);
       const later = reciter.surahs.filter((n) => n > track.surah);
       return later.length ? later[0] : null;
     }, [track]);
-    const goNext = (0, import_react30.useCallback)(() => {
+    const goNext = (0, import_react31.useCallback)(() => {
       if (nextSurah) void play(nextSurah);
     }, [nextSurah, play]);
-    const toggle = (0, import_react30.useCallback)(() => {
+    const toggle = (0, import_react31.useCallback)(() => {
       const audio = audioRef.current;
       if (!audio) return;
       if (!track) {
@@ -13521,13 +13511,13 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       if (audio.paused) void audio.play().catch(() => setError("\u0645\u0634 \u0642\u0627\u062F\u0631 \u0623\u0634\u063A\u0651\u0644 \u0627\u0644\u0635\u0648\u062A. \u062C\u0631\u0651\u0628 \u062A\u0627\u0646\u064A."));
       else audio.pause();
     }, [track, play]);
-    const seek = (0, import_react30.useCallback)((seconds) => {
+    const seek = (0, import_react31.useCallback)((seconds) => {
       const audio = audioRef.current;
       if (!audio) return;
       audio.currentTime = seconds;
       setTime(seconds);
     }, []);
-    (0, import_react30.useEffect)(() => {
+    (0, import_react31.useEffect)(() => {
       const audio = audioRef.current;
       if (!audio) return;
       const onEnded = () => {
@@ -13686,12 +13676,12 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     return `${arNum(days)} \u064A\u0648\u0645 \u0645\u062A\u062A\u0627\u0644\u064A`;
   }
   function useWird() {
-    const [wird, setWird] = (0, import_react30.useState)(() => readWird() ?? DEFAULT_WIRD);
-    (0, import_react30.useEffect)(() => {
+    const [wird, setWird] = (0, import_react31.useState)(() => readWird() ?? DEFAULT_WIRD);
+    (0, import_react31.useEffect)(() => {
       const stored = readWird();
       if (stored) setWird(stored);
     }, []);
-    const save = (0, import_react30.useCallback)((next) => {
+    const save = (0, import_react31.useCallback)((next) => {
       setWird(next);
       writeWird(next);
     }, []);
@@ -13699,7 +13689,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
   }
   function WirdCard() {
     const [state, setWird] = useWird();
-    const [editing, setEditing] = (0, import_react30.useState)(false);
+    const [editing, setEditing] = (0, import_react31.useState)(false);
     const today = cairoDate();
     const portion = portionFor(state);
     const doneToday = state.done.includes(today);
@@ -13783,17 +13773,17 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     ] });
   }
   function Home() {
-    const [query, setQuery] = (0, import_react30.useState)("");
-    const [bookmarks] = yl("qg.bookmarks.v1", []);
-    const [lastRead] = yl("qg.last.v1", null);
+    const [query, setQuery] = (0, import_react31.useState)("");
+    const [bookmarks] = useDeviceState("qg.bookmarks.v1", []);
+    const [lastRead] = useDeviceState("qg.last.v1", null);
     const trimmed = query.trim();
-    const surahMatches = (0, import_react30.useMemo)(() => trimmed ? matchSurahs(trimmed) : [], [trimmed]);
-    const [verses, setVerses] = (0, import_react30.useState)({
+    const surahMatches = (0, import_react31.useMemo)(() => trimmed ? matchSurahs(trimmed) : [], [trimmed]);
+    const [verses, setVerses] = (0, import_react31.useState)({
       status: "idle",
       hits: [],
       total: 0
     });
-    (0, import_react30.useEffect)(() => {
+    (0, import_react31.useEffect)(() => {
       setVerses({ status: "idle", hits: [], total: 0 });
     }, [trimmed]);
     const runSearch = async () => {
@@ -13805,7 +13795,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
         setVerses({ status: "error", hits: [], total: 0 });
       }
     };
-    const markedSurahs = (0, import_react30.useMemo)(() => new Set((bookmarks ?? []).map((b) => b.n)), [bookmarks]);
+    const markedSurahs = (0, import_react31.useMemo)(() => new Set((bookmarks ?? []).map((b) => b.n)), [bookmarks]);
     const lastSurah = lastRead ? surahByNumber(lastRead.n) : void 0;
     return /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("div", { className: "qg-view", children: [
       /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(VerseCover, {}),
@@ -13885,12 +13875,12 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
   }
   function Player({ surah: currentSurah }) {
     const player = usePlayer();
-    const [reciterId] = yl("qg.reciter.v1", DEFAULT_RECITER);
+    const [reciterId] = useDeviceState("qg.reciter.v1", DEFAULT_RECITER);
     const surahNumber = player.track?.surah ?? currentSurah;
     const surah = surahByNumber(surahNumber);
     const reciter = reciterById(player.track?.reciterId ?? reciterId ?? DEFAULT_RECITER);
     const isCurrent = !player.track || player.track.surah === currentSurah;
-    const [ask, setAsk] = (0, import_react30.useState)(null);
+    const [ask, setAsk] = (0, import_react31.useState)(null);
     const onPlay = () => {
       if (isCurrent && player.track) {
         player.toggle();
@@ -14042,15 +14032,15 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     const number = Number(pathname.split("/")[2] || "1");
     const surah = surahByNumber(number) ?? surahs[0];
     const player = usePlayer();
-    const [fontSize, setFontSize, fontSaved] = yl("qg.font.v1", 26);
-    const [bookmarks, setBookmarks, bookmarksSaved] = yl("qg.bookmarks.v1", []);
-    const [lastRead, setLastRead, lastSaved] = yl("qg.last.v1", null);
+    const [fontSize, setFontSize, fontSaved] = useDeviceState("qg.font.v1", 26);
+    const [bookmarks, setBookmarks, bookmarksSaved] = useDeviceState("qg.bookmarks.v1", []);
+    const [lastRead, setLastRead, lastSaved] = useDeviceState("qg.last.v1", null);
     const [wird] = useWird();
-    const [reciterId] = yl("qg.reciter.v1", DEFAULT_RECITER);
-    const [ayahs, setAyahs] = (0, import_react30.useState)(() => cachedSurahText(surah.n));
-    const [textError, setTextError] = (0, import_react30.useState)(false);
-    const [attempt, setAttempt] = (0, import_react30.useState)(0);
-    (0, import_react30.useEffect)(() => {
+    const [reciterId] = useDeviceState("qg.reciter.v1", DEFAULT_RECITER);
+    const [ayahs, setAyahs] = (0, import_react31.useState)(() => cachedSurahText(surah.n));
+    const [textError, setTextError] = (0, import_react31.useState)(false);
+    const [attempt, setAttempt] = (0, import_react31.useState)(0);
+    (0, import_react31.useEffect)(() => {
       let cancelled = false;
       const ready = cachedSurahText(surah.n);
       if (ready) {
@@ -14069,12 +14059,12 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
         cancelled = true;
       };
     }, [surah.n, attempt]);
-    (0, import_react30.useEffect)(() => {
+    (0, import_react31.useEffect)(() => {
       if (lastSaved.ready && lastRead?.n !== surah.n) setLastRead({ n: surah.n, a: 1 });
     }, [surah.n, lastSaved.ready, lastRead?.n, setLastRead]);
     const wirdSurah = wird?.cursor.s;
     const wirdAyah = wird?.cursor.a;
-    (0, import_react30.useEffect)(() => {
+    (0, import_react31.useEffect)(() => {
       if (!ayahs || wirdSurah !== surah.n || !wirdAyah) return;
       const target = document.getElementById(`ay-${wirdAyah}`);
       if (target) target.scrollIntoView({ block: "center" });
@@ -14205,7 +14195,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     ] });
   }
   function DhikrCard({ text, repeat }) {
-    const [count, setCount] = (0, import_react30.useState)(0);
+    const [count, setCount] = (0, import_react31.useState)(0);
     const done = count >= repeat;
     return /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("article", { className: `qg-dhikr${done ? " is-done" : ""}`, children: [
       /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("p", { className: "qg-dhikr-text", children: text }),
@@ -14246,7 +14236,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     ] });
   }
   function Saved() {
-    const [bookmarks, setBookmarks, bookmarksSaved] = yl("qg.bookmarks.v1", []);
+    const [bookmarks, setBookmarks, bookmarksSaved] = useDeviceState("qg.bookmarks.v1", []);
     const items = bookmarks ?? [];
     const remove = (n, a) => {
       if (!bookmarksSaved.ready) return;
@@ -14277,7 +14267,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     ] });
   }
   function Reciters() {
-    const [reciterId, setReciterId, saved] = yl("qg.reciter.v1", DEFAULT_RECITER);
+    const [reciterId, setReciterId, saved] = useDeviceState("qg.reciter.v1", DEFAULT_RECITER);
     const player = usePlayer();
     const current = reciterId ?? DEFAULT_RECITER;
     const groups = [
@@ -14394,13 +14384,13 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     ] });
   }
   function App() {
-    const [reciterId, , reciterSaved] = yl("qg.reciter.v1", DEFAULT_RECITER);
-    const [autoplay, setAutoplay, autoplaySaved] = yl("qg.autoplay.v1", true);
-    const [bg, setBg, bgSaved] = yl("qg.bg.v1", "navy");
-    const [accentId, setAccentId, accentSaved] = yl("qg.accent.v1", "blue");
+    const [reciterId, , reciterSaved] = useDeviceState("qg.reciter.v1", DEFAULT_RECITER);
+    const [autoplay, setAutoplay, autoplaySaved] = useDeviceState("qg.autoplay.v1", true);
+    const [bg, setBg, bgSaved] = useDeviceState("qg.bg.v1", "navy");
+    const [accentId, setAccentId, accentSaved] = useDeviceState("qg.accent.v1", "blue");
     const { pathname } = useLocation();
-    const [mounted, setMounted] = (0, import_react30.useState)(false);
-    (0, import_react30.useEffect)(() => {
+    const [mounted, setMounted] = (0, import_react31.useState)(false);
+    (0, import_react31.useEffect)(() => {
       setMounted(true);
     }, []);
     const activeBg = bgSaved.ready && isBg(bg) ? bg : "navy";
@@ -14444,13 +14434,13 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     ) });
   }
   function Listen() {
-    const [reciterId] = yl("qg.reciter.v1", DEFAULT_RECITER);
+    const [reciterId] = useDeviceState("qg.reciter.v1", DEFAULT_RECITER);
     const reciter = reciterById(reciterId ?? DEFAULT_RECITER);
     const player = usePlayer();
-    const [sizes, setSizes] = (0, import_react30.useState)({});
-    const [pending, setPending] = (0, import_react30.useState)(false);
-    const [started, setStarted] = (0, import_react30.useState)(false);
-    (0, import_react30.useEffect)(() => {
+    const [sizes, setSizes] = (0, import_react31.useState)({});
+    const [pending, setPending] = (0, import_react31.useState)(false);
+    const [started, setStarted] = (0, import_react31.useState)(false);
+    (0, import_react31.useEffect)(() => {
       if (!started) return;
       let cancelled = false;
       const list2 = [...reciter.surahs].sort((a, b) => a - b);
@@ -14542,13 +14532,13 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
   ] });
   var IconStar4 = () => /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("svg", { viewBox: "0 0 24 24", width: "15", height: "15", "aria-hidden": "true", children: /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("path", { d: "M12 3.4l1.9 5.7 5.7 1.9-5.7 1.9L12 18.6l-1.9-5.7L4.4 11l5.7-1.9z", fill: "none", stroke: "currentColor", strokeWidth: "1.1", strokeLinejoin: "round" }) });
   function Greeting() {
-    const [enabled, setEnabled, enabledSaved] = yl("qg.greet.v1", true);
+    const [enabled, setEnabled, enabledSaved] = useDeviceState("qg.greet.v1", true);
     const player = usePlayer();
-    const text = (0, import_react30.useMemo)(greetingText, []);
+    const text = (0, import_react31.useMemo)(greetingText, []);
     const on2 = enabledSaved.ready ? enabled : true;
-    const [voice, setVoice] = (0, import_react30.useState)(null);
-    const [voiceChecked, setVoiceChecked] = (0, import_react30.useState)(false);
-    (0, import_react30.useEffect)(() => {
+    const [voice, setVoice] = (0, import_react31.useState)(null);
+    const [voiceChecked, setVoiceChecked] = (0, import_react31.useState)(false);
+    (0, import_react31.useEffect)(() => {
       if (typeof window === "undefined" || !("speechSynthesis" in window)) {
         setVoiceChecked(true);
         return;
@@ -14563,7 +14553,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       synth.addEventListener("voiceschanged", pick);
       return () => synth.removeEventListener("voiceschanged", pick);
     }, []);
-    const speak = (0, import_react30.useCallback)(() => {
+    const speak = (0, import_react31.useCallback)(() => {
       if (!on2 || !voice || typeof window === "undefined") return;
       if (player.playing) return;
       const synth = window.speechSynthesis;
@@ -14576,7 +14566,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       utterance.volume = 0.9;
       synth.speak(utterance);
     }, [on2, voice, text, player.playing]);
-    (0, import_react30.useEffect)(() => {
+    (0, import_react31.useEffect)(() => {
       if (!on2 || !voice || typeof window === "undefined") return;
       const once = () => speak();
       window.addEventListener("pointerdown", once, { once: true });
@@ -14610,7 +14600,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     ] });
   }
   function Browse({ marked }) {
-    const [filter, setFilter] = (0, import_react30.useState)("all");
+    const [filter, setFilter] = (0, import_react31.useState)("all");
     const filters = [
       { id: "all", label: "\u0627\u0644\u0643\u0644" },
       { id: "\u0645\u0643\u064A\u0629", label: "\u0645\u0643\u064A\u0629" },
@@ -14649,8 +14639,8 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     ] });
   }
   function ReadingProgress() {
-    const [percent, setPercent] = (0, import_react30.useState)(0);
-    (0, import_react30.useEffect)(() => {
+    const [percent, setPercent] = (0, import_react31.useState)(0);
+    (0, import_react31.useEffect)(() => {
       const read = () => {
         const doc = document.documentElement;
         const max = doc.scrollHeight - window.innerHeight;
