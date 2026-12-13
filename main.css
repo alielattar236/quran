@@ -7520,3 +7520,5 @@ body {
 /*! tailwindcss v3.4.19 | MIT License | https://tailwindcss.com*/
 
 a.qg-qibla-cta{margin-top:14px;display:flex;align-items:center;justify-content:center;box-sizing:border-box;margin-top:14px;text-decoration:none}
+
+@media (max-width: 400px){.qg-tab{padding:8px 9px;font-size:12.5px}}
