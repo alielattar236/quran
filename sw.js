@@ -1,6 +1,6 @@
-const SHELL_CACHE = 'qg-shell-v22';
+const SHELL_CACHE = 'qg-shell-v23';
 const AUDIO_CACHE = 'qg-audio-v1';
-const SHELL = ['./', 'index.html', 'main.js?v=19', 'main.css?v=22', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png'];
+const SHELL = ['./', 'index.html', 'main.js?v=20', 'main.css?v=23', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png'];
 const ASSETS = ['assets/2L3TNOC4.woff2','assets/6HBTCF3E.woff2','assets/7UAGB34N.woff2','assets/DCUCO6EG.woff2','assets/E34RMFMI.woff2','assets/EDUFJISK.woff2','assets/ESVYJHOG.woff2','assets/GWBPHQBQ.woff2','assets/KZYIEKM3.woff2','assets/PWNICP73.woff2','assets/RK4X2PXO.woff2','assets/Z55ER44I.woff2','assets/ZITNQAWX.woff2'];
 
 self.addEventListener('install', (event) => {
