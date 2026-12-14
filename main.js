@@ -12445,7 +12445,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
   }
 
   // src/App.tsx
-  var import_react38 = __toESM(require_react());
+  var import_react37 = __toESM(require_react());
 
   // src/audio-net.ts
   var sizeCache = /* @__PURE__ */ new Map();
@@ -13417,7 +13417,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
   // src/Qibla.tsx
   var import_jsx_runtime27 = __toESM(require_jsx_runtime());
   var ALIGN_DEG = 5;
-  var ASSET_VERSION = "98";
+  var ASSET_VERSION = "99";
   var ALIGN_HOLD_MS = 700;
   var REARM_DEG = 14;
   var SMOOTH = 0.18;
@@ -14585,525 +14585,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
   }
 
   // src/Qisas.tsx
-  var import_react36 = __toESM(require_react());
-
-  // src/qisas-art.tsx
   var import_react35 = __toESM(require_react());
-  var import_jsx_runtime31 = __toESM(require_jsx_runtime());
-  var GOLD = "#d9b566";
-  var PALE = "#f0d9a0";
-  var CREAM = "#fdf3d8";
-  function Plate({ id: id2, sky, children }) {
-    return /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)("svg", { className: "qg-plate", viewBox: "0 0 640 360", preserveAspectRatio: "xMidYMid slice", "aria-hidden": "true", focusable: "false", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)("defs", { children: [
-        /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)("linearGradient", { id: `${id2}-s`, x1: "0", y1: "0", x2: "0", y2: "1", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("stop", { offset: "0%", stopColor: sky[0] }),
-          /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("stop", { offset: "46%", stopColor: sky[1] }),
-          /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("stop", { offset: "72%", stopColor: sky[2] }),
-          /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("stop", { offset: "100%", stopColor: "#060309" })
-        ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)("linearGradient", { id: `${id2}-hz`, x1: "0", y1: "0", x2: "0", y2: "1", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("stop", { offset: "0%", stopColor: PALE, stopOpacity: "0" }),
-          /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("stop", { offset: "62%", stopColor: PALE, stopOpacity: "0.22" }),
-          /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("stop", { offset: "100%", stopColor: PALE, stopOpacity: "0" })
-        ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)("radialGradient", { id: `${id2}-g`, children: [
-          /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("stop", { offset: "0%", stopColor: CREAM, stopOpacity: "0.95" }),
-          /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("stop", { offset: "38%", stopColor: PALE, stopOpacity: "0.4" }),
-          /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("stop", { offset: "100%", stopColor: PALE, stopOpacity: "0" })
-        ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)("linearGradient", { id: `${id2}-b`, x1: "0", y1: "0", x2: "0", y2: "1", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("stop", { offset: "0%", stopColor: CREAM, stopOpacity: "0.5" }),
-          /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("stop", { offset: "100%", stopColor: CREAM, stopOpacity: "0" })
-        ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)("linearGradient", { id: `${id2}-h`, x1: "0", y1: "0", x2: "0", y2: "1", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("stop", { offset: "0%", stopColor: PALE, stopOpacity: "0" }),
-          /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("stop", { offset: "100%", stopColor: PALE, stopOpacity: "0.15" })
-        ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)("radialGradient", { id: `${id2}-v`, cx: "0.5", cy: "0.45", r: "0.8", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("stop", { offset: "52%", stopColor: "#000", stopOpacity: "0" }),
-          /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("stop", { offset: "100%", stopColor: "#000", stopOpacity: "0.55" })
-        ] })
-      ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("rect", { width: "640", height: "360", fill: `url(#${id2}-s)` }),
-      /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("rect", { y: "120", width: "640", height: "150", fill: `url(#${id2}-hz)` }),
-      children,
-      /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("rect", { width: "640", height: "360", fill: `url(#${id2}-v)` })
-    ] });
-  }
-  function Beam({ id: id2, x: x2 = 320, w: w2 = 50, top = 10, bottom = 290, o = 1 }) {
-    const half = w2 / 2;
-    return /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)("g", { opacity: o, children: [
-      /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("ellipse", { cx: x2, cy: top + 20, rx: w2 * 2.1, ry: w2 * 1.7, fill: `url(#${id2}-g)`, opacity: "0.85" }),
-      /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("ellipse", { cx: x2, cy: bottom - 6, rx: w2 * 1.5, ry: w2 * 0.5, fill: `url(#${id2}-g)`, opacity: "0.75" }),
-      /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("path", { d: `M${x2 - half * 1.5} ${top} L${x2 + half * 1.5} ${top} L${x2 + half * 0.45} ${bottom} L${x2 - half * 0.45} ${bottom} Z`, fill: `url(#${id2}-b)`, opacity: "0.5" }),
-      /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("path", { d: `M${x2 - half * 0.42} ${top} L${x2 + half * 0.42} ${top} L${x2 + half * 0.16} ${bottom} L${x2 - half * 0.16} ${bottom} Z`, fill: CREAM, opacity: "0.55" }),
-      /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("path", { d: `M${x2 - half * 0.12} ${top} L${x2 + half * 0.12} ${top} L${x2 + half * 0.05} ${bottom} L${x2 - half * 0.05} ${bottom} Z`, fill: "#fffdf4", opacity: "0.7" })
-    ] });
-  }
-  function Stars({ n = 40, y = 220, seed = 0 }) {
-    const out = [];
-    for (let i = 0; i < n; i += 1) {
-      const k3 = i + seed * 17;
-      out.push(/* @__PURE__ */ (0, import_jsx_runtime31.jsx)("circle", { cx: k3 * 137.5 % 632 + 4, cy: k3 * 71.3 % y + 6, r: i % 9 === 0 ? 1.6 : i % 3 === 0 ? 1 : 0.7, fill: CREAM, opacity: 0.22 + k3 * 13 % 62 / 100 }, i));
-    }
-    return /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("g", { children: out });
-  }
-  function Dunes({ base = 276, tone = "#150a11" }) {
-    return /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)("g", { children: [
-      /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("path", { d: `M0 ${base} C 130 ${base - 30}, 250 ${base + 14}, 360 ${base - 8} C 480 ${base - 34}, 570 ${base + 16}, 640 ${base - 4} L640 360 L0 360 Z`, fill: tone }),
-      /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("path", { d: `M0 ${base} C 130 ${base - 30}, 250 ${base + 14}, 360 ${base - 8} C 480 ${base - 34}, 570 ${base + 16}, 640 ${base - 4}`, fill: "none", stroke: PALE, strokeOpacity: "0.16", strokeWidth: "1.4" }),
-      /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("path", { d: `M0 ${base + 38} C 160 ${base + 8}, 280 ${base + 52}, 420 ${base + 24} C 530 ${base + 2}, 590 ${base + 48}, 640 ${base + 30} L640 360 L0 360 Z`, fill: "#08030a" })
-    ] });
-  }
-  function Water({ id: id2, y = 250, h: h2 = 110 }) {
-    return /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)("g", { children: [
-      /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("rect", { x: "0", y, width: "640", height: h2, fill: "#08101d" }),
-      /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("rect", { x: "0", y, width: "640", height: h2, fill: `url(#${id2}-h)`, opacity: "0.6" }),
-      [0, 1, 2, 3, 4, 5].map((i) => /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("path", { d: `M10 ${y + 16 + i * 15} q 40 -6 80 0 t 80 0 t 80 0 t 80 0 t 80 0 t 80 0 t 80 0`, fill: "none", stroke: PALE, strokeOpacity: 0.1 + i * 0.03, strokeWidth: "1.2" }, i))
-    ] });
-  }
-  function Fire({ id: id2, x: x2 = 320, y = 300, s = 1 }) {
-    return /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)("g", { transform: `translate(${x2} ${y}) scale(${s})`, children: [
-      /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("ellipse", { cx: "0", cy: "-70", rx: "160", ry: "130", fill: `url(#${id2}-g)`, opacity: "0.5" }),
-      /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("path", { d: "M-78 0 C -88 -54, -44 -78, -32 -130 C -10 -98, -6 -66, 0 -76 C 10 -118, 28 -140, 44 -162 C 56 -108, 76 -76, 66 -32 C 60 -6, 32 0, 0 2 C -28 4, -70 6, -78 0 Z", fill: "#df8438", opacity: "0.85" }),
-      /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("path", { d: "M-44 2 C -50 -38, -24 -54, -18 -92 C -2 -66, 2 -44, 8 -52 C 18 -82, 28 -94, 34 -112 C 42 -76, 52 -50, 46 -22 C 40 -4, 22 2, 0 4 C -20 6, -38 6, -44 2 Z", fill: PALE, opacity: "0.9" }),
-      /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("path", { d: "M-18 4 C -22 -20, -8 -32, -4 -52 C 8 -32, 12 -20, 14 -6 C 14 2, 4 6, -2 6 C -10 6, -16 6, -18 4 Z", fill: CREAM })
-    ] });
-  }
-  function Palm({ x: x2, y, s = 1, tone = "#080309" }) {
-    return /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)("g", { transform: `translate(${x2} ${y}) scale(${s})`, fill: tone, children: [
-      /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("path", { d: "M0 0 C -5 -32, -2 -62, 5 -88 L13 -88 C 7 -60, 7 -30, 11 0 Z" }),
-      [-1, 1].map(
-        (d) => [0, 1, 2].map((i) => /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("path", { d: `M9 -88 C ${9 + d * (36 + i * 12)} ${-100 - i * 6}, ${9 + d * (54 + i * 12)} ${-86 + i * 4}, ${9 + d * (62 + i * 14)} ${-70 + i * 10}`, fill: "none", stroke: tone, strokeWidth: "4", strokeLinecap: "round" }, `${d}${i}`))
-      )
-    ] });
-  }
-  function Skyline({ x: x2 = 0, y = 300, s = 1, tone = "#0c050c" }) {
-    return /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)("g", { transform: `translate(${x2} ${y}) scale(${s})`, fill: tone, children: [
-      /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("rect", { x: "30", y: "-58", width: "54", height: "58" }),
-      /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("rect", { x: "96", y: "-86", width: "38", height: "86" }),
-      /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("rect", { x: "146", y: "-44", width: "62", height: "44" }),
-      /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("rect", { x: "220", y: "-72", width: "44", height: "72" }),
-      /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("rect", { x: "276", y: "-34", width: "70", height: "34" }),
-      /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("rect", { x: "358", y: "-94", width: "40", height: "94" }),
-      /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("rect", { x: "410", y: "-52", width: "56", height: "52" }),
-      /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("rect", { x: "478", y: "-76", width: "46", height: "76" }),
-      /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("rect", { x: "536", y: "-40", width: "64", height: "40" }),
-      /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("path", { d: "M96 -86 l19 -24 19 24 Z" }),
-      /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("path", { d: "M358 -94 l20 -26 20 26 Z" }),
-      /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("path", { d: "M220 -72 l22 -22 22 22 Z" })
-    ] });
-  }
-  function Mountain({ x: x2 = 320, y = 300, s = 1, tone = "#0c0509", lit }) {
-    return /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)("g", { transform: `translate(${x2} ${y}) scale(${s})`, children: [
-      /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("path", { d: "M-280 0 L-130 -156 L-46 -74 L40 -196 L146 -62 L236 -136 L310 0 Z", fill: tone }),
-      lit ? /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("path", { d: "M40 -196 L74 -152 L40 -126 L6 -152 Z", fill: PALE, opacity: "0.35" }) : null
-    ] });
-  }
-  function Ark({ x: x2 = 320, y = 268, s = 1, tone = "#0a0409" }) {
-    return /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)("g", { transform: `translate(${x2} ${y}) scale(${s})`, children: [
-      /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("path", { d: "M-150 0 C -140 36, 140 36, 150 0 L120 -20 L-120 -20 Z", fill: tone }),
-      /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("path", { d: "M-118 -20 L-104 -72 L104 -72 L118 -20 Z", fill: tone, opacity: "0.94" }),
-      /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("path", { d: "M-38 -72 L-38 -112 L38 -112 L38 -72 Z", fill: tone }),
-      /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("path", { d: "M-150 0 C -140 36, 140 36, 150 0", fill: "none", stroke: GOLD, strokeOpacity: "0.34", strokeWidth: "1.6" }),
-      /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("path", { d: "M-104 -72 L104 -72", stroke: GOLD, strokeOpacity: "0.22", strokeWidth: "1.4" })
-    ] });
-  }
-  function Whale({ x: x2 = 320, y = 250, s = 1 }) {
-    return /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)("g", { transform: `translate(${x2} ${y}) scale(${s})`, fill: "#05080f", stroke: GOLD, strokeOpacity: "0.2", strokeWidth: "1.4", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("path", { d: "M-180 0 C -158 -74, -44 -90, 62 -72 C 124 -62, 164 -30, 180 -4 C 152 44, 40 58, -62 46 C -134 36, -174 22, -180 0 Z" }),
-      /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("path", { d: "M180 -4 C 200 -34, 220 -42, 232 -54 C 222 -22, 218 -6, 214 12 C 204 6, 192 0, 180 -4 Z" })
-    ] });
-  }
-  function Mihrab({ x: x2 = 320, y = 336, s = 1, tone = "#0b050b" }) {
-    return /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)("g", { transform: `translate(${x2} ${y}) scale(${s})`, fill: "none", stroke: tone, children: [
-      /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("path", { d: "M-116 0 L-116 -124 C -116 -196, 116 -196, 116 -124 L116 0", strokeWidth: "16" }),
-      /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("path", { d: "M-74 0 L-74 -120 C -74 -168, 74 -168, 74 -120 L74 0", strokeWidth: "4", strokeOpacity: "0.55" })
-    ] });
-  }
-  function Well({ x: x2 = 320, y = 306, s = 1 }) {
-    return /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)("g", { transform: `translate(${x2} ${y}) scale(${s})`, children: [
-      /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("ellipse", { cx: "0", cy: "0", rx: "88", ry: "22", fill: "#04020a" }),
-      /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("path", { d: "M-88 -4 C -88 -36, -42 -48, 0 -48 C 42 -48, 88 -36, 88 -4", fill: "#0a0409" }),
-      /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("ellipse", { cx: "0", cy: "-4", rx: "88", ry: "22", fill: "none", stroke: GOLD, strokeOpacity: "0.26", strokeWidth: "2" }),
-      /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("path", { d: "M-72 -46 L-72 -152 M72 -46 L72 -152 M-72 -152 L72 -152", stroke: "#0a0409", strokeWidth: "6" }),
-      /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("path", { d: "M0 -152 L0 -106", stroke: PALE, strokeOpacity: "0.45", strokeWidth: "2" })
-    ] });
-  }
-  function Palace({ x: x2 = 320, y = 336, s = 1 }) {
-    return /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)("g", { transform: `translate(${x2} ${y}) scale(${s})`, fill: "#0b050b", children: [
-      [-150, -90, -30, 30, 90, 150].map((px) => /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("rect", { x: px - 11, y: "-190", width: "22", height: "190" }, px)),
-      /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("rect", { x: "-176", y: "-208", width: "352", height: "18" }),
-      /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("path", { d: "M-176 -208 L-120 -244 L-64 -208 Z" }),
-      /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("path", { d: "M64 -208 L120 -244 L176 -208 Z" }),
-      /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("path", { d: "M-30 -208 L0 -252 L30 -208 Z" })
-    ] });
-  }
-  function Ship({ x: x2 = 320, y = 270, s = 1 }) {
-    return /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)("g", { transform: `translate(${x2} ${y}) scale(${s})`, fill: "#080409", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("path", { d: "M-96 0 C -84 22, 84 22, 96 0 L76 -12 L-76 -12 Z" }),
-      /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("path", { d: "M-2 -12 L-2 -112", stroke: "#080409", strokeWidth: "5" }),
-      /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("path", { d: "M0 -110 C 40 -96, 54 -70, 50 -34 L0 -34 Z" }),
-      /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("path", { d: "M-4 -100 C -36 -88, -46 -66, -42 -38 L-4 -38 Z" }),
-      /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("path", { d: "M-96 0 C -84 22, 84 22, 96 0", fill: "none", stroke: GOLD, strokeOpacity: "0.3", strokeWidth: "1.5" })
-    ] });
-  }
-  function Camel({ x: x2 = 400, y = 292, s = 1 }) {
-    return /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)("g", { transform: `translate(${x2} ${y}) scale(${s})`, fill: "#0a0407", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("path", { d: "M-72 0 C -78 -22, -62 -38, -40 -40 C -26 -42, -14 -54, -4 -62 C 10 -70, 28 -64, 34 -48 C 40 -32, 36 -16, 44 -8 L50 0 L32 0 L26 -12 L-22 -12 L-26 0 Z" }),
-      /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("path", { d: "M34 -48 C 44 -62, 54 -66, 62 -60 C 56 -52, 50 -46, 44 -40 Z" }),
-      /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("path", { d: "M-40 -40 C -46 -52, -40 -60, -30 -60", fill: "none", stroke: "#0a0407", strokeWidth: "5", strokeLinecap: "round" })
-    ] });
-  }
-  function Cave({ x: x2 = 320, y = 340, s = 1 }) {
-    return /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)("g", { transform: `translate(${x2} ${y}) scale(${s})`, fill: "#0a0409", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("path", { d: "M-260 0 L-260 -120 C -240 -200, -140 -230, -70 -200 L-40 -186 L-10 -200 C 60 -232, 150 -206, 176 -140 L190 0 Z" }),
-      /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("path", { d: "M-46 0 C -50 -60, -30 -110, 0 -118 C 30 -110, 50 -60, 46 0 Z", fill: "#04010a" }),
-      [0, 1, 2, 3].map((i) => /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("path", { d: `M-44 ${-20 - i * 22} q 44 ${12 + i * 4} 88 0`, fill: "none", stroke: PALE, strokeOpacity: "0.18", strokeWidth: "1" }, i))
-    ] });
-  }
-  function Door({ x: x2 = 320, y = 340, s = 1 }) {
-    return /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)("g", { transform: `translate(${x2} ${y}) scale(${s})`, children: [
-      /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("rect", { x: "-230", y: "-260", width: "460", height: "260", fill: "#0b050a" }),
-      /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("path", { d: "M-46 0 L-46 -104 C -46 -150, 46 -150, 46 -104 L46 0 Z", fill: "#05020a" }),
-      /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("path", { d: "M-46 0 L-46 -104 C -46 -150, 46 -150, 46 -104 L46 0", fill: "none", stroke: GOLD, strokeOpacity: "0.3", strokeWidth: "2" }),
-      /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("circle", { cx: "30", cy: "-52", r: "3", fill: GOLD, opacity: "0.7" })
-    ] });
-  }
-  function Idols({ x: x2 = 320, y = 316, s = 1 }) {
-    return /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)("g", { transform: `translate(${x2} ${y}) scale(${s})`, fill: "#0b050b", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("rect", { x: "-150", y: "-84", width: "34", height: "84" }),
-      /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("rect", { x: "-96", y: "-66", width: "30", height: "66" }),
-      /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("rect", { x: "-40", y: "-92", width: "30", height: "92" }),
-      /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("rect", { x: "16", y: "-58", width: "34", height: "58" }),
-      /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("rect", { x: "66", y: "-104", width: "38", height: "104" }),
-      /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("rect", { x: "120", y: "-70", width: "30", height: "70" }),
-      /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("g", { transform: "rotate(-24 90 20)", children: /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("rect", { x: "56", y: "-118", width: "38", height: "104" }) }),
-      /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("rect", { x: "-160", y: "-4", width: "320", height: "10" })
-    ] });
-  }
-  function Plant({ x: x2 = 320, y = 320, s = 1 }) {
-    return /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)("g", { transform: `translate(${x2} ${y}) scale(${s})`, children: [
-      /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("path", { d: "M0 0 C -6 -30, -2 -54, 4 -76", fill: "none", stroke: "#1b2a18", strokeWidth: "6" }),
-      [0, 1, 2, 3, 4].map((i) => /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("ellipse", { cx: i % 2 ? 30 + i * 8 : -26 - i * 8, cy: -30 - i * 14, rx: "30", ry: "17", fill: "#1b2a18", transform: `rotate(${i % 2 ? 18 : -18} ${i % 2 ? 30 + i * 8 : -26 - i * 8} ${-30 - i * 14})` }, i)),
-      /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("ellipse", { cx: "0", cy: "-78", rx: "18", ry: "14", fill: "#22351d" })
-    ] });
-  }
-  function Granary({ x: x2 = 320, y = 330, s = 1 }) {
-    return /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)("g", { transform: `translate(${x2} ${y}) scale(${s})`, fill: "#0b050b", children: [
-      [-180, -120, -60, 0, 60, 120, 180].map((px) => /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("path", { d: `M${px - 26} 0 L${px - 22} -96 C ${px - 20} -128, ${px + 20} -128, ${px + 22} -96 L${px + 26} 0 Z` }, px)),
-      /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("rect", { x: "-210", y: "-8", width: "420", height: "10" })
-    ] });
-  }
-  function Throne({ x: x2 = 320, y = 330, s = 1 }) {
-    return /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)("g", { transform: `translate(${x2} ${y}) scale(${s})`, children: [
-      /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("path", { d: "M-120 0 L-120 -150 C -120 -210, 120 -210, 120 -150 L120 0 Z", fill: "#0b050b" }),
-      /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("path", { d: "M-120 -150 C -120 -210, 120 -210, 120 -150", fill: "none", stroke: GOLD, strokeOpacity: "0.35", strokeWidth: "2" }),
-      /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("rect", { x: "-170", y: "-14", width: "340", height: "14", fill: "#0b050b" }),
-      /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("path", { d: "M-60 -2 L-60 -76 M60 -2 L60 -76", stroke: "#0b050b", strokeWidth: "10" })
-    ] });
-  }
-  function Ashes({ x: x2 = 320, y = 320, s = 1 }) {
-    return /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)("g", { transform: `translate(${x2} ${y}) scale(${s})`, fill: "#0d0a0c", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("path", { d: "M-150 0 L-140 -80 L-60 -104 L20 -88 L90 -100 L150 -70 L156 0 Z" }),
-      /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("path", { d: "M-60 -104 L-40 -150 L10 -158 L40 -120 L20 -88 Z", fill: "#120e11" }),
-      /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("path", { d: "M-40 -150 L-10 -176 L26 -152", fill: "none", stroke: "#171216", strokeWidth: "6" })
-    ] });
-  }
-  function Kaaba({ x: x2 = 320, y = 316, s = 1 }) {
-    return /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)("g", { transform: `translate(${x2} ${y}) scale(${s})`, children: [
-      /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("rect", { x: "-64", y: "-112", width: "128", height: "112", fill: "#0b050b" }),
-      /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("rect", { x: "-64", y: "-112", width: "128", height: "12", fill: GOLD, opacity: "0.4" }),
-      /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("rect", { x: "-64", y: "-74", width: "128", height: "7", fill: GOLD, opacity: "0.25" }),
-      /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("ellipse", { cx: "0", cy: "6", rx: "150", ry: "26", fill: "none", stroke: GOLD, strokeOpacity: "0.2", strokeWidth: "1.4" })
-    ] });
-  }
-  function Cliff({ side = 1, tone = "#180a0e" }) {
-    return /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("g", { transform: side > 0 ? void 0 : "translate(640 0) scale(-1 1)", fill: tone, children: /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("path", { d: "M0 360 L0 150 L92 118 L172 182 L244 138 L306 202 L306 360 Z" }) });
-  }
-  var ART = {
-    garden: (id2) => /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)(Plate, { id: id2, sky: ["#1e0b16", "#3c1122", "#12060d"], children: [
-      /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(Stars, { n: 26, y: 140 }),
-      /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(Beam, { id: id2, x: 470, w: 38, top: 20, bottom: 276, o: 0.75 }),
-      /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(Dunes, { base: 272 }),
-      /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(Palm, { x: 120, y: 302, s: 1.5 }),
-      /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(Palm, { x: 196, y: 314, s: 1.1 }),
-      /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(Palm, { x: 556, y: 308, s: 1.3 })
-    ] }),
-    clay: (id2) => /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)(Plate, { id: id2, sky: ["#251119", "#3f1b23", "#150a10"], children: [
-      /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("rect", { y: "200", width: "640", height: "160", fill: `url(#${id2}-h)`, opacity: "0.4" }),
-      /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("path", { d: "M0 266 C 140 248, 260 286, 400 262 C 510 244, 580 282, 640 266 L640 360 L0 360 Z", fill: "#1a0b12" }),
-      /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("path", { d: "M206 306 C 246 264, 300 250, 340 252 C 394 254, 432 280, 456 310 Z", fill: "#251017" }),
-      /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(Beam, { id: id2, x: 330, w: 74, top: 6, bottom: 312 }),
-      /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("ellipse", { cx: "330", cy: "312", rx: "126", ry: "16", fill: PALE, opacity: "0.12" })
-    ] }),
-    names: (id2) => /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)(Plate, { id: id2, sky: ["#0e0a1c", "#1d1436", "#0a0614"], children: [
-      /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(Stars, { n: 54, y: 300 }),
-      [0, 1, 2, 3, 4, 5, 6, 7].map((i) => /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)("g", { opacity: 0.45 + i % 3 * 0.16, children: [
-        /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("rect", { x: 70 + i * 66, y: 116 + i % 4 * 28, width: "34", height: "34", rx: "6", fill: "none", stroke: GOLD, strokeWidth: "1.4", transform: `rotate(${i % 5 * 9 - 18} ${87 + i * 66} ${133 + i % 4 * 28})` }),
-        /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("path", { d: `M${70 + i * 66} ${133 + i % 4 * 28} h34`, stroke: PALE, strokeOpacity: "0.45", strokeWidth: "1" })
-      ] }, i)),
-      /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("path", { d: "M50 216 C 200 152, 440 152, 590 212", fill: "none", stroke: GOLD, strokeOpacity: "0.3", strokeWidth: "1.2" }),
-      /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(Beam, { id: id2, x: 320, w: 88, top: 40, bottom: 330, o: 0.5 })
-    ] }),
-    bow: (id2) => /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)(Plate, { id: id2, sky: ["#150b19", "#26112a", "#0a0510"], children: [
-      /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("rect", { y: "252", width: "640", height: "108", fill: "#0b0510" }),
-      [0, 1, 2, 3, 4].map((i) => /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("path", { d: `M${58 + i * 112} 272 q 26 -34 52 0`, fill: "none", stroke: PALE, strokeOpacity: 0.34 - i * 0.04, strokeWidth: "2.4", strokeLinecap: "round" }, i)),
-      /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("path", { d: "M486 272 q 26 -34 52 0", fill: "none", stroke: "#05020a", strokeWidth: "4" }),
-      /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(Beam, { id: id2, x: 572, w: 24, top: 126, bottom: 272, o: 0.6 })
-    ] }),
-    tree: (id2) => /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)(Plate, { id: id2, sky: ["#1b0d17", "#2f1221", "#0d060c"], children: [
-      /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(Stars, { n: 16, y: 120 }),
-      /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(Dunes, { base: 288 }),
-      /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)("g", { transform: "translate(320 302)", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("path", { d: "M-9 0 C -13 -50, -6 -86, 0 -120 C 8 -86, 15 -50, 11 0 Z", fill: "#0a0409" }),
-        /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("circle", { cx: "0", cy: "-142", r: "64", fill: "#0a0409" }),
-        /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("circle", { cx: "-46", cy: "-118", r: "40", fill: "#0a0409" }),
-        /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("circle", { cx: "48", cy: "-116", r: "38", fill: "#0a0409" }),
-        /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("circle", { cx: "0", cy: "-144", r: "30", fill: PALE, opacity: "0.12" }),
-        /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("circle", { cx: "8", cy: "-168", r: "9", fill: PALE, opacity: "0.55" }),
-        /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("circle", { cx: "-24", cy: "-152", r: "6", fill: GOLD, opacity: "0.45" }),
-        /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("circle", { cx: "28", cy: "-140", r: "5", fill: GOLD, opacity: "0.4" })
-      ] })
-    ] }),
-    dawn: (id2, seed) => /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)(Plate, { id: id2, sky: ["#1b1226", "#4b2b31", "#12080c"], children: [
-      /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("rect", { y: "198", width: "640", height: "162", fill: `url(#${id2}-h)` }),
-      /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("circle", { cx: 300 + seed % 5 * 12, cy: "214", r: "150", fill: `url(#${id2}-g)`, opacity: "0.4" }),
-      /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("path", { d: "M0 262 C 160 244, 300 274, 460 254 C 550 244, 600 266, 640 258 L640 360 L0 360 Z", fill: "#0a0409" }),
-      /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(Beam, { id: id2, x: 320, w: 38, top: 118, bottom: 264, o: 0.6 })
-    ] }),
-    valley: (id2) => /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)(Plate, { id: id2, sky: ["#251820", "#4b3428", "#150d10"], children: [
-      /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("circle", { cx: "470", cy: "146", r: "44", fill: PALE, opacity: "0.32" }),
-      /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("circle", { cx: "470", cy: "146", r: "92", fill: `url(#${id2}-g)`, opacity: "0.36" }),
-      /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(Mountain, { x: 150, y: 288, s: 0.92, tone: "#150b10" }),
-      /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(Mountain, { x: 524, y: 294, s: 0.74, tone: "#12090e" }),
-      /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(Dunes, { base: 288, tone: "#1a0f14" })
-    ] }),
-    years: (id2) => /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)(Plate, { id: id2, sky: ["#0b0d1e", "#1a1a38", "#08060f"], children: [
-      /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(Stars, { n: 66, y: 280 }),
-      /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("circle", { cx: "150", cy: "108", r: "24", fill: PALE, opacity: "0.75" }),
-      /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("circle", { cx: "150", cy: "108", r: "62", fill: `url(#${id2}-g)`, opacity: "0.32" }),
-      [0, 1, 2, 3, 4].map((i) => /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("path", { d: `M118 ${152 + i * 34} q 300 ${-26 - i * 6} 404 0`, fill: "none", stroke: GOLD, strokeOpacity: 0.16 + i * 0.05, strokeWidth: "1.2" }, i))
-    ] }),
-    ark: (id2) => /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)(Plate, { id: id2, sky: ["#1a1119", "#34202a", "#0e070c"], children: [
-      /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("rect", { y: "194", width: "640", height: "60", fill: `url(#${id2}-h)`, opacity: "0.6" }),
-      /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(Dunes, { base: 282 }),
-      /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(Ark, { x: 320, y: 274, s: 1.15 }),
-      /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(Beam, { id: id2, x: 320, w: 52, top: 58, bottom: 208, o: 0.55 })
-    ] }),
-    flood: (id2) => /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)(Plate, { id: id2, sky: ["#111822", "#2b2d34", "#0a0c12"], children: [
-      /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("rect", { y: "178", width: "640", height: "70", fill: `url(#${id2}-h)`, opacity: "0.45" }),
-      /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(Water, { id: id2, y: 212, h: 148 }),
-      /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(Ark, { x: 300, y: 230, s: 0.7 }),
-      /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(Beam, { id: id2, x: 300, w: 38, top: 38, bottom: 212, o: 0.45 })
-    ] }),
-    city: (id2, seed) => /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)(Plate, { id: id2, sky: ["#251b21", "#4b3331", "#150c10"], children: [
-      /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("circle", { cx: 110 + seed % 4 * 30, cy: "118", r: "122", fill: `url(#${id2}-g)`, opacity: "0.22" }),
-      /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(Skyline, { x: -30, y: 302, tone: "#120a0f" }),
-      /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(Dunes, { base: 302, tone: "#1a1014" })
-    ] }),
-    tower: (id2) => /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)(Plate, { id: id2, sky: ["#2b1f23", "#533730", "#160d10"], children: [
-      /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("rect", { y: "198", width: "640", height: "162", fill: `url(#${id2}-h)`, opacity: "0.4" }),
-      /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)("g", { transform: "translate(430 304)", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("rect", { x: "-40", y: "-190", width: "80", height: "190", fill: "#100810" }),
-        /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("rect", { x: "-54", y: "-206", width: "108", height: "16", fill: "#100810" }),
-        /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("path", { d: "M-54 -206 L0 -254 L54 -206 Z", fill: "#100810" })
-      ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(Dunes, { base: 304, tone: "#1a1014" }),
-      /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(Beam, { id: id2, x: 200, w: 28, top: 128, bottom: 304, o: 0.5 })
-    ] }),
-    wind: (id2) => /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)(Plate, { id: id2, sky: ["#3b2b1f", "#6c4b2d", "#1c1109"], children: [
-      /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("rect", { y: "118", width: "640", height: "242", fill: `url(#${id2}-h)`, opacity: "0.7" }),
-      [0, 1, 2, 3, 4, 5, 6].map((i) => /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("path", { d: `M${-40 + i * 10} ${128 + i * 26} q 220 -18 420 -6 t 300 4`, fill: "none", stroke: PALE, strokeOpacity: 0.15 + i * 0.02, strokeWidth: 2 + i % 3, strokeLinecap: "round" }, i)),
-      /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(Palm, { x: 140, y: 332, s: 1.4, tone: "#1a0d08" }),
-      /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(Palm, { x: 520, y: 340, s: 1.1, tone: "#150a07" }),
-      /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(Dunes, { base: 292, tone: "#2a1a10" })
-    ] }),
-    cliff: (id2, seed) => /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)(Plate, { id: id2, sky: ["#2b1518", "#5b2b25", "#160a0c"], children: [
-      /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("circle", { cx: 470 - seed % 3 * 40, cy: "158", r: "120", fill: `url(#${id2}-g)`, opacity: "0.28" }),
-      /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(Cliff, { side: 1 }),
-      /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(Cliff, { side: -1 }),
-      /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(Dunes, { base: 302, tone: "#1c0e12" })
-    ] }),
-    camel: (id2) => /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)(Plate, { id: id2, sky: ["#2d1b18", "#5d3525", "#170b0a"], children: [
-      /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("rect", { y: "198", width: "640", height: "162", fill: `url(#${id2}-h)`, opacity: "0.4" }),
-      /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(Dunes, { base: 288, tone: "#1e1113" }),
-      /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(Camel, { x: 410, y: 290, s: 1.1 }),
-      /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(Beam, { id: id2, x: 246, w: 34, top: 88, bottom: 290, o: 0.55 })
-    ] }),
-    stars: (id2) => /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)(Plate, { id: id2, sky: ["#0a0a1c", "#171737", "#070510"], children: [
-      /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(Stars, { n: 86, y: 258 }),
-      /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("circle", { cx: "118", cy: "88", r: "5", fill: CREAM }),
-      /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("circle", { cx: "118", cy: "88", r: "26", fill: `url(#${id2}-g)`, opacity: "0.65" }),
-      /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("circle", { cx: "438", cy: "148", r: "28", fill: PALE, opacity: "0.45" }),
-      /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("circle", { cx: "438", cy: "148", r: "72", fill: `url(#${id2}-g)`, opacity: "0.35" }),
-      /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("path", { d: "M0 300 C 160 282, 300 312, 460 292 C 550 282, 600 304, 640 296 L640 360 L0 360 Z", fill: "#08040a" })
-    ] }),
-    idols: (id2) => /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)(Plate, { id: id2, sky: ["#1d1219", "#3d2429", "#10080c"], children: [
-      /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("rect", { y: "196", width: "640", height: "164", fill: `url(#${id2}-h)`, opacity: "0.35" }),
-      /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(Idols, { x: 320, y: 318, s: 1.05 }),
-      /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(Dunes, { base: 318, tone: "#170d12" }),
-      /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(Beam, { id: id2, x: 540, w: 30, top: 120, bottom: 318, o: 0.5 })
-    ] }),
-    fire: (id2) => /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)(Plate, { id: id2, sky: ["#1b0a0d", "#3a1010", "#0d0507"], children: [
-      /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(Fire, { id: id2, x: 320, y: 300, s: 1.15 }),
-      /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(Beam, { id: id2, x: 320, w: 40, top: 30, bottom: 300, o: 0.55 }),
-      /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("path", { d: "M0 322 C 160 306, 300 330, 460 312 C 550 302, 600 320, 640 314 L640 360 L0 360 Z", fill: "#080306" })
-    ] }),
-    desert: (id2) => /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)(Plate, { id: id2, sky: ["#2a1d20", "#584034", "#170f10"], children: [
-      /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("circle", { cx: "180", cy: "140", r: "110", fill: `url(#${id2}-g)`, opacity: "0.3" }),
-      /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(Dunes, { base: 270, tone: "#221410" }),
-      /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(Dunes, { base: 308, tone: "#150c0d" }),
-      /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(Beam, { id: id2, x: 430, w: 36, top: 96, bottom: 296, o: 0.5 })
-    ] }),
-    kaaba: (id2) => /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)(Plate, { id: id2, sky: ["#1c1119", "#3e2028", "#0f070c"], children: [
-      /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(Stars, { n: 20, y: 110 }),
-      /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("circle", { cx: "320", cy: "196", r: "170", fill: `url(#${id2}-g)`, opacity: "0.28" }),
-      /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(Kaaba, { x: 320, y: 318, s: 1.1 }),
-      /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(Dunes, { base: 318, tone: "#170d12" })
-    ] }),
-    door: (id2) => /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)(Plate, { id: id2, sky: ["#1a1018", "#331f27", "#0d060a"], children: [
-      /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(Door, { x: 320, y: 344, s: 1 }),
-      /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(Beam, { id: id2, x: 320, w: 44, top: 60, bottom: 230, o: 0.45 })
-    ] }),
-    rain: (id2) => /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)(Plate, { id: id2, sky: ["#0e1420", "#1e2430", "#080a10"], children: [
-      Array.from({ length: 40 }, (_2, i) => /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("path", { d: `M${i * 37 % 640} ${i * 53 % 300} l-6 26`, stroke: PALE, strokeOpacity: "0.22", strokeWidth: "1.4" }, i)),
-      /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("path", { d: "M0 300 C 160 282, 300 312, 460 292 C 550 282, 600 304, 640 296 L640 360 L0 360 Z", fill: "#080409" }),
-      /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("circle", { cx: "320", cy: "180", r: "130", fill: `url(#${id2}-g)`, opacity: "0.22" })
-    ] }),
-    well: (id2) => /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)(Plate, { id: id2, sky: ["#241a1c", "#4a3228", "#140b0d"], children: [
-      /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("circle", { cx: "480", cy: "140", r: "120", fill: `url(#${id2}-g)`, opacity: "0.26" }),
-      /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(Well, { x: 320, y: 308, s: 1.05 }),
-      /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(Dunes, { base: 308, tone: "#1b1013" }),
-      /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(Camel, { x: 520, y: 292, s: 0.42 })
-    ] }),
-    palace: (id2) => /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)(Plate, { id: id2, sky: ["#1a1019", "#3a1f28", "#0d060b"], children: [
-      /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("rect", { y: "240", width: "640", height: "120", fill: `url(#${id2}-h)`, opacity: "0.5" }),
-      /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(Palace, { x: 320, y: 338, s: 1 }),
-      /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(Beam, { id: id2, x: 320, w: 60, top: 10, bottom: 200, o: 0.5 })
-    ] }),
-    granary: (id2) => /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)(Plate, { id: id2, sky: ["#241a1b", "#4b3526", "#150c0d"], children: [
-      /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("circle", { cx: "120", cy: "130", r: "120", fill: `url(#${id2}-g)`, opacity: "0.28" }),
-      /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(Granary, { x: 320, y: 332, s: 1 }),
-      /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(Dunes, { base: 332, tone: "#1a1012" })
-    ] }),
-    throne: (id2) => /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)(Plate, { id: id2, sky: ["#1a1018", "#381e26", "#0d060a"], children: [
-      /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(Throne, { x: 320, y: 332, s: 1 }),
-      /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(Beam, { id: id2, x: 320, w: 56, top: 24, bottom: 210, o: 0.45 }),
-      /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(Dunes, { base: 332, tone: "#140b10" })
-    ] }),
-    ashes: (id2) => /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)(Plate, { id: id2, sky: ["#1a171a", "#33302f", "#0d0b0d"], children: [
-      /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("rect", { y: "190", width: "640", height: "170", fill: `url(#${id2}-h)`, opacity: "0.3" }),
-      /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(Ashes, { x: 320, y: 322, s: 1 }),
-      /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(Dunes, { base: 322, tone: "#141113" }),
-      /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(Beam, { id: id2, x: 520, w: 28, top: 120, bottom: 322, o: 0.35 })
-    ] }),
-    river: (id2) => /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)(Plate, { id: id2, sky: ["#1b1420", "#4a2f2c", "#110a0d"], children: [
-      /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("rect", { y: "180", width: "640", height: "80", fill: `url(#${id2}-h)`, opacity: "0.5" }),
-      /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(Water, { id: id2, y: 236, h: 124 }),
-      /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)("g", { transform: "translate(300 262)", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("rect", { x: "-16", y: "-10", width: "32", height: "18", rx: "3", fill: "#0a0409" }),
-        /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("path", { d: "M-16 -10 L16 -10", stroke: GOLD, strokeOpacity: "0.35", strokeWidth: "1.4" })
-      ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(Palm, { x: 70, y: 240, s: 1.1 }),
-      /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(Palm, { x: 590, y: 246, s: 0.95 }),
-      /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(Beam, { id: id2, x: 300, w: 30, top: 70, bottom: 236, o: 0.4 })
-    ] }),
-    sea: (id2) => /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)(Plate, { id: id2, sky: ["#0d1520", "#1d2a34", "#070a10"], children: [
-      /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("rect", { y: "170", width: "640", height: "90", fill: `url(#${id2}-h)`, opacity: "0.4" }),
-      /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(Water, { id: id2, y: 210, h: 150 }),
-      /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("path", { d: "M240 210 C 260 176, 290 160, 320 158 C 350 160, 380 176, 400 210 Z", fill: "#08101d" }),
-      /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("path", { d: "M244 208 C 264 178, 292 164, 320 162 C 348 164, 376 178, 396 208", fill: "none", stroke: PALE, strokeOpacity: "0.3", strokeWidth: "2" }),
-      /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(Beam, { id: id2, x: 320, w: 40, top: 40, bottom: 210, o: 0.5 })
-    ] }),
-    mountain: (id2) => /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)(Plate, { id: id2, sky: ["#141019", "#2c1c28", "#0a060c"], children: [
-      /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(Mountain, { x: 320, y: 306, s: 1.05, tone: "#0d070b", lit: true }),
-      /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(Beam, { id: id2, x: 360, w: 54, top: 30, bottom: 190, o: 0.7 }),
-      /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(Dunes, { base: 306, tone: "#140b11" })
-    ] }),
-    mihrab: (id2) => /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)(Plate, { id: id2, sky: ["#191019", "#35202a", "#0c060a"], children: [
-      /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(Mihrab, { x: 320, y: 340, s: 1 }),
-      /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(Beam, { id: id2, x: 320, w: 40, top: 40, bottom: 250, o: 0.5 }),
-      /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("rect", { y: "336", width: "640", height: "24", fill: "#0b050b" })
-    ] }),
-    staff: (id2) => /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)(Plate, { id: id2, sky: ["#1a1418", "#382b28", "#0d090a"], children: [
-      /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("rect", { y: "220", width: "640", height: "140", fill: `url(#${id2}-h)`, opacity: "0.4" }),
-      /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)("g", { transform: "translate(340 330)", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("path", { d: "M0 0 L-6 -170", stroke: "#0a0508", strokeWidth: "9", strokeLinecap: "round" }),
-        /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("path", { d: "M-6 -170 C 6 -186, 24 -178, 20 -160", fill: "none", stroke: "#0a0508", strokeWidth: "8", strokeLinecap: "round" })
-      ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("ellipse", { cx: "330", cy: "336", rx: "90", ry: "12", fill: "#07040a" }),
-      /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(Beam, { id: id2, x: 200, w: 30, top: 110, bottom: 336, o: 0.45 })
-    ] }),
-    ship: (id2) => /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)(Plate, { id: id2, sky: ["#0c1220", "#1c2536", "#060810"], children: [
-      /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(Stars, { n: 26, y: 140 }),
-      /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(Water, { id: id2, y: 244, h: 116 }),
-      /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(Ship, { x: 320, y: 268, s: 1.1 }),
-      /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("circle", { cx: "150", cy: "90", r: "26", fill: PALE, opacity: "0.5" }),
-      /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("circle", { cx: "150", cy: "90", r: "70", fill: `url(#${id2}-g)`, opacity: "0.3" }),
-      /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(Beam, { id: id2, x: 320, w: 30, top: 70, bottom: 244, o: 0.4 })
-    ] }),
-    whale: (id2) => /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)(Plate, { id: id2, sky: ["#050b18", "#0a1730", "#03060f"], children: [
-      [0, 1, 2, 3].map((i) => /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("ellipse", { cx: 200 + i * 90, cy: 90 + i * 40, rx: "160", ry: "40", fill: PALE, opacity: "0.05" }, i)),
-      /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(Whale, { x: 330, y: 240, s: 1 }),
-      /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(Beam, { id: id2, x: 330, w: 26, top: 150, bottom: 280, o: 0.55 })
-    ] }),
-    plant: (id2) => /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)(Plate, { id: id2, sky: ["#1a1a20", "#3c3a34", "#0e0d10"], children: [
-      /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("circle", { cx: "470", cy: "170", r: "140", fill: `url(#${id2}-g)`, opacity: "0.3" }),
-      /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("rect", { y: "270", width: "640", height: "90", fill: "#12100e" }),
-      /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(Plant, { x: 300, y: 320, s: 1.2 }),
-      /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(Beam, { id: id2, x: 300, w: 32, top: 80, bottom: 318, o: 0.45 })
-    ] }),
-    light: (id2) => /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)(Plate, { id: id2, sky: ["#191019", "#33202a", "#0b060a"], children: [
-      /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(Mihrab, { x: 320, y: 344, s: 1.05 }),
-      /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(Beam, { id: id2, x: 320, w: 70, top: 30, bottom: 300, o: 0.8 }),
-      /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("circle", { cx: "320", cy: "150", r: "70", fill: `url(#${id2}-g)`, opacity: "0.7" })
-    ] }),
-    cave: (id2) => /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)(Plate, { id: id2, sky: ["#1d1a18", "#443a30", "#0d0b09"], children: [
-      /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(Cave, { x: 320, y: 352, s: 1 }),
-      /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(Beam, { id: id2, x: 320, w: 34, top: 120, bottom: 300, o: 0.45 }),
-      /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(Dunes, { base: 340, tone: "#100c0a" })
-    ] }),
-    prison: (id2) => /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)(Plate, { id: id2, sky: ["#0f0d12", "#26222a", "#08070a"], children: [
-      [-60, -20, 20, 60].map((y) => /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("rect", { y: 120 + y, width: "640", height: "5", fill: "#050408" }, y)),
-      /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("rect", { x: "150", y: "70", width: "70", height: "230", fill: "#050408" }),
-      /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("rect", { x: "420", y: "70", width: "70", height: "230", fill: "#050408" }),
-      /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(Beam, { id: id2, x: 320, w: 34, top: 60, bottom: 300, o: 0.55 }),
-      /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("path", { d: "M0 330 C 160 316, 300 338, 460 322 C 550 314, 600 330, 640 324 L640 360 L0 360 Z", fill: "#050408" })
-    ] }),
-    palm: (id2) => /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)(Plate, { id: id2, sky: ["#1a1216", "#43302a", "#0f0a0c"], children: [
-      /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("circle", { cx: "470", cy: "150", r: "140", fill: `url(#${id2}-g)`, opacity: "0.3" }),
-      /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("path", { d: "M0 286 C 160 268, 300 300, 460 280 C 550 270, 600 292, 640 284 L640 360 L0 360 Z", fill: "#171009" }),
-      /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(Palm, { x: 320, y: 330, s: 2.1 }),
-      /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(Beam, { id: id2, x: 320, w: 30, top: 90, bottom: 318, o: 0.45 })
-    ] }),
-    mushaf: (id2) => /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)(Plate, { id: id2, sky: ["#1a1218", "#3a2620", "#0e080a"], children: [
-      /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("circle", { cx: "320", cy: "180", r: "170", fill: `url(#${id2}-g)`, opacity: "0.35" }),
-      /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)("g", { transform: "translate(320 300)", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("path", { d: "M-150 0 L-140 -34 L0 -18 L140 -34 L150 0 L0 14 Z", fill: "#0d0709" }),
-        /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("path", { d: "M-140 -34 C -90 -70, -20 -62, 0 -18 C 20 -62, 90 -70, 140 -34", fill: "none", stroke: GOLD, strokeOpacity: "0.45", strokeWidth: "2" }),
-        /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("path", { d: "M-118 -40 C -76 -66, -22 -58, 0 -24 C 22 -58, 76 -66, 118 -40", fill: "none", stroke: PALE, strokeOpacity: "0.3", strokeWidth: "1.2" })
-      ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(Beam, { id: id2, x: 320, w: 50, top: 60, bottom: 266, o: 0.5 })
-    ] }),
-    market: (id2) => /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)(Plate, { id: id2, sky: ["#241a1a", "#4c3628", "#140c0c"], children: [
-      /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("circle", { cx: "470", cy: "130", r: "130", fill: `url(#${id2}-g)`, opacity: "0.3" }),
-      [-190, -110, -30, 50, 130, 210].map((x2, i) => /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)("g", { transform: `translate(${320 + x2} 320)`, children: [
-        /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("path", { d: "M-42 0 L-42 -70", stroke: "#0a0507", strokeWidth: "5" }),
-        /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("path", { d: "M-52 -70 L-32 -70 L-26 -104 L-58 -104 Z", fill: "#0d0709" }),
-        /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("path", { d: "M-58 -104 L-26 -104", stroke: GOLD, strokeOpacity: 0.18 + i * 0.03, strokeWidth: "2" })
-      ] }, x2)),
-      /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(Dunes, { base: 320, tone: "#170e10" }),
-      /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(Beam, { id: id2, x: 120, w: 26, top: 120, bottom: 320, o: 0.35 })
-    ] })
-  };
-  function SceneArt({ kind, seed = 0 }) {
-    const raw = import_react35.default.useId();
-    const id2 = `a${raw.replace(/[^a-zA-Z0-9]/g, "")}`;
-    const make = ART[kind] ?? ART.dawn;
-    return /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("span", { className: "qg-plate-frame", children: make(id2, seed) });
-  }
 
   // src/qisas-frames.ts
   var HAVE_FRAMES = /* @__PURE__ */ new Set([
@@ -15268,23 +14750,23 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
   ]);
 
   // src/Qisas.tsx
-  var import_jsx_runtime32 = __toESM(require_jsx_runtime());
+  var import_jsx_runtime31 = __toESM(require_jsx_runtime());
   function Ornament4() {
-    return /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("svg", { className: "qg-orn qg-orn-sm", viewBox: "0 0 120 12", "aria-hidden": "true", focusable: "false", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("path", { d: "M0 6h44", stroke: "currentColor", strokeWidth: "1" }),
-      /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("path", { d: "M60 1l4 5-4 5-4-5z", fill: "currentColor" }),
-      /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("path", { d: "M52 6a8 8 0 0 1 8-5 8 8 0 0 1 8 5 8 8 0 0 1-8 5 8 8 0 0 1-8-5z", fill: "none", stroke: "currentColor", strokeWidth: "1" }),
-      /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("path", { d: "M76 6h44", stroke: "currentColor", strokeWidth: "1" })
+    return /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)("svg", { className: "qg-orn qg-orn-sm", viewBox: "0 0 120 12", "aria-hidden": "true", focusable: "false", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("path", { d: "M0 6h44", stroke: "currentColor", strokeWidth: "1" }),
+      /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("path", { d: "M60 1l4 5-4 5-4-5z", fill: "currentColor" }),
+      /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("path", { d: "M52 6a8 8 0 0 1 8-5 8 8 0 0 1 8 5 8 8 0 0 1-8 5 8 8 0 0 1-8-5z", fill: "none", stroke: "currentColor", strokeWidth: "1" }),
+      /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("path", { d: "M76 6h44", stroke: "currentColor", strokeWidth: "1" })
     ] });
   }
   function useAyahText(story) {
-    const [text, setText] = (0, import_react36.useState)({});
-    const needed = (0, import_react36.useMemo)(() => {
+    const [text, setText] = (0, import_react35.useState)({});
+    const needed = (0, import_react35.useMemo)(() => {
       const set = /* @__PURE__ */ new Set();
       for (const scene of story.scenes) if (scene.ayah) set.add(scene.ayah.s);
       return [...set];
     }, [story]);
-    (0, import_react36.useEffect)(() => {
+    (0, import_react35.useEffect)(() => {
       let alive = true;
       void Promise.all(needed.map((n) => loadSurahText(n))).then((lists) => {
         if (!alive) return;
@@ -15300,7 +14782,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     }, [needed]);
     return text;
   }
-  var STORIES_VERSION = "98";
+  var STORIES_VERSION = "99";
   var storiesCache = null;
   var storiesPromise = null;
   function loadStories() {
@@ -15317,10 +14799,10 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     return storiesPromise;
   }
   function useStories() {
-    const [stories, setStories] = (0, import_react36.useState)(storiesCache);
-    const [failed, setFailed] = (0, import_react36.useState)(false);
-    const [attempt, setAttempt] = (0, import_react36.useState)(0);
-    (0, import_react36.useEffect)(() => {
+    const [stories, setStories] = (0, import_react35.useState)(storiesCache);
+    const [failed, setFailed] = (0, import_react35.useState)(false);
+    const [attempt, setAttempt] = (0, import_react35.useState)(0);
+    (0, import_react35.useEffect)(() => {
       let alive = true;
       setFailed(false);
       void loadStories().then(
@@ -15338,43 +14820,54 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     return { stories, failed, retry: () => setAttempt((n) => n + 1) };
   }
   function QisasLoading({ failed, onRetry }) {
-    return /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "qg-view", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("p", { className: "qg-note qg-note-center", children: failed ? "\u062A\u0639\u0630\u0651\u0631 \u0641\u062A\u062D \u0627\u0644\u0642\u0635\u0635. \u062A\u0623\u0643\u0651\u062F \u0645\u0646 \u0627\u0644\u0627\u062A\u0635\u0627\u0644 \u062B\u0645 \u0623\u0639\u062F \u0627\u0644\u0645\u062D\u0627\u0648\u0644\u0629." : "\u062C\u0627\u0631\u064D \u0641\u062A\u062D \u0627\u0644\u0642\u0635\u0635\u2026" }),
-      failed ? /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("div", { className: "qg-qibla-actions", children: /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("button", { type: "button", className: "qg-qibla-cta", onClick: onRetry, children: "\u0623\u0639\u062F \u0627\u0644\u0645\u062D\u0627\u0648\u0644\u0629" }) }) : null
+    return /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)("div", { className: "qg-view", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("p", { className: "qg-note qg-note-center", children: failed ? "\u062A\u0639\u0630\u0651\u0631 \u0641\u062A\u062D \u0627\u0644\u0642\u0635\u0635. \u062A\u0623\u0643\u0651\u062F \u0645\u0646 \u0627\u0644\u0627\u062A\u0635\u0627\u0644 \u062B\u0645 \u0623\u0639\u062F \u0627\u0644\u0645\u062D\u0627\u0648\u0644\u0629." : "\u062C\u0627\u0631\u064D \u0641\u062A\u062D \u0627\u0644\u0642\u0635\u0635\u2026" }),
+      failed ? /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("div", { className: "qg-qibla-actions", children: /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("button", { type: "button", className: "qg-qibla-cta", onClick: onRetry, children: "\u0623\u0639\u062F \u0627\u0644\u0645\u062D\u0627\u0648\u0644\u0629" }) }) : null
     ] });
   }
   function storyTitle(story) {
     if (story.id === "muhammad") return "\u0645\u062D\u0645\u062F \u0635\u0644\u0649 \u0627\u0644\u0644\u0647 \u0639\u0644\u064A\u0647 \u0648\u0633\u0644\u0645";
-    if (story.kind === "sahabi") return `${story.name} \u0631\u0636\u064A \u0627\u0644\u0644\u0647 \u0639\u0646\u0647`;
+    if (story.kind === "sahabi") return `${story.name} ${story.female ? "\u0631\u0636\u064A \u0627\u0644\u0644\u0647 \u0639\u0646\u0647\u0627" : "\u0631\u0636\u064A \u0627\u0644\u0644\u0647 \u0639\u0646\u0647"}`;
     if (story.id === "isa") return `${story.name} \u0639\u0644\u064A\u0647\u0645 \u0627\u0644\u0633\u0644\u0627\u0645`;
     return `${story.name} \u0639\u0644\u064A\u0647 \u0627\u0644\u0633\u0644\u0627\u0645`;
   }
   function QisasIndex() {
     const { stories, failed, retry } = useStories();
-    if (!stories) return /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(QisasLoading, { failed, onRetry: retry });
-    return /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "qg-view", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "qg-hero", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("h1", { className: "qg-h1", children: "\u0642\u0635\u0635 \u0627\u0644\u0623\u0646\u0628\u064A\u0627\u0621" }),
-        /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("p", { className: "qg-hero-sub", children: "\u0645\u0646 \u0627\u0644\u0642\u0631\u0622\u0646\u060C \u0648\u0645\u0646 \xAB\u0642\u0635\u0635 \u0627\u0644\u0623\u0646\u0628\u064A\u0627\u0621\xBB \u0644\u0627\u0628\u0646 \u0643\u062B\u064A\u0631" }),
-        /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(Ornament4, {})
+    if (!stories) return /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(QisasLoading, { failed, onRetry: retry });
+    return /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)("div", { className: "qg-view", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)("div", { className: "qg-hero", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("h1", { className: "qg-h1", children: "\u0642\u0635\u0635 \u0627\u0644\u0623\u0646\u0628\u064A\u0627\u0621" }),
+        /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("p", { className: "qg-hero-sub", children: "\u0645\u0646 \u0627\u0644\u0642\u0631\u0622\u0646\u060C \u0648\u0645\u0646 \xAB\u0642\u0635\u0635 \u0627\u0644\u0623\u0646\u0628\u064A\u0627\u0621\xBB \u0644\u0627\u0628\u0646 \u0643\u062B\u064A\u0631" }),
+        /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(Ornament4, {})
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("p", { className: "qg-qs-lead", children: "\u0633\u064A\u0631\u0629 \u0643\u0644 \u0646\u0628\u064A\u0651 \u0648\u0631\u0633\u0648\u0644 \u0645\u0646 \u0623\u0648\u0644\u0647\u0627 \u0625\u0644\u0649 \u0622\u062E\u0631\u0647\u0627\u060C \u062B\u0645 \u062E\u0627\u062A\u0645\u0647\u0645 \u0635\u0644\u0649 \u0627\u0644\u0644\u0647 \u0639\u0644\u064A\u0647 \u0648\u0633\u0644\u0645\u060C \u062B\u0645 \u0633\u0650\u064A\u064E\u0631 \u0627\u0644\u0635\u062D\u0627\u0628\u0629. \u0643\u0644 \u0642\u0635\u0629 \u062A\u064F\u0642\u0631\u0623 \u0641\u064A \u0645\u0634\u0627\u0647\u062F \u0645\u062A\u062A\u0627\u0628\u0639\u0629\u060C \u0648\u0644\u0643\u0644 \u0645\u0634\u0647\u062F \u0644\u0648\u062D\u0629 \u062A\u064F\u0631\u064A\u0643 \u0627\u0644\u0645\u0643\u0627\u0646 \u0648\u0627\u0644\u0644\u062D\u0638\u0629\u060C \u0648\u0644\u0627 \u062A\u064F\u0631\u0633\u0645 \u0641\u064A\u0647\u0627 \u0635\u0648\u0631\u0629 \u0646\u0628\u064A\u0651 \u0648\u0644\u0627 \u0635\u062D\u0627\u0628\u064A\u0651\u060C \u0641\u062D\u0636\u0648\u0631\u0647\u0645 \u0646\u0648\u0631." }),
+      /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("p", { className: "qg-qs-lead", children: "\u0633\u064A\u0631\u0629 \u0643\u0644 \u0646\u0628\u064A\u0651 \u0648\u0631\u0633\u0648\u0644 \u0645\u0646 \u0623\u0648\u0644\u0647\u0627 \u0625\u0644\u0649 \u0622\u062E\u0631\u0647\u0627\u060C \u062B\u0645 \u062E\u0627\u062A\u0645\u0647\u0645 \u0635\u0644\u0649 \u0627\u0644\u0644\u0647 \u0639\u0644\u064A\u0647 \u0648\u0633\u0644\u0645\u060C \u062B\u0645 \u0633\u0650\u064A\u064E\u0631 \u0627\u0644\u0635\u062D\u0627\u0628\u0629 \u0645\u0646 \u0627\u0644\u0635\u062D\u064A\u062D\u064A\u0646 \u0648\u0633\u064A\u0631 \u0623\u0639\u0644\u0627\u0645 \u0627\u0644\u0646\u0628\u0644\u0627\u0621 \u0644\u0644\u0630\u0647\u0628\u064A. \u0643\u0644 \u0642\u0635\u0629 \u062A\u064F\u0642\u0631\u0623 \u0641\u064A \u0645\u0634\u0627\u0647\u062F \u0645\u062A\u062A\u0627\u0628\u0639\u0629\u060C \u0648\u0644\u0643\u0644 \u0645\u0634\u0647\u062F \u0644\u0648\u062D\u062A\u0647 \u062A\u064F\u0631\u064A\u0643 \u0627\u0644\u0645\u0643\u0627\u0646 \u0648\u0627\u0644\u0644\u062D\u0638\u0629\u060C \u0648\u0644\u0627 \u062A\u064F\u0631\u0633\u0645 \u0641\u064A\u0647\u0627 \u0635\u0648\u0631\u0629 \u0646\u0628\u064A\u0651 \u0648\u0644\u0627 \u0635\u062D\u0627\u0628\u064A\u0651\u060C \u0641\u062D\u0636\u0648\u0631\u0647\u0645 \u0646\u0648\u0631." }),
       ["nabi", "sahabi"].map((group) => {
         const items = stories.filter((item) => (item.kind ?? "nabi") === group);
         if (!items.length) return null;
-        return /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { children: [
-          /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("h2", { className: "qg-h2", children: group === "nabi" ? "\u0627\u0644\u0623\u0646\u0628\u064A\u0627\u0621 \u0648\u0627\u0644\u0631\u0633\u0644" : "\u0627\u0644\u0635\u062D\u0627\u0628\u0629" }),
-          /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("div", { className: "qg-qs-list", children: items.map((story) => /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)(Link, { className: "qg-qs-card", to: `/qisas/${story.id}`, children: [
-            /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { className: "qg-qs-thumb", children: /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(SceneArt, { kind: story.art, seed: stories.indexOf(story) }) }),
-            /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("span", { className: "qg-qs-card-main", children: [
-              /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { className: "qg-qs-card-name", children: story.name }),
-              /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { className: "qg-qs-card-tag", children: story.tag })
-            ] }),
-            /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { className: "qg-qs-card-count", children: arNum(story.scenes.length) })
-          ] }, story.id)) })
+        return /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)("div", { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("h2", { className: "qg-h2", children: group === "nabi" ? "\u0627\u0644\u0623\u0646\u0628\u064A\u0627\u0621 \u0648\u0627\u0644\u0631\u0633\u0644" : "\u0627\u0644\u0635\u062D\u0627\u0628\u0629" }),
+          /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("div", { className: "qg-qs-list", children: items.map((story) => {
+            const thumb = story.scenes.find((scene) => scene.img && HAVE_FRAMES.has(scene.img));
+            return /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)(Link, { className: "qg-qs-card", to: `/qisas/${story.id}`, children: [
+              thumb ? /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("span", { className: "qg-qs-thumb", children: /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(
+                "img",
+                {
+                  src: `qisas/${thumb.img}.webp?v=${STORIES_VERSION}`,
+                  alt: "",
+                  loading: "lazy",
+                  decoding: "async"
+                }
+              ) }) : null,
+              /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)("span", { className: "qg-qs-card-main", children: [
+                /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("span", { className: "qg-qs-card-name", children: story.name }),
+                /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("span", { className: "qg-qs-card-tag", children: story.tag })
+              ] }),
+              /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("span", { className: "qg-qs-card-count", children: arNum(story.scenes.length) })
+            ] }, story.id);
+          }) })
         ] }, group);
       }),
-      /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("p", { className: "qg-note", children: "\u0627\u0644\u0646\u0635 \u0645\u0646 \u0627\u0644\u0642\u0631\u0622\u0646 \u0627\u0644\u0643\u0631\u064A\u0645\u060C \u0648\u0627\u0644\u062A\u0641\u0627\u0635\u064A\u0644 \u0645\u0646 \u0643\u062A\u0627\u0628 \u0627\u0628\u0646 \u0643\u062B\u064A\u0631 \u0628\u062A\u062D\u0642\u064A\u0642 \u0645\u0635\u0637\u0641\u0649 \u0639\u0628\u062F \u0627\u0644\u0648\u0627\u062D\u062F. \u0644\u0627 \u0625\u0633\u0631\u0627\u0626\u064A\u0644\u064A\u0627\u062A\u060C \u0648\u062D\u064A\u062B \u0627\u062E\u062A\u0644\u0641 \u0627\u0644\u0639\u0644\u0645\u0627\u0621 \u064A\u064F\u0630\u0643\u0631 \u0627\u0644\u062E\u0644\u0627\u0641 \u0628\u0643\u0644\u0645\u0629. \u0648\u0627\u0644\u0631\u0633\u0648\u0645 \u0631\u0645\u0632\u064A\u0629: \u0644\u0627 \u0635\u0648\u0631\u0629 \u0644\u0646\u0628\u064A\u0651 \u0648\u0644\u0627 \u0644\u0631\u0633\u0648\u0644." })
+      /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("p", { className: "qg-note", children: "\u0627\u0644\u0646\u0635 \u0645\u0646 \u0627\u0644\u0642\u0631\u0622\u0646 \u0627\u0644\u0643\u0631\u064A\u0645 \u0648\u0627\u0644\u062D\u062F\u064A\u062B \u0627\u0644\u0635\u062D\u064A\u062D\u060C \u0648\u0627\u0644\u062A\u0641\u0627\u0635\u064A\u0644 \u0645\u0646 \u0643\u062A\u0627\u0628 \u0627\u0628\u0646 \u0643\u062B\u064A\u0631 \u0628\u062A\u062D\u0642\u064A\u0642 \u0645\u0635\u0637\u0641\u0649 \u0639\u0628\u062F \u0627\u0644\u0648\u0627\u062D\u062F\u060C \u0648\u0645\u0646 \u0633\u064A\u0631 \u0623\u0639\u0644\u0627\u0645 \u0627\u0644\u0646\u0628\u0644\u0627\u0621 \u0644\u0644\u0630\u0647\u0628\u064A. \u0644\u0627 \u0625\u0633\u0631\u0627\u0626\u064A\u0644\u064A\u0627\u062A\u060C \u0648\u062D\u064A\u062B \u0627\u062E\u062A\u0644\u0641 \u0627\u0644\u0639\u0644\u0645\u0627\u0621 \u064A\u064F\u0630\u0643\u0631 \u0627\u0644\u062E\u0644\u0627\u0641 \u0628\u0643\u0644\u0645\u0629. \u0648\u0627\u0644\u0631\u0633\u0648\u0645 \u0631\u0645\u0632\u064A\u0629: \u0644\u0627 \u0635\u0648\u0631\u0629 \u0644\u0646\u0628\u064A\u0651 \u0648\u0644\u0627 \u0644\u0635\u062D\u0627\u0628\u064A\u0651." })
     ] });
   }
   function AyahBlock({ scene, text }) {
@@ -15383,13 +14876,13 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     const lines = text.slice(from - 1, to);
     if (!lines.length) return null;
     const surah = surahByNumber(s);
-    return /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("blockquote", { className: "qg-qs-ayah", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("p", { className: "qg-qs-ayah-text", children: lines.map((line, i) => /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("span", { children: [
+    return /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)("blockquote", { className: "qg-qs-ayah", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("p", { className: "qg-qs-ayah-text", children: lines.map((line, i) => /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)("span", { children: [
         line,
-        /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { className: "qg-qs-ayah-n", children: arNum(from + i) }),
+        /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("span", { className: "qg-qs-ayah-n", children: arNum(from + i) }),
         " "
       ] }, i)) }),
-      /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("cite", { className: "qg-qs-ayah-ref", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)("cite", { className: "qg-qs-ayah-ref", children: [
         "\u0633\u0648\u0631\u0629 ",
         surah?.name ?? "",
         " \xB7 ",
@@ -15401,14 +14894,14 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
   }
   function QisasStory() {
     const { stories, failed, retry } = useStories();
-    if (!stories) return /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(QisasLoading, { failed, onRetry: retry });
-    return /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(QisasStoryBody, { stories });
+    if (!stories) return /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(QisasLoading, { failed, onRetry: retry });
+    return /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(QisasStoryBody, { stories });
   }
   function SceneFigure({ scene, i }) {
-    const [broken, setBroken] = (0, import_react36.useState)(false);
+    const [broken, setBroken] = (0, import_react35.useState)(false);
     if (!scene.img || !HAVE_FRAMES.has(scene.img) || broken) return null;
-    return /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("figure", { className: "qg-qs-figure", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { className: "qg-qs-photo", children: /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(
+    return /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)("figure", { className: "qg-qs-figure", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("span", { className: "qg-qs-photo", children: /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(
         "img",
         {
           src: `qisas/${scene.img}.webp?v=${STORIES_VERSION}`,
@@ -15421,8 +14914,8 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
           onError: () => setBroken(true)
         }
       ) }),
-      /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("figcaption", { className: "qg-qs-cap", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { className: "qg-qs-num", children: arNum(i + 1) }),
+      /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)("figcaption", { className: "qg-qs-cap", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("span", { className: "qg-qs-num", children: arNum(i + 1) }),
         scene.alt
       ] })
     ] });
@@ -15434,39 +14927,36 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     const story = stories[index] ?? stories[0];
     const text = useAyahText(story);
     const next = stories[index + 1];
-    return /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "qg-view qg-qs-story", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(Link, { className: "qg-back", to: "/qisas", children: "\u2190 \u0643\u0644 \u0627\u0644\u0642\u0635\u0635" }),
-      /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "qg-hero qg-qs-hero", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("h1", { className: "qg-h1", children: storyTitle(story) }),
-        /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("p", { className: "qg-hero-sub", children: story.tag }),
-        /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(Ornament4, {})
+    return /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)("div", { className: "qg-view qg-qs-story", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(Link, { className: "qg-back", to: "/qisas", children: "\u2190 \u0643\u0644 \u0627\u0644\u0642\u0635\u0635" }),
+      /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)("div", { className: "qg-hero qg-qs-hero", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("h1", { className: "qg-h1", children: storyTitle(story) }),
+        /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("p", { className: "qg-hero-sub", children: story.tag }),
+        /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(Ornament4, {})
       ] }),
-      story.scenes.map((scene, i) => /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("section", { className: "qg-qs-scene", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(SceneFigure, { scene, i }),
-        /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("h2", { className: "qg-qs-h", children: scene.t }),
-        scene.body.map((para, j) => /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("p", { className: "qg-qs-p", children: para }, j)),
-        /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(AyahBlock, { scene, text: scene.ayah ? text[scene.ayah.s] : void 0 }),
-        scene.note ? /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("p", { className: "qg-qs-note", children: scene.note }) : null,
-        /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("p", { className: "qg-qs-src", children: [
+      story.scenes.map((scene, i) => /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)("section", { className: "qg-qs-scene", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(SceneFigure, { scene, i }),
+        /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("h2", { className: "qg-qs-h", children: scene.t }),
+        scene.body.map((para, j) => /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("p", { className: "qg-qs-p", children: para }, j)),
+        /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(AyahBlock, { scene, text: scene.ayah ? text[scene.ayah.s] : void 0 }),
+        scene.note ? /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("p", { className: "qg-qs-note", children: scene.note }) : null,
+        /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)("p", { className: "qg-qs-src", children: [
           scene.ayah ? `\u0627\u0644\u0622\u064A\u0629: \u0633\u0648\u0631\u0629 ${surahByNumber(scene.ayah.s)?.name ?? ""} ${arNum(scene.ayah.from)}` : "\u0645\u0646 \u0627\u0644\u0642\u0635\u0629",
-          scene.page ? ` \xB7 \u0627\u0628\u0646 \u0643\u062B\u064A\u0631 ${scene.page}` : ""
+          scene.page ? ` \xB7 ${story.kind === "sahabi" ? scene.page : `\u0627\u0628\u0646 \u0643\u062B\u064A\u0631 ${scene.page}`}` : ""
         ] })
       ] }, scene.t)),
-      /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "qg-qs-idea", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("h2", { className: "qg-qs-h", children: "\u0627\u0644\u0641\u0643\u0631\u0629" }),
-        /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("p", { className: "qg-qs-p", children: story.idea.idea }),
-        /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("h3", { className: "qg-qs-h3", children: "\u0645\u062B\u0627\u0644" }),
-        /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("p", { className: "qg-qs-p", children: story.idea.example }),
-        /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("h3", { className: "qg-qs-h3", children: "\u0628\u0628\u0633\u0627\u0637\u0629" }),
-        /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("p", { className: "qg-qs-p qg-qs-simple", children: story.idea.simple })
+      /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)("div", { className: "qg-qs-idea", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("h2", { className: "qg-qs-h", children: "\u0627\u0644\u0641\u0643\u0631\u0629" }),
+        /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("p", { className: "qg-qs-p", children: story.idea.idea }),
+        /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("h3", { className: "qg-qs-h3", children: "\u0645\u062B\u0627\u0644" }),
+        /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("p", { className: "qg-qs-p", children: story.idea.example }),
+        /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("h3", { className: "qg-qs-h3", children: "\u0628\u0628\u0633\u0627\u0637\u0629" }),
+        /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("p", { className: "qg-qs-p qg-qs-simple", children: story.idea.simple })
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("p", { className: "qg-qs-src qg-qs-src-block", children: [
-        "\u0627\u0644\u0645\u0635\u062F\u0631: \u0627\u0644\u0642\u0631\u0622\u0646 \u0627\u0644\u0643\u0631\u064A\u0645 \xB7 \u0627\u0628\u0646 \u0643\u062B\u064A\u0631\u060C \u0642\u0635\u0635 \u0627\u0644\u0623\u0646\u0628\u064A\u0627\u0621\u060C \u062A\u062D\u0642\u064A\u0642 \u0645\u0635\u0637\u0641\u0649 \u0639\u0628\u062F \u0627\u0644\u0648\u0627\u062D\u062F\u060C \u062F\u0627\u0631 \u0627\u0644\u062A\u0623\u0644\u064A\u0641 \u0661\u0669\u0666\u0668\u060C ",
-        story.pages
-      ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "qg-qs-nav", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(Link, { className: "qg-qs-navlink", to: "/qisas", children: "\u0643\u0644 \u0627\u0644\u0642\u0635\u0635" }),
-        next ? /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)(Link, { className: "qg-qs-navlink qg-qs-navnext", to: `/qisas/${next.id}`, children: [
+      /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("p", { className: "qg-qs-src qg-qs-src-block", children: story.kind === "sahabi" ? `\u0627\u0644\u0645\u0635\u062F\u0631: ${story.pages}` : `\u0627\u0644\u0645\u0635\u062F\u0631: \u0627\u0644\u0642\u0631\u0622\u0646 \u0627\u0644\u0643\u0631\u064A\u0645 \xB7 \u0627\u0628\u0646 \u0643\u062B\u064A\u0631\u060C \u0642\u0635\u0635 \u0627\u0644\u0623\u0646\u0628\u064A\u0627\u0621\u060C \u062A\u062D\u0642\u064A\u0642 \u0645\u0635\u0637\u0641\u0649 \u0639\u0628\u062F \u0627\u0644\u0648\u0627\u062D\u062F\u060C \u062F\u0627\u0631 \u0627\u0644\u062A\u0623\u0644\u064A\u0641 \u0661\u0669\u0666\u0668\u060C ${story.pages}` }),
+      /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)("div", { className: "qg-qs-nav", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(Link, { className: "qg-qs-navlink", to: "/qisas", children: "\u0643\u0644 \u0627\u0644\u0642\u0635\u0635" }),
+        next ? /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)(Link, { className: "qg-qs-navlink qg-qs-navnext", to: `/qisas/${next.id}`, children: [
           next.name,
           " \u2190"
         ] }) : null
@@ -15579,7 +15069,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
   }
 
   // src/wird.ts
-  var import_react37 = __toESM(require_react());
+  var import_react36 = __toESM(require_react());
   var WIRD_KEY = "qg.wird.v1";
   var DEFAULT_WIRD = { mode: "pages", pages: 2, ayahs: 10, cursor: { s: 1, a: 1 }, done: [] };
   var LAST_PAGE = MUSHAF_PAGES.length;
@@ -15703,12 +15193,12 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     }
   }
   function useWird() {
-    const [wird, setWird] = (0, import_react37.useState)(() => readWird() ?? DEFAULT_WIRD);
-    (0, import_react37.useEffect)(() => {
+    const [wird, setWird] = (0, import_react36.useState)(() => readWird() ?? DEFAULT_WIRD);
+    (0, import_react36.useEffect)(() => {
       const stored = readWird();
       if (stored) setWird(stored);
     }, []);
-    const save = (0, import_react37.useCallback)((next) => {
+    const save = (0, import_react36.useCallback)((next) => {
       setWird(next);
       writeWird(next);
     }, []);
@@ -15820,25 +15310,25 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
   }
 
   // src/App.tsx
-  var import_jsx_runtime33 = __toESM(require_jsx_runtime());
+  var import_jsx_runtime32 = __toESM(require_jsx_runtime());
   var isBg = (value) => !!value && BGS.some((item) => item.id === value);
   var isAccent = (value) => !!value && ACCENTS.some((item) => item.id === value);
   function Masthead({ accent }) {
-    return /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)("header", { className: "qg-mast", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)("div", { className: "qg-brand", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("img", { className: "qg-brand-mark qg-brand-gold", src: "wordmark-gold.png", alt: "\u0627\u062A\u0632\u0627\u0646", height: "26" }),
-        /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("img", { className: "qg-brand-mark qg-brand-wine", src: "wordmark-wine.png", alt: "\u0627\u062A\u0632\u0627\u0646", height: "26" }),
-        /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("span", { className: "qg-brand-sub", children: "\u0627\u0644\u0642\u0631\u0622\u0646 \u0648\u0627\u0644\u0623\u0630\u0643\u0627\u0631" })
+    return /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("header", { className: "qg-mast", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "qg-brand", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("img", { className: "qg-brand-mark qg-brand-gold", src: "wordmark-gold.png", alt: "\u0627\u062A\u0632\u0627\u0646", height: "26" }),
+        /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("img", { className: "qg-brand-mark qg-brand-wine", src: "wordmark-wine.png", alt: "\u0627\u062A\u0632\u0627\u0646", height: "26" }),
+        /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { className: "qg-brand-sub", children: "\u0627\u0644\u0642\u0631\u0622\u0646 \u0648\u0627\u0644\u0623\u0630\u0643\u0627\u0631" })
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)(Link, { className: "qg-mast-appearance", to: "/appearance", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("span", { className: "qg-mast-dot", style: { background: accent }, "aria-hidden": "true" }),
+      /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)(Link, { className: "qg-mast-appearance", to: "/appearance", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { className: "qg-mast-dot", style: { background: accent }, "aria-hidden": "true" }),
         "\u0627\u0644\u0645\u0638\u0647\u0631"
       ] })
     ] });
   }
   function Splash() {
-    const [gone, setGone] = (0, import_react38.useState)(false);
-    (0, import_react38.useEffect)(() => {
+    const [gone, setGone] = (0, import_react37.useState)(false);
+    (0, import_react37.useEffect)(() => {
       if (typeof window === "undefined") {
         setGone(true);
         return;
@@ -15862,16 +15352,16 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       return () => clearTimeout(timer);
     }, []);
     if (gone) return null;
-    return /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("div", { className: "qg-splash", "aria-hidden": "true", children: /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("img", { src: "wordmark-gold.png", alt: "" }) });
+    return /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("div", { className: "qg-splash", "aria-hidden": "true", children: /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("img", { src: "wordmark-gold.png", alt: "" }) });
   }
-  var IconPlay = () => /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("svg", { viewBox: "0 0 24 24", width: "22", height: "22", "aria-hidden": "true", children: /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("path", { d: "M8 5.5v13l11-6.5z", fill: "currentColor" }) });
-  var IconPause = () => /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)("svg", { viewBox: "0 0 24 24", width: "22", height: "22", "aria-hidden": "true", children: [
-    /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("rect", { x: "7", y: "5", width: "3.6", height: "14", rx: "1", fill: "currentColor" }),
-    /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("rect", { x: "13.4", y: "5", width: "3.6", height: "14", rx: "1", fill: "currentColor" })
+  var IconPlay = () => /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("svg", { viewBox: "0 0 24 24", width: "22", height: "22", "aria-hidden": "true", children: /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("path", { d: "M8 5.5v13l11-6.5z", fill: "currentColor" }) });
+  var IconPause = () => /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("svg", { viewBox: "0 0 24 24", width: "22", height: "22", "aria-hidden": "true", children: [
+    /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("rect", { x: "7", y: "5", width: "3.6", height: "14", rx: "1", fill: "currentColor" }),
+    /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("rect", { x: "13.4", y: "5", width: "3.6", height: "14", rx: "1", fill: "currentColor" })
   ] });
-  var IconBack = () => /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("svg", { viewBox: "0 0 24 24", width: "18", height: "18", "aria-hidden": "true", children: /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("path", { d: "M15 5l-7 7 7 7", fill: "none", stroke: "currentColor", strokeWidth: "2", strokeLinecap: "round", strokeLinejoin: "round" }) });
-  var IconNext = () => /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("svg", { viewBox: "0 0 24 24", width: "18", height: "18", "aria-hidden": "true", children: /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("path", { d: "M9 5l7 7-7 7", fill: "none", stroke: "currentColor", strokeWidth: "2", strokeLinecap: "round", strokeLinejoin: "round" }) });
-  var IconStar = ({ filled }) => /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("svg", { viewBox: "0 0 24 24", width: "16", height: "16", "aria-hidden": "true", children: /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(
+  var IconBack = () => /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("svg", { viewBox: "0 0 24 24", width: "18", height: "18", "aria-hidden": "true", children: /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("path", { d: "M15 5l-7 7 7 7", fill: "none", stroke: "currentColor", strokeWidth: "2", strokeLinecap: "round", strokeLinejoin: "round" }) });
+  var IconNext = () => /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("svg", { viewBox: "0 0 24 24", width: "18", height: "18", "aria-hidden": "true", children: /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("path", { d: "M9 5l7 7-7 7", fill: "none", stroke: "currentColor", strokeWidth: "2", strokeLinecap: "round", strokeLinejoin: "round" }) });
+  var IconStar = ({ filled }) => /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("svg", { viewBox: "0 0 24 24", width: "16", height: "16", "aria-hidden": "true", children: /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(
     "path",
     {
       d: "M12 3.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z",
@@ -15881,9 +15371,9 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       strokeLinejoin: "round"
     }
   ) });
-  var PlayerContext = (0, import_react38.createContext)(null);
+  var PlayerContext = (0, import_react37.createContext)(null);
   var usePlayer = () => {
-    const value = (0, import_react38.useContext)(PlayerContext);
+    const value = (0, import_react37.useContext)(PlayerContext);
     if (!value) throw new Error("player missing");
     return value;
   };
@@ -15934,22 +15424,22 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     autoplay,
     setAutoplay
   }) {
-    const audioRef = (0, import_react38.useRef)(null);
-    const cacheRef = (0, import_react38.useRef)(null);
-    const graphRef = (0, import_react38.useRef)(null);
-    const [track, setTrack] = (0, import_react38.useState)(null);
-    const [playing, setPlaying] = (0, import_react38.useState)(false);
-    const [loading, setLoading] = (0, import_react38.useState)(null);
-    const [loadingMb, setLoadingMb] = (0, import_react38.useState)(null);
-    const [time, setTime] = (0, import_react38.useState)(0);
-    const [duration, setDuration] = (0, import_react38.useState)(0);
-    const [error, setError] = (0, import_react38.useState)(null);
-    const [previewing, setPreviewing] = (0, import_react38.useState)(false);
-    const [previewBytes, setPreviewBytes] = (0, import_react38.useState)(null);
+    const audioRef = (0, import_react37.useRef)(null);
+    const cacheRef = (0, import_react37.useRef)(null);
+    const graphRef = (0, import_react37.useRef)(null);
+    const [track, setTrack] = (0, import_react37.useState)(null);
+    const [playing, setPlaying] = (0, import_react37.useState)(false);
+    const [loading, setLoading] = (0, import_react37.useState)(null);
+    const [loadingMb, setLoadingMb] = (0, import_react37.useState)(null);
+    const [time, setTime] = (0, import_react37.useState)(0);
+    const [duration, setDuration] = (0, import_react37.useState)(0);
+    const [error, setError] = (0, import_react37.useState)(null);
+    const [previewing, setPreviewing] = (0, import_react37.useState)(false);
+    const [previewBytes, setPreviewBytes] = (0, import_react37.useState)(null);
     const [echoOn, setEchoOn, echoSaved] = useDeviceState("qg.echo.v1", false);
     const [echoAmount, setEchoAmount, echoAmountSaved] = useDeviceState("qg.echo.amount.v1", 0.42);
     const echo = { on: echoSaved.ready ? echoOn : false, amount: echoAmountSaved.ready ? echoAmount : 0.42 };
-    const ensureGraph = (0, import_react38.useCallback)(() => {
+    const ensureGraph = (0, import_react37.useCallback)(() => {
       if (graphRef.current) return graphRef.current;
       const audio = audioRef.current;
       if (!audio) return null;
@@ -15975,7 +15465,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       graphRef.current = { ctx, dry, wet };
       return graphRef.current;
     }, []);
-    const applyEcho = (0, import_react38.useCallback)(
+    const applyEcho = (0, import_react37.useCallback)(
       (on2, amount) => {
         const graph = ensureGraph();
         if (!graph) return;
@@ -15987,7 +15477,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       },
       [ensureGraph]
     );
-    const preview = (0, import_react38.useCallback)(
+    const preview = (0, import_react37.useCallback)(
       async (surah) => {
         const reciter = reciterById(reciterId);
         if (!reciter.surahs.includes(surah)) {
@@ -16020,7 +15510,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       },
       [reciterId, applyEcho, echo.on, echo.amount]
     );
-    const play = (0, import_react38.useCallback)(
+    const play = (0, import_react37.useCallback)(
       async (surah, requestedReciter) => {
         setPreviewing(false);
         setPreviewBytes(null);
@@ -16062,16 +15552,16 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       },
       [reciterId, applyEcho, echo.on, echo.amount]
     );
-    const nextSurah = (0, import_react38.useMemo)(() => {
+    const nextSurah = (0, import_react37.useMemo)(() => {
       if (!track) return null;
       const reciter = reciterById(track.reciterId);
       const later = reciter.surahs.filter((n) => n > track.surah);
       return later.length ? later[0] : null;
     }, [track]);
-    const goNext = (0, import_react38.useCallback)(() => {
+    const goNext = (0, import_react37.useCallback)(() => {
       if (nextSurah) void play(nextSurah);
     }, [nextSurah, play]);
-    const toggle = (0, import_react38.useCallback)(() => {
+    const toggle = (0, import_react37.useCallback)(() => {
       const audio = audioRef.current;
       if (!audio) return;
       if (!track) {
@@ -16081,13 +15571,13 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       if (audio.paused) void audio.play().catch(() => setError("\u062A\u0639\u0630\u0651\u0631 \u062A\u0634\u063A\u064A\u0644 \u0627\u0644\u0635\u0648\u062A. \u0623\u0639\u062F \u0627\u0644\u0645\u062D\u0627\u0648\u0644\u0629."));
       else audio.pause();
     }, [track, play]);
-    const seek = (0, import_react38.useCallback)((seconds) => {
+    const seek = (0, import_react37.useCallback)((seconds) => {
       const audio = audioRef.current;
       if (!audio) return;
       audio.currentTime = seconds;
       setTime(seconds);
     }, []);
-    (0, import_react38.useEffect)(() => {
+    (0, import_react37.useEffect)(() => {
       const audio = audioRef.current;
       if (!audio) return;
       const onEnded = () => {
@@ -16136,9 +15626,9 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
         }
       }
     };
-    return /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)(PlayerContext.Provider, { value: api, children: [
+    return /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)(PlayerContext.Provider, { value: api, children: [
       children,
-      /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(
+      /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(
         "audio",
         {
           ref: audioRef,
@@ -16177,7 +15667,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       if (to === "/") return pathname === "/" || pathname.startsWith("/surah");
       return pathname === to || pathname.startsWith(`${to}/`);
     };
-    return /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("nav", { className: "qg-tabs", "aria-label": "\u0623\u0642\u0633\u0627\u0645 \u0627\u0644\u062A\u0637\u0628\u064A\u0642", children: TABS.map((tab) => /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(
+    return /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("nav", { className: "qg-tabs", "aria-label": "\u0623\u0642\u0633\u0627\u0645 \u0627\u0644\u062A\u0637\u0628\u064A\u0642", children: TABS.map((tab) => /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(
       Link,
       {
         to: tab.to,
@@ -16189,29 +15679,29 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     )) });
   }
   function Ornament5({ small }) {
-    return /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)("svg", { className: small ? "qg-orn qg-orn-sm" : "qg-orn", viewBox: "0 0 120 12", "aria-hidden": "true", focusable: "false", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("path", { d: "M0 6h44", stroke: "currentColor", strokeWidth: "1" }),
-      /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("path", { d: "M60 1l4 5-4 5-4-5z", fill: "currentColor" }),
-      /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("path", { d: "M52 6a8 8 0 0 1 8-5 8 8 0 0 1 8 5 8 8 0 0 1-8 5 8 8 0 0 1-8-5z", fill: "none", stroke: "currentColor", strokeWidth: "1" }),
-      /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("path", { d: "M76 6h44", stroke: "currentColor", strokeWidth: "1" })
+    return /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("svg", { className: small ? "qg-orn qg-orn-sm" : "qg-orn", viewBox: "0 0 120 12", "aria-hidden": "true", focusable: "false", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("path", { d: "M0 6h44", stroke: "currentColor", strokeWidth: "1" }),
+      /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("path", { d: "M60 1l4 5-4 5-4-5z", fill: "currentColor" }),
+      /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("path", { d: "M52 6a8 8 0 0 1 8-5 8 8 0 0 1 8 5 8 8 0 0 1-8 5 8 8 0 0 1-8-5z", fill: "none", stroke: "currentColor", strokeWidth: "1" }),
+      /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("path", { d: "M76 6h44", stroke: "currentColor", strokeWidth: "1" })
     ] });
   }
   function SurahRow({ surah, marked }) {
-    return /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)(Link, { className: "qg-srow", to: `/surah/${surah.n}`, children: [
-      /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("span", { className: "qg-badge", children: arNum(surah.n) }),
-      /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)("span", { className: "qg-srow-main", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)("span", { className: "qg-srow-name", children: [
+    return /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)(Link, { className: "qg-srow", to: `/surah/${surah.n}`, children: [
+      /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { className: "qg-badge", children: arNum(surah.n) }),
+      /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("span", { className: "qg-srow-main", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("span", { className: "qg-srow-name", children: [
           "\u0633\u0648\u0631\u0629 ",
           surah.name,
-          marked ? /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("span", { className: "qg-srow-dot", "aria-label": "\u0622\u064A\u0629 \u0645\u062D\u0641\u0648\u0638\u0629" }) : null
+          marked ? /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { className: "qg-srow-dot", "aria-label": "\u0622\u064A\u0629 \u0645\u062D\u0641\u0648\u0638\u0629" }) : null
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)("span", { className: "qg-srow-meta", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("span", { className: "qg-srow-meta", children: [
           surah.type,
           " \xB7 ",
           ayahWord(surah.ayahCount)
         ] })
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("span", { className: "qg-srow-go", "aria-hidden": "true", children: /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(IconBack, {}) })
+      /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { className: "qg-srow-go", "aria-hidden": "true", children: /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(IconBack, {}) })
     ] });
   }
   function NowPlaying() {
@@ -16219,13 +15709,13 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     if (!player.track) return null;
     const surah = surahByNumber(player.track.surah);
     const reciter = reciterById(player.track.reciterId);
-    return /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)("div", { className: "qg-now", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("button", { type: "button", className: "qg-now-btn", onClick: player.toggle, "aria-label": player.playing ? "\u0625\u064A\u0642\u0627\u0641 \u0645\u0624\u0642\u062A" : "\u062A\u0634\u063A\u064A\u0644", children: player.playing ? /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(IconPause, {}) : /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(IconPlay, {}) }),
-      /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)("div", { className: "qg-now-text", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("span", { className: "qg-now-title", children: player.loading !== null ? `\u062C\u0627\u0631\u064D \u062A\u062D\u0645\u064A\u0644 \u0633\u0648\u0631\u0629 ${surah?.name ?? ""}\u2026` : `\u064A\u062A\u0644\u0648 \u0633\u0648\u0631\u0629 ${surah?.name ?? ""}` }),
-        /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("span", { className: "qg-now-sub", children: reciter.name })
+    return /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "qg-now", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("button", { type: "button", className: "qg-now-btn", onClick: player.toggle, "aria-label": player.playing ? "\u0625\u064A\u0642\u0627\u0641 \u0645\u0624\u0642\u062A" : "\u062A\u0634\u063A\u064A\u0644", children: player.playing ? /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(IconPause, {}) : /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(IconPlay, {}) }),
+      /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "qg-now-text", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { className: "qg-now-title", children: player.loading !== null ? `\u062C\u0627\u0631\u064D \u062A\u062D\u0645\u064A\u0644 \u0633\u0648\u0631\u0629 ${surah?.name ?? ""}\u2026` : `\u064A\u062A\u0644\u0648 \u0633\u0648\u0631\u0629 ${surah?.name ?? ""}` }),
+        /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { className: "qg-now-sub", children: reciter.name })
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(Link, { className: "qg-now-open", to: `/surah/${player.track.surah}`, children: "\u0627\u0641\u062A\u062D" })
+      /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(Link, { className: "qg-now-open", to: `/surah/${player.track.surah}`, children: "\u0627\u0641\u062A\u062D" })
     ] });
   }
   function pagesLabel(pages) {
@@ -16248,7 +15738,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
   }
   function WirdCard() {
     const [state, setWird] = useWird();
-    const [editing, setEditing] = (0, import_react38.useState)(false);
+    const [editing, setEditing] = (0, import_react37.useState)(false);
     const today = cairoDate();
     const portion = portionFor(state);
     const doneToday = state.done.includes(today);
@@ -16263,19 +15753,19 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       });
     };
     const choose = (patch) => setWird({ ...state, ...patch });
-    return /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)("div", { className: `qg-wird${doneToday ? " is-done" : ""}`, children: [
-      /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)("div", { className: "qg-wird-head", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("span", { className: "qg-wird-title", children: "\u0648\u0631\u062F \u0627\u0644\u064A\u0648\u0645" }),
-        /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("span", { className: "qg-wird-streak", children: streakLabel(streak) })
+    return /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: `qg-wird${doneToday ? " is-done" : ""}`, children: [
+      /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "qg-wird-head", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { className: "qg-wird-title", children: "\u0648\u0631\u062F \u0627\u0644\u064A\u0648\u0645" }),
+        /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { className: "qg-wird-streak", children: streakLabel(streak) })
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("p", { className: "qg-wird-range", children: ayahRange(portion.from, portion.to) }),
-      /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)("p", { className: "qg-wird-meta", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("p", { className: "qg-wird-range", children: ayahRange(portion.from, portion.to) }),
+      /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("p", { className: "qg-wird-meta", children: [
         portion.pages ? `${pagesLabel(portion.pages)} \u0645\u0646 \u0627\u0644\u0645\u0635\u062D\u0641` : ayahWord(portion.ayahs),
         doneToday ? " \xB7 \u062A\u0645\u0651 \u0627\u0644\u064A\u0648\u0645" : ""
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)("div", { className: "qg-wird-actions", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(Link, { className: "qg-wird-open", to: `/surah/${portion.from.s}`, children: "\u0627\u0641\u062A\u062D \u0627\u0644\u0648\u0631\u062F" }),
-        /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(
+      /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "qg-wird-actions", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(Link, { className: "qg-wird-open", to: `/surah/${portion.from.s}`, children: "\u0627\u0641\u062A\u062D \u0627\u0644\u0648\u0631\u062F" }),
+        /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(
           "button",
           {
             type: "button",
@@ -16286,7 +15776,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
             children: doneToday ? "\u062A\u0645\u0651 \u2713" : "\u062A\u0645\u0651 \u0627\u0644\u0648\u0631\u062F"
           }
         ),
-        /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(
+        /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(
           "button",
           {
             type: "button",
@@ -16297,9 +15787,9 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
           }
         )
       ] }),
-      editing ? /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)("div", { className: "qg-wird-sheet", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("span", { className: "qg-wird-sheet-label", children: "\u0643\u0644 \u064A\u0648\u0645" }),
-        PAGE_OPTIONS.map((count) => /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(
+      editing ? /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "qg-wird-sheet", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { className: "qg-wird-sheet-label", children: "\u0643\u0644 \u064A\u0648\u0645" }),
+        PAGE_OPTIONS.map((count) => /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(
           "button",
           {
             type: "button",
@@ -16309,7 +15799,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
           },
           `p${count}`
         )),
-        AYAH_OPTIONS.map((count) => /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)(
+        AYAH_OPTIONS.map((count) => /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)(
           "button",
           {
             type: "button",
@@ -16323,7 +15813,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
           `a${count}`
         ))
       ] }) : null,
-      doneToday ? /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)("p", { className: "qg-wird-next", children: [
+      doneToday ? /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("p", { className: "qg-wird-next", children: [
         "\u063A\u062F\u064B\u0627: ",
         next.pages ? pagesLabel(next.pages) : ayahWord(next.ayahs),
         " \xB7 ",
@@ -16358,10 +15848,10 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
   }
   function InstallChip() {
     const { available, install } = useInstallPrompt();
-    const [installed, setInstalled] = (0, import_react38.useState)(
+    const [installed, setInstalled] = (0, import_react37.useState)(
       () => typeof window !== "undefined" && window.matchMedia("(display-mode: standalone)").matches
     );
-    (0, import_react38.useEffect)(() => {
+    (0, import_react37.useEffect)(() => {
       const mode = window.matchMedia("(display-mode: standalone)");
       const update = () => setInstalled(mode.matches);
       mode.addEventListener("change", update);
@@ -16372,21 +15862,21 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       };
     }, []);
     if (installed) return null;
-    return /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)("div", { className: "qg-install", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("img", { className: "qg-install-icon", src: "icon-192.png", alt: "", width: "38", height: "38" }),
-      /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)("div", { className: "qg-install-copy", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("p", { className: "qg-install-title", children: "\u062B\u0628\u0651\u062A \u0627\u0644\u062A\u0637\u0628\u064A\u0642" }),
-        /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("p", { className: "qg-install-sub", children: available ? "\u0623\u064A\u0642\u0648\u0646\u0629 \u0639\u0644\u0649 \u0627\u0644\u0634\u0627\u0634\u0629\u060C \u0648\u064A\u0641\u062A\u062D \u062F\u0648\u0646 \u0634\u0631\u064A\u0637 \u0627\u0644\u0639\u0646\u0648\u0627\u0646\u060C \u0648\u064A\u0639\u0645\u0644 \u062F\u0648\u0646 \u0625\u0646\u062A\u0631\u0646\u062A." : "\u0645\u0646 \u0642\u0627\u0626\u0645\u0629 \u0627\u0644\u0645\u062A\u0635\u0641\u062D \u22EE \u0627\u062E\u062A\u0631 \xAB\u062A\u062B\u0628\u064A\u062A \u0627\u0644\u062A\u0637\u0628\u064A\u0642\xBB\u060C \u062B\u0645 \u064A\u0641\u062A\u062D \u062F\u0648\u0646 \u0634\u0631\u064A\u0637 \u0627\u0644\u0639\u0646\u0648\u0627\u0646." })
+    return /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "qg-install", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("img", { className: "qg-install-icon", src: "icon-192.png", alt: "", width: "38", height: "38" }),
+      /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "qg-install-copy", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("p", { className: "qg-install-title", children: "\u062B\u0628\u0651\u062A \u0627\u0644\u062A\u0637\u0628\u064A\u0642" }),
+        /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("p", { className: "qg-install-sub", children: available ? "\u0623\u064A\u0642\u0648\u0646\u0629 \u0639\u0644\u0649 \u0627\u0644\u0634\u0627\u0634\u0629\u060C \u0648\u064A\u0641\u062A\u062D \u062F\u0648\u0646 \u0634\u0631\u064A\u0637 \u0627\u0644\u0639\u0646\u0648\u0627\u0646\u060C \u0648\u064A\u0639\u0645\u0644 \u062F\u0648\u0646 \u0625\u0646\u062A\u0631\u0646\u062A." : "\u0645\u0646 \u0642\u0627\u0626\u0645\u0629 \u0627\u0644\u0645\u062A\u0635\u0641\u062D \u22EE \u0627\u062E\u062A\u0631 \xAB\u062A\u062B\u0628\u064A\u062A \u0627\u0644\u062A\u0637\u0628\u064A\u0642\xBB\u060C \u062B\u0645 \u064A\u0641\u062A\u062D \u062F\u0648\u0646 \u0634\u0631\u064A\u0637 \u0627\u0644\u0639\u0646\u0648\u0627\u0646." })
       ] }),
-      available ? /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("button", { type: "button", className: "qg-install-btn", onClick: () => void install(), children: "\u062A\u062B\u0628\u064A\u062A" }) : null
+      available ? /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("button", { type: "button", className: "qg-install-btn", onClick: () => void install(), children: "\u062A\u062B\u0628\u064A\u062A" }) : null
     ] });
   }
   function HomeHead() {
     const [cityId] = useDeviceState("qg.prayer.city.v1", DEFAULT_CITY.id);
     const [methodId] = useDeviceState("qg.prayer.method.v1", DEFAULT_METHOD.id);
     const [place] = useDeviceState("qg.prayer.place.v1", null);
-    const [now, setNow] = (0, import_react38.useState)(() => /* @__PURE__ */ new Date());
-    (0, import_react38.useEffect)(() => {
+    const [now, setNow] = (0, import_react37.useState)(() => /* @__PURE__ */ new Date());
+    (0, import_react37.useEffect)(() => {
       const timer = window.setInterval(() => setNow(/* @__PURE__ */ new Date()), 3e4);
       return () => window.clearInterval(timer);
     }, []);
@@ -16394,16 +15884,16 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     const method = METHODS.find((item) => item.id === methodId) ?? DEFAULT_METHOD;
     const next = nextPrayer(now, city, method);
     const hijri = hijriDate(now, city.tz);
-    return /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)("header", { className: "qg-home-head", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)("div", { className: "qg-hh-top", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("span", { className: "qg-hh-hijri", children: hijri }),
-        /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("span", { className: "qg-hh-city", children: city.name })
+    return /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("header", { className: "qg-home-head", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "qg-hh-top", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { className: "qg-hh-hijri", children: hijri }),
+        /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { className: "qg-hh-city", children: city.name })
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("h1", { className: "qg-hh-greet", children: "\u0627\u0644\u0633\u0644\u0627\u0645 \u0639\u0644\u064A\u0643\u0645" }),
-      next ? /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)(Link, { className: "qg-hh-next", to: "/prayer", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("span", { className: "qg-hh-next-name", children: next.tomorrow ? "\u0641\u062C\u0631 \u063A\u062F\u064D" : next.prayer.label }),
-        /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("span", { className: "qg-hh-next-time", children: clockShort(next.at, city.tz) }),
-        /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)("span", { className: "qg-hh-next-left", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("h1", { className: "qg-hh-greet", children: "\u0627\u0644\u0633\u0644\u0627\u0645 \u0639\u0644\u064A\u0643\u0645" }),
+      next ? /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)(Link, { className: "qg-hh-next", to: "/prayer", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { className: "qg-hh-next-name", children: next.tomorrow ? "\u0641\u062C\u0631 \u063A\u062F\u064D" : next.prayer.label }),
+        /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { className: "qg-hh-next-time", children: clockShort(next.at, city.tz) }),
+        /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("span", { className: "qg-hh-next-left", children: [
           "\u0628\u0627\u0642\u064A ",
           homeCountdown(next.at.getTime() - now.getTime())
         ] })
@@ -16411,19 +15901,19 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     ] });
   }
   function TileGrid() {
-    return /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("div", { className: "qg-tiles", children: HOME_TILES.map((tile) => /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)(Link, { className: "qg-tile", to: tile.to, children: [
-      /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("span", { className: "qg-tile-art", children: TILE_ART[tile.icon] ? import_react38.default.createElement(TILE_ART[tile.icon], { id: `t-${tile.icon}` }) : null }),
-      /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("span", { className: "qg-tile-label", children: tile.label })
+    return /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("div", { className: "qg-tiles", children: HOME_TILES.map((tile) => /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)(Link, { className: "qg-tile", to: tile.to, children: [
+      /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { className: "qg-tile-art", children: TILE_ART[tile.icon] ? import_react37.default.createElement(TILE_ART[tile.icon], { id: `t-${tile.icon}` }) : null }),
+      /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { className: "qg-tile-label", children: tile.label })
     ] }, tile.to + tile.label)) });
   }
   function HifzPage() {
     const { pathname } = useLocation();
     const [lessons, setLessons, saved] = useDeviceState("qg.hifz.v1", []);
     const items = lessons ?? [];
-    const [active, setActive] = (0, import_react38.useState)(pathname.split("/")[2] || "");
+    const [active, setActive] = (0, import_react37.useState)(pathname.split("/")[2] || "");
     const lesson = items.find((item) => item.id === active);
     if (lesson) {
-      return /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(
+      return /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(
         HifzSession,
         {
           lesson,
@@ -16434,7 +15924,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
         }
       );
     }
-    return /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(HifzHome, { items, setLessons, ready: saved.ready, onOpen: setActive });
+    return /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(HifzHome, { items, setLessons, ready: saved.ready, onOpen: setActive });
   }
   function HifzHome({
     items,
@@ -16442,12 +15932,12 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     ready,
     onOpen
   }) {
-    const [s, setS] = (0, import_react38.useState)(1);
-    const [a, setA] = (0, import_react38.useState)(1);
-    const [b, setB] = (0, import_react38.useState)(7);
+    const [s, setS] = (0, import_react37.useState)(1);
+    const [a, setA] = (0, import_react37.useState)(1);
+    const [b, setB] = (0, import_react37.useState)(7);
     const surah = surahByNumber(s);
     const count = surah?.ayahCount ?? 7;
-    (0, import_react38.useEffect)(() => {
+    (0, import_react37.useEffect)(() => {
       setA(1);
       setB(Math.min(7, count));
     }, [s, count]);
@@ -16463,55 +15953,55 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       if (!ready) return;
       setLessons(items.filter((lesson) => lesson.id !== id2));
     };
-    return /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)("div", { className: "qg-view", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)("div", { className: "qg-hero", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("h1", { className: "qg-h1", children: "\u0627\u0644\u062D\u0641\u0638 \u0648\u0627\u0644\u062A\u0633\u0645\u064A\u0639" }),
-        /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("p", { className: "qg-hero-sub", children: "\u0627\u062E\u062A\u0631 \u0633\u0648\u0631\u0629 \u0648\u0645\u062F\u0649 \u0627\u0644\u0622\u064A\u0627\u062A\u060C \u062B\u0645 \u0633\u0645\u0651\u0639 \u0645\u0646 \u062D\u0641\u0638\u0643: \u0627\u0644\u0643\u0644\u0645\u0627\u062A \u0627\u0644\u062A\u064A \u062A\u0635\u064A\u0628\u0647\u0627 \u062A\u0638\u0647\u0631\u060C \u0648\u0645\u0627 \u062A\u062E\u0637\u0626 \u0641\u064A\u0647 \u064A\u0638\u0647\u0631 \u0644\u0643 \u0635\u0648\u0627\u0628\u0647." }),
-        /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(Ornament5, {})
+    return /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "qg-view", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "qg-hero", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("h1", { className: "qg-h1", children: "\u0627\u0644\u062D\u0641\u0638 \u0648\u0627\u0644\u062A\u0633\u0645\u064A\u0639" }),
+        /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("p", { className: "qg-hero-sub", children: "\u0627\u062E\u062A\u0631 \u0633\u0648\u0631\u0629 \u0648\u0645\u062F\u0649 \u0627\u0644\u0622\u064A\u0627\u062A\u060C \u062B\u0645 \u0633\u0645\u0651\u0639 \u0645\u0646 \u062D\u0641\u0638\u0643: \u0627\u0644\u0643\u0644\u0645\u0627\u062A \u0627\u0644\u062A\u064A \u062A\u0635\u064A\u0628\u0647\u0627 \u062A\u0638\u0647\u0631\u060C \u0648\u0645\u0627 \u062A\u062E\u0637\u0626 \u0641\u064A\u0647 \u064A\u0638\u0647\u0631 \u0644\u0643 \u0635\u0648\u0627\u0628\u0647." }),
+        /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(Ornament5, {})
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)("section", { className: "qg-hifz-new", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("h2", { className: "qg-hifz-title", children: "\u062F\u0631\u0633 \u062C\u062F\u064A\u062F" }),
-        /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)("label", { className: "qg-hifz-field", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("span", { children: "\u0627\u0644\u0633\u0648\u0631\u0629" }),
-          /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("select", { value: s, onChange: (event) => setS(Number(event.target.value)), children: surahs.map((item) => /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("option", { value: item.n, children: `${arNum(item.n)} \xB7 ${item.name}` }, item.n)) })
+      /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("section", { className: "qg-hifz-new", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("h2", { className: "qg-hifz-title", children: "\u062F\u0631\u0633 \u062C\u062F\u064A\u062F" }),
+        /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("label", { className: "qg-hifz-field", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { children: "\u0627\u0644\u0633\u0648\u0631\u0629" }),
+          /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("select", { value: s, onChange: (event) => setS(Number(event.target.value)), children: surahs.map((item) => /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("option", { value: item.n, children: `${arNum(item.n)} \xB7 ${item.name}` }, item.n)) })
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)("div", { className: "qg-hifz-row", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)("label", { className: "qg-hifz-field", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("span", { children: "\u0645\u0646 \u0627\u0644\u0622\u064A\u0629" }),
-            /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("select", { value: a, onChange: (event) => setA(Number(event.target.value)), children: Array.from({ length: count }, (_2, i) => i + 1).map((n) => /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("option", { value: n, children: arNum(n) }, n)) })
+        /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "qg-hifz-row", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("label", { className: "qg-hifz-field", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { children: "\u0645\u0646 \u0627\u0644\u0622\u064A\u0629" }),
+            /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("select", { value: a, onChange: (event) => setA(Number(event.target.value)), children: Array.from({ length: count }, (_2, i) => i + 1).map((n) => /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("option", { value: n, children: arNum(n) }, n)) })
           ] }),
-          /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)("label", { className: "qg-hifz-field", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("span", { children: "\u0625\u0644\u0649 \u0627\u0644\u0622\u064A\u0629" }),
-            /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("select", { value: b, onChange: (event) => setB(Number(event.target.value)), children: Array.from({ length: count }, (_2, i) => i + 1).map((n) => /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("option", { value: n, children: arNum(n) }, n)) })
+          /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("label", { className: "qg-hifz-field", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { children: "\u0625\u0644\u0649 \u0627\u0644\u0622\u064A\u0629" }),
+            /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("select", { value: b, onChange: (event) => setB(Number(event.target.value)), children: Array.from({ length: count }, (_2, i) => i + 1).map((n) => /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("option", { value: n, children: arNum(n) }, n)) })
           ] })
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("button", { type: "button", className: "qg-hifz-start", onClick: start, disabled: !ready, children: "\u0627\u0628\u062F\u0623 \u0627\u0644\u062D\u0641\u0638" })
+        /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("button", { type: "button", className: "qg-hifz-start", onClick: start, disabled: !ready, children: "\u0627\u0628\u062F\u0623 \u0627\u0644\u062D\u0641\u0638" })
       ] }),
-      items.length ? /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("div", { className: "qg-list", children: items.map((lesson) => {
+      items.length ? /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("div", { className: "qg-list", children: items.map((lesson) => {
         const name = surahByNumber(lesson.s)?.name ?? "";
         const total = lesson.b - lesson.a + 1;
-        return /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)("div", { className: "qg-hifz-lesson", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)("button", { type: "button", className: "qg-hifz-lesson-main", onClick: () => onOpen(lesson.id), children: [
-            /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)("span", { className: "qg-hifz-lesson-name", children: [
+        return /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "qg-hifz-lesson", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("button", { type: "button", className: "qg-hifz-lesson-main", onClick: () => onOpen(lesson.id), children: [
+            /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("span", { className: "qg-hifz-lesson-name", children: [
               "\u0633\u0648\u0631\u0629 ",
               name
             ] }),
-            /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)("span", { className: "qg-hifz-lesson-range", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("span", { className: "qg-hifz-lesson-range", children: [
               "\u0627\u0644\u0622\u064A\u0627\u062A ",
               arNum(lesson.a),
               "\u2013",
               arNum(lesson.b)
             ] }),
-            /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)("span", { className: "qg-hifz-lesson-prog", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("span", { className: "qg-hifz-lesson-prog", children: [
               "\u062A\u0645 ",
               arNum(lesson.shown),
               " \u0645\u0646 ",
               arNum(total)
             ] })
           ] }),
-          /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("button", { type: "button", className: "qg-saved-remove", onClick: () => remove(lesson.id), "aria-label": "\u062D\u0630\u0641 \u0627\u0644\u062F\u0631\u0633", children: "\xD7" })
+          /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("button", { type: "button", className: "qg-saved-remove", onClick: () => remove(lesson.id), "aria-label": "\u062D\u0630\u0641 \u0627\u0644\u062F\u0631\u0633", children: "\xD7" })
         ] }, lesson.id);
-      }) }) : /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("p", { className: "qg-hifz-empty", children: "\u0644\u0627 \u062F\u0631\u0648\u0633 \u0628\u0639\u062F. \u0627\u0628\u062F\u0623 \u062F\u0631\u0633\u064B\u0627 \u062C\u062F\u064A\u062F\u064B\u0627 \u0645\u0646 \u0627\u0644\u0623\u0639\u0644\u0649." })
+      }) }) : /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("p", { className: "qg-hifz-empty", children: "\u0644\u0627 \u062F\u0631\u0648\u0633 \u0628\u0639\u062F. \u0627\u0628\u062F\u0623 \u062F\u0631\u0633\u064B\u0627 \u062C\u062F\u064A\u062F\u064B\u0627 \u0645\u0646 \u0627\u0644\u0623\u0639\u0644\u0649." })
     ] });
   }
   function HifzSession({
@@ -16522,21 +16012,21 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     onExit
   }) {
     const surahNumber = lesson.s;
-    const [text, setText] = (0, import_react38.useState)(() => cachedSurahText(surahNumber));
+    const [text, setText] = (0, import_react37.useState)(() => cachedSurahText(surahNumber));
     const total = lesson.b - lesson.a + 1;
     const rows = text ?? [];
     const shown = Math.min(lesson.shown, total);
-    const [mode, setMode] = (0, import_react38.useState)(() => getAsr() ? "listen" : "reveal");
-    const [listening, setListening] = (0, import_react38.useState)(false);
-    const [states, setStates] = (0, import_react38.useState)([]);
-    const [note, setNote] = (0, import_react38.useState)("");
-    const [halt, setHalt] = (0, import_react38.useState)(null);
-    const alignerRef = (0, import_react38.useRef)(null);
-    const cursorRef = (0, import_react38.useRef)(0);
-    const offsetRef = (0, import_react38.useRef)(0);
-    const asrRef = (0, import_react38.useRef)(null);
-    const wordRefs = (0, import_react38.useRef)([]);
-    (0, import_react38.useEffect)(() => {
+    const [mode, setMode] = (0, import_react37.useState)(() => getAsr() ? "listen" : "reveal");
+    const [listening, setListening] = (0, import_react37.useState)(false);
+    const [states, setStates] = (0, import_react37.useState)([]);
+    const [note, setNote] = (0, import_react37.useState)("");
+    const [halt, setHalt] = (0, import_react37.useState)(null);
+    const alignerRef = (0, import_react37.useRef)(null);
+    const cursorRef = (0, import_react37.useRef)(0);
+    const offsetRef = (0, import_react37.useRef)(0);
+    const asrRef = (0, import_react37.useRef)(null);
+    const wordRefs = (0, import_react37.useRef)([]);
+    (0, import_react37.useEffect)(() => {
       const cached = cachedSurahText(surahNumber);
       if (cached) {
         setText(cached);
@@ -16550,7 +16040,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
         alive = false;
       };
     }, [surahNumber]);
-    const passage = (0, import_react38.useMemo)(() => {
+    const passage = (0, import_react37.useMemo)(() => {
       const out = [];
       for (let i = 0; i < total; i += 1) {
         const num = lesson.a + i;
@@ -16564,12 +16054,12 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       cursorRef.current = 0;
       alignerRef.current = new Aligner(passage.slice(from).map((word) => word.text));
     };
-    (0, import_react38.useEffect)(() => {
+    (0, import_react37.useEffect)(() => {
       buildAligner(0);
       setStates(passage.map(() => "pending"));
       setHalt(null);
     }, [passageKey]);
-    (0, import_react38.useEffect)(() => () => asrRef.current?.stop(), []);
+    (0, import_react37.useEffect)(() => () => asrRef.current?.stop(), []);
     const setShown = (n) => {
       if (!ready) return;
       setLessons(
@@ -16586,11 +16076,11 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       for (let i = states.length - 1; i >= 0; i -= 1) if (states[i] === "hit") return offsetRef.current + i;
       return -1;
     })();
-    (0, import_react38.useEffect)(() => {
+    (0, import_react37.useEffect)(() => {
       const el2 = wordRefs.current[lastHit];
       if (el2 && el2.scrollIntoView) el2.scrollIntoView({ block: "center", behavior: "smooth" });
     }, [lastHit]);
-    const doneAyahs = (0, import_react38.useMemo)(() => {
+    const doneAyahs = (0, import_react37.useMemo)(() => {
       let done = 0;
       for (let i = 0; i < total; i += 1) {
         const num = lesson.a + i;
@@ -16600,7 +16090,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       }
       return done;
     }, [states, passage, total, lesson.a]);
-    (0, import_react38.useEffect)(() => {
+    (0, import_react37.useEffect)(() => {
       if (doneAyahs > shown) setShown(doneAyahs);
     }, [doneAyahs]);
     const feed = (heard) => {
@@ -16623,8 +16113,8 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
         setNote(`\u062A\u0648\u0642\u0651\u0641 \u2014 \u0627\u0644\u0635\u0648\u0627\u0628 \xAB${passage[absolute]?.text ?? ""}\xBB`);
       }
     };
-    const engineTriedRef = (0, import_react38.useRef)(false);
-    const [engineActive, setEngineActive] = (0, import_react38.useState)(false);
+    const engineTriedRef = (0, import_react37.useRef)(false);
+    const [engineActive, setEngineActive] = (0, import_react37.useState)(false);
     const startListening = async (from, forceEngine = false) => {
       let asr = forceEngine ? null : typeof navigator !== "undefined" && navigator.onLine ? getAsr() : null;
       if (!asr) {
@@ -16692,14 +16182,14 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       asrRef.current?.stop();
       setListening(false);
     };
-    return /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)("div", { className: "qg-view", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("button", { type: "button", className: "qg-back", onClick: onExit, children: "\u2039 \u0627\u0644\u062D\u0641\u0638" }),
-      /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)("div", { className: "qg-hero", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)("h1", { className: "qg-h1", children: [
+    return /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "qg-view", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("button", { type: "button", className: "qg-back", onClick: onExit, children: "\u2039 \u0627\u0644\u062D\u0641\u0638" }),
+      /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "qg-hero", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("h1", { className: "qg-h1", children: [
           "\u0633\u0648\u0631\u0629 ",
           surahByNumber(lesson.s)?.name
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)("p", { className: "qg-hero-sub", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("p", { className: "qg-hero-sub", children: [
           "\u0627\u0644\u0622\u064A\u0627\u062A ",
           arNum(lesson.a),
           "\u2013",
@@ -16709,20 +16199,20 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
           " \u0645\u0646 ",
           arNum(total)
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(Ornament5, {})
+        /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(Ornament5, {})
       ] }),
-      mode === "listen" ? /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)(import_jsx_runtime33.Fragment, { children: [
-        /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("div", { className: "qg-hifz-ayahs qg-hifz-passage", children: Array.from({ length: total }, (_2, i) => {
+      mode === "listen" ? /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)(import_jsx_runtime32.Fragment, { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("div", { className: "qg-hifz-ayahs qg-hifz-passage", children: Array.from({ length: total }, (_2, i) => {
           const num = lesson.a + i;
           const body = rows[num - 1] ?? "";
           const words = body.split(/\s+/).filter(Boolean);
           const firstIndex = passage.findIndex((word) => word.ayah === num);
-          return /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)("div", { className: `qg-hifz-ayah is-open${halt !== null && passage[halt]?.ayah === num ? " is-halt" : ""}`, children: [
-            /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("span", { className: "qg-hifz-num is-static", children: arNum(num) }),
-            /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("p", { className: "qg-ayah", children: /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("span", { className: "qg-ayah-text", children: words.map((word, index) => {
+          return /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: `qg-hifz-ayah is-open${halt !== null && passage[halt]?.ayah === num ? " is-halt" : ""}`, children: [
+            /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { className: "qg-hifz-num is-static", children: arNum(num) }),
+            /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("p", { className: "qg-ayah", children: /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { className: "qg-ayah-text", children: words.map((word, index) => {
               const absolute = firstIndex + index;
               const state = stateAt(absolute);
-              return /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)(
+              return /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)(
                 "span",
                 {
                   ref: (el2) => {
@@ -16739,12 +16229,12 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
             }) }) })
           ] }, num);
         }) }),
-        /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)("div", { className: `qg-hifz-live${listening ? " is-on" : ""}`, children: [
-          /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("span", { className: "qg-hifz-dot" }),
-          /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("span", { children: listening ? `\u064A\u0633\u0645\u0639 \u0627\u0644\u0622\u0646\u2026 \u0627\u0642\u0631\u0623 \u0628\u0627\u0644\u0635\u0648\u062A${engineActive ? " \xB7 \u0627\u0644\u0645\u062D\u0631\u0651\u0643 \u0639\u0644\u0649 \u0627\u0644\u062C\u0647\u0627\u0632" : ""}` : halt !== null ? "\u062A\u0648\u0642\u0651\u0641 \u0639\u0646\u062F \u0643\u0644\u0645\u0629" : "\u0627\u0644\u062A\u0633\u0645\u064A\u0639 \u0628\u0627\u0644\u0635\u0648\u062A" })
+        /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: `qg-hifz-live${listening ? " is-on" : ""}`, children: [
+          /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { className: "qg-hifz-dot" }),
+          /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { children: listening ? `\u064A\u0633\u0645\u0639 \u0627\u0644\u0622\u0646\u2026 \u0627\u0642\u0631\u0623 \u0628\u0627\u0644\u0635\u0648\u062A${engineActive ? " \xB7 \u0627\u0644\u0645\u062D\u0631\u0651\u0643 \u0639\u0644\u0649 \u0627\u0644\u062C\u0647\u0627\u0632" : ""}` : halt !== null ? "\u062A\u0648\u0642\u0651\u0641 \u0639\u0646\u062F \u0643\u0644\u0645\u0629" : "\u0627\u0644\u062A\u0633\u0645\u064A\u0639 \u0628\u0627\u0644\u0635\u0648\u062A" })
         ] }),
-        note ? /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("p", { className: "qg-hifz-note", children: note }) : null,
-        /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("div", { className: "qg-hifz-actions", children: listening ? /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("button", { type: "button", className: "qg-hifz-start is-live", onClick: stopListening, children: "\u0623\u0648\u0642\u0641 \u0627\u0644\u062A\u0633\u0645\u064A\u0639" }) : /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(
+        note ? /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("p", { className: "qg-hifz-note", children: note }) : null,
+        /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("div", { className: "qg-hifz-actions", children: listening ? /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("button", { type: "button", className: "qg-hifz-start is-live", onClick: stopListening, children: "\u0623\u0648\u0642\u0641 \u0627\u0644\u062A\u0633\u0645\u064A\u0639" }) : /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(
           "button",
           {
             type: "button",
@@ -16753,17 +16243,17 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
             children: halt !== null ? "\u0623\u0643\u0645\u0644 \u0645\u0646 \u0647\u0646\u0627" : lastHit >= 0 ? "\u0623\u0639\u062F \u0627\u0644\u062A\u0633\u0645\u064A\u0639" : "\u0627\u0628\u062F\u0623 \u0627\u0644\u062A\u0633\u0645\u064A\u0639"
           }
         ) }),
-        /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("button", { type: "button", className: "qg-hifz-switch", onClick: () => {
+        /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("button", { type: "button", className: "qg-hifz-switch", onClick: () => {
           stopListening();
           setMode("reveal");
         }, children: "\u0627\u0644\u062A\u0633\u0645\u064A\u0639 \u0628\u0627\u0644\u0643\u0634\u0641 \u0627\u0644\u064A\u062F\u0648\u064A" })
-      ] }) : /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)(import_jsx_runtime33.Fragment, { children: [
-        /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("div", { className: "qg-hifz-ayahs", children: Array.from({ length: total }, (_2, i) => {
+      ] }) : /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)(import_jsx_runtime32.Fragment, { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("div", { className: "qg-hifz-ayahs", children: Array.from({ length: total }, (_2, i) => {
           const num = lesson.a + i;
           const row = rows[num - 1] ?? "";
           const open = i < shown;
-          return /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)("div", { className: `qg-hifz-ayah${open ? " is-open" : ""}`, children: [
-            /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(
+          return /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: `qg-hifz-ayah${open ? " is-open" : ""}`, children: [
+            /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(
               "button",
               {
                 type: "button",
@@ -16773,14 +16263,14 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
                 children: arNum(num)
               }
             ),
-            open ? /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("p", { className: "qg-ayah", children: /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("span", { className: "qg-ayah-text", children: row }) }) : /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("button", { type: "button", className: "qg-hifz-hide", onClick: () => setShown(i + 1), children: "\u0627\u0636\u063A\u0637 \u0644\u0644\u0643\u0634\u0641" })
+            open ? /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("p", { className: "qg-ayah", children: /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { className: "qg-ayah-text", children: row }) }) : /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("button", { type: "button", className: "qg-hifz-hide", onClick: () => setShown(i + 1), children: "\u0627\u0636\u063A\u0637 \u0644\u0644\u0643\u0634\u0641" })
           ] }, num);
         }) }),
-        /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)("div", { className: "qg-hifz-actions", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("button", { type: "button", className: "qg-hifz-start", onClick: () => setShown(shown + 1), disabled: shown >= total, children: shown >= total ? "\u062A\u0645 \u0627\u0644\u062A\u0633\u0645\u064A\u0639" : "\u0627\u0644\u0622\u064A\u0629 \u0627\u0644\u062A\u0627\u0644\u064A\u0629" }),
-          /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("button", { type: "button", className: "qg-hifz-ghost", onClick: () => setShown(0), children: "\u0623\u0639\u062F \u0645\u0646 \u0627\u0644\u0628\u062F\u0627\u064A\u0629" })
+        /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "qg-hifz-actions", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("button", { type: "button", className: "qg-hifz-start", onClick: () => setShown(shown + 1), disabled: shown >= total, children: shown >= total ? "\u062A\u0645 \u0627\u0644\u062A\u0633\u0645\u064A\u0639" : "\u0627\u0644\u0622\u064A\u0629 \u0627\u0644\u062A\u0627\u0644\u064A\u0629" }),
+          /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("button", { type: "button", className: "qg-hifz-ghost", onClick: () => setShown(0), children: "\u0623\u0639\u062F \u0645\u0646 \u0627\u0644\u0628\u062F\u0627\u064A\u0629" })
         ] }),
-        getAsr() ? /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("button", { type: "button", className: "qg-hifz-switch", onClick: () => setMode("listen"), children: "\u0627\u0644\u062A\u0633\u0645\u064A\u0639 \u0628\u0627\u0644\u0635\u0648\u062A" }) : null
+        getAsr() ? /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("button", { type: "button", className: "qg-hifz-switch", onClick: () => setMode("listen"), children: "\u0627\u0644\u062A\u0633\u0645\u064A\u0639 \u0628\u0627\u0644\u0635\u0648\u062A" }) : null
       ] })
     ] });
   }
@@ -16791,14 +16281,14 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     return `${arNum(m)}:${String(arNum(s)).padStart(2, "\u0660")}`;
   }
   function IbtihalatScreen() {
-    const [current, setCurrent] = (0, import_react38.useState)(null);
-    const [playing, setPlaying] = (0, import_react38.useState)(false);
-    const [loading, setLoading] = (0, import_react38.useState)(null);
-    const [progress, setProgress] = (0, import_react38.useState)(0);
-    const [duration, setDuration] = (0, import_react38.useState)(0);
-    const [error, setError] = (0, import_react38.useState)("");
-    const audioRef = (0, import_react38.useRef)(null);
-    (0, import_react38.useEffect)(() => {
+    const [current, setCurrent] = (0, import_react37.useState)(null);
+    const [playing, setPlaying] = (0, import_react37.useState)(false);
+    const [loading, setLoading] = (0, import_react37.useState)(null);
+    const [progress, setProgress] = (0, import_react37.useState)(0);
+    const [duration, setDuration] = (0, import_react37.useState)(0);
+    const [error, setError] = (0, import_react37.useState)("");
+    const audioRef = (0, import_react37.useRef)(null);
+    (0, import_react37.useEffect)(() => {
       const el2 = audioRef.current;
       return () => {
         el2?.pause();
@@ -16839,41 +16329,41 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       });
     };
     const groups = ibtihalReciters();
-    return /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)("div", { className: "qg-view", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)("div", { className: "qg-hero", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("h1", { className: "qg-h1", children: "\u0627\u0628\u062A\u0647\u0627\u0644\u0627\u062A" }),
-        /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("p", { className: "qg-hero-sub", children: "\u062A\u064F\u0628\u062B\u0651 \u0645\u0646 \u0627\u0644\u0625\u0646\u062A\u0631\u0646\u062A\u060C \u0648\u062A\u062D\u062A\u0627\u062C \u0627\u062A\u0635\u0627\u0644\u064B\u0627. \u0627\u0644\u0642\u0631\u0622\u0646 \u0648\u0627\u0644\u0623\u0630\u0643\u0627\u0631 \u064A\u0639\u0645\u0644\u0627\u0646 \u0628\u062F\u0648\u0646 \u0634\u0628\u0643\u0629." }),
-        /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(Ornament5, {})
+    return /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "qg-view", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "qg-hero", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("h1", { className: "qg-h1", children: "\u0627\u0628\u062A\u0647\u0627\u0644\u0627\u062A" }),
+        /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("p", { className: "qg-hero-sub", children: "\u062A\u064F\u0628\u062B\u0651 \u0645\u0646 \u0627\u0644\u0625\u0646\u062A\u0631\u0646\u062A\u060C \u0648\u062A\u062D\u062A\u0627\u062C \u0627\u062A\u0635\u0627\u0644\u064B\u0627. \u0627\u0644\u0642\u0631\u0622\u0646 \u0648\u0627\u0644\u0623\u0630\u0643\u0627\u0631 \u064A\u0639\u0645\u0644\u0627\u0646 \u0628\u062F\u0648\u0646 \u0634\u0628\u0643\u0629." }),
+        /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(Ornament5, {})
       ] }),
-      groups.map((reciter) => /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)("section", { className: "qg-ibt-group", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("h2", { className: "qg-ibt-head", children: reciter }),
-        /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("div", { className: "qg-list", children: IBTIHALAT.filter((item) => item.reciter === reciter).map((item) => {
+      groups.map((reciter) => /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("section", { className: "qg-ibt-group", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("h2", { className: "qg-ibt-head", children: reciter }),
+        /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("div", { className: "qg-list", children: IBTIHALAT.filter((item) => item.reciter === reciter).map((item) => {
           const active = current?.id === item.id;
-          return /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)(
+          return /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)(
             "button",
             {
               type: "button",
               className: `qg-ibt-row${active ? " is-active" : ""}`,
               onClick: () => toggle(item),
               children: [
-                /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("span", { className: "qg-ibt-play", "aria-hidden": "true", children: loading === item.id ? "\u2026" : active && playing ? "\u275A\u275A" : "\u25B6" }),
-                /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("span", { className: "qg-ibt-title", children: item.title }),
-                /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("span", { className: "qg-ibt-time", children: clockTime(active && duration ? duration : item.seconds) })
+                /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { className: "qg-ibt-play", "aria-hidden": "true", children: loading === item.id ? "\u2026" : active && playing ? "\u275A\u275A" : "\u25B6" }),
+                /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { className: "qg-ibt-title", children: item.title }),
+                /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { className: "qg-ibt-time", children: clockTime(active && duration ? duration : item.seconds) })
               ]
             },
             item.id
           );
         }) })
       ] }, reciter)),
-      error ? /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("p", { className: "qg-hifz-note", children: error }) : null,
-      /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("div", { className: `qg-ibt-player${current ? " is-on" : ""}`, children: current ? /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)(import_jsx_runtime33.Fragment, { children: [
-        /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("div", { className: "qg-ibt-bar", children: /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("span", { style: { width: `${duration ? Math.min(100, progress / duration * 100) : 0}%` } }) }),
-        /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)("div", { className: "qg-ibt-now", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("span", { className: "qg-ibt-now-title", children: current.title }),
-          /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("span", { className: "qg-ibt-now-reciter", children: current.reciter })
+      error ? /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("p", { className: "qg-hifz-note", children: error }) : null,
+      /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("div", { className: `qg-ibt-player${current ? " is-on" : ""}`, children: current ? /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)(import_jsx_runtime32.Fragment, { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("div", { className: "qg-ibt-bar", children: /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { style: { width: `${duration ? Math.min(100, progress / duration * 100) : 0}%` } }) }),
+        /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "qg-ibt-now", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { className: "qg-ibt-now-title", children: current.title }),
+          /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { className: "qg-ibt-now-reciter", children: current.reciter })
         ] })
       ] }) : null }),
-      /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(
+      /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(
         "audio",
         {
           ref: audioRef,
@@ -16903,20 +16393,20 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     const doneToday = state.done.includes(today);
     const folder = AYAH_FOLDERS[reciterId ?? DEFAULT_RECITER];
     const reciter = reciterById(reciterId ?? DEFAULT_RECITER);
-    const ayahs = (0, import_react38.useMemo)(() => portionAyahs(portion.from, portion.to), [portion.from.s, portion.from.a, portion.to.s, portion.to.a]);
-    const [bytes, setBytes] = (0, import_react38.useState)(null);
-    const [measuring, setMeasuring] = (0, import_react38.useState)(false);
-    const [playing, setPlaying] = (0, import_react38.useState)(false);
-    const [atIndex, setAtIndex] = (0, import_react38.useState)(0);
-    const [audioError, setAudioError] = (0, import_react38.useState)(false);
-    const [stored, setStored] = (0, import_react38.useState)(0);
-    const [saving, setSaving] = (0, import_react38.useState)(null);
-    const audioRef = (0, import_react38.useRef)(null);
-    const refreshStored = (0, import_react38.useCallback)(() => {
+    const ayahs = (0, import_react37.useMemo)(() => portionAyahs(portion.from, portion.to), [portion.from.s, portion.from.a, portion.to.s, portion.to.a]);
+    const [bytes, setBytes] = (0, import_react37.useState)(null);
+    const [measuring, setMeasuring] = (0, import_react37.useState)(false);
+    const [playing, setPlaying] = (0, import_react37.useState)(false);
+    const [atIndex, setAtIndex] = (0, import_react37.useState)(0);
+    const [audioError, setAudioError] = (0, import_react37.useState)(false);
+    const [stored, setStored] = (0, import_react37.useState)(0);
+    const [saving, setSaving] = (0, import_react37.useState)(null);
+    const audioRef = (0, import_react37.useRef)(null);
+    const refreshStored = (0, import_react37.useCallback)(() => {
       if (!folder) return;
       void storedCount(folder, ayahs).then(setStored);
     }, [folder, ayahs]);
-    (0, import_react38.useEffect)(() => {
+    (0, import_react37.useEffect)(() => {
       refreshStored();
     }, [refreshStored]);
     const keepOnDevice = async () => {
@@ -16932,7 +16422,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       await forgetPortion(folder, ayahs);
       refreshStored();
     };
-    const finish = (0, import_react38.useCallback)(() => {
+    const finish = (0, import_react37.useCallback)(() => {
       setPlaying(false);
       setAtIndex(0);
       if (doneToday) return;
@@ -16945,7 +16435,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       setBytes(total);
       setMeasuring(false);
     };
-    const stop = (0, import_react38.useCallback)(() => {
+    const stop = (0, import_react37.useCallback)(() => {
       setPlaying(false);
       const audio = audioRef.current;
       if (audio) {
@@ -16953,7 +16443,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
         audio.src = "";
       }
     }, []);
-    const playFrom = (0, import_react38.useCallback)(
+    const playFrom = (0, import_react37.useCallback)(
       (index) => {
         if (!folder) return;
         const audio = audioRef.current ?? new Audio();
@@ -16984,7 +16474,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       },
       [ayahs, finish, folder]
     );
-    (0, import_react38.useEffect)(() => () => stop(), [stop]);
+    (0, import_react37.useEffect)(() => () => stop(), [stop]);
     const startListening = () => {
       setAudioError(false);
       setPlaying(true);
@@ -17002,38 +16492,38 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       }, 300);
       window.setTimeout(() => window.clearInterval(timer), 12e3);
     };
-    return /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)("div", { className: "qg-view", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)("div", { className: "qg-hero", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("h1", { className: "qg-h1", children: "\u0648\u0631\u062F \u0627\u0644\u064A\u0648\u0645" }),
-        /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("p", { className: "qg-hero-sub", children: "\u062C\u0632\u0621\u0643 \u0627\u0644\u064A\u0648\u0645\u064A \u0645\u0646 \u0627\u0644\u0642\u0631\u0622\u0646 \xB7 \u064A\u064F\u062D\u0641\u0638 \u0639\u0644\u0649 \u062C\u0647\u0627\u0632\u0643" }),
-        /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(Ornament5, {})
+    return /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "qg-view", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "qg-hero", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("h1", { className: "qg-h1", children: "\u0648\u0631\u062F \u0627\u0644\u064A\u0648\u0645" }),
+        /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("p", { className: "qg-hero-sub", children: "\u062C\u0632\u0621\u0643 \u0627\u0644\u064A\u0648\u0645\u064A \u0645\u0646 \u0627\u0644\u0642\u0631\u0622\u0646 \xB7 \u064A\u064F\u062D\u0641\u0638 \u0639\u0644\u0649 \u062C\u0647\u0627\u0632\u0643" }),
+        /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(Ornament5, {})
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(WirdCard, {}),
-      /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)("div", { className: "qg-listen-wird", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("h2", { className: "qg-h2", children: "\u0627\u0633\u062A\u0645\u0639 \u0625\u0644\u0649 \u0627\u0644\u0648\u0631\u062F" }),
-        /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("p", { className: "qg-listen-note", children: folder ? `\u0622\u064A\u0629 \u0628\u0622\u064A\u0629 \u0628\u0635\u0648\u062A ${reciter.name}\u060C \u0645\u0646 \u0623\u0648\u0644 \u0627\u0644\u0648\u0631\u062F \u0625\u0644\u0649 \u0622\u062E\u0631\u0647.` : `\u0627\u0644\u0642\u0627\u0631\u0626 ${reciter.name} \u0644\u0627 \u062A\u062A\u0648\u0641\u0631 \u0644\u062F\u064A\u0647 \u062A\u0644\u0627\u0648\u0629 \u0622\u064A\u0629 \u0628\u0622\u064A\u0629\u060C \u0644\u0630\u0644\u0643 \u0633\u0646\u0634\u063A\u0651\u0644 \u0627\u0644\u0633\u0648\u0631\u0629 \u0643\u0627\u0645\u0644\u0629 \u0645\u0646 \u0645\u0648\u0636\u0639 \u0627\u0644\u0648\u0631\u062F.` }),
-        folder ? /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)(import_jsx_runtime33.Fragment, { children: [
-          bytes === null ? /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("button", { type: "button", className: "qg-qibla-ghost", onClick: measure, disabled: measuring, children: measuring ? "\u0628\u062D\u0633\u0628 \u0627\u0644\u062D\u062C\u0645\u2026" : "\u0627\u062D\u0633\u0628 \u062D\u062C\u0645 \u0627\u0644\u0648\u0631\u062F" }) : /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)("p", { className: "qg-note qg-note-center", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(WirdCard, {}),
+      /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "qg-listen-wird", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("h2", { className: "qg-h2", children: "\u0627\u0633\u062A\u0645\u0639 \u0625\u0644\u0649 \u0627\u0644\u0648\u0631\u062F" }),
+        /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("p", { className: "qg-listen-note", children: folder ? `\u0622\u064A\u0629 \u0628\u0622\u064A\u0629 \u0628\u0635\u0648\u062A ${reciter.name}\u060C \u0645\u0646 \u0623\u0648\u0644 \u0627\u0644\u0648\u0631\u062F \u0625\u0644\u0649 \u0622\u062E\u0631\u0647.` : `\u0627\u0644\u0642\u0627\u0631\u0626 ${reciter.name} \u0644\u0627 \u062A\u062A\u0648\u0641\u0631 \u0644\u062F\u064A\u0647 \u062A\u0644\u0627\u0648\u0629 \u0622\u064A\u0629 \u0628\u0622\u064A\u0629\u060C \u0644\u0630\u0644\u0643 \u0633\u0646\u0634\u063A\u0651\u0644 \u0627\u0644\u0633\u0648\u0631\u0629 \u0643\u0627\u0645\u0644\u0629 \u0645\u0646 \u0645\u0648\u0636\u0639 \u0627\u0644\u0648\u0631\u062F.` }),
+        folder ? /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)(import_jsx_runtime32.Fragment, { children: [
+          bytes === null ? /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("button", { type: "button", className: "qg-qibla-ghost", onClick: measure, disabled: measuring, children: measuring ? "\u0628\u062D\u0633\u0628 \u0627\u0644\u062D\u062C\u0645\u2026" : "\u0627\u062D\u0633\u0628 \u062D\u062C\u0645 \u0627\u0644\u0648\u0631\u062F" }) : /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("p", { className: "qg-note qg-note-center", children: [
             "\u062D\u062C\u0645 \u0627\u0644\u0648\u0631\u062F ",
             arNum((bytes / 1048576).toFixed(1)),
             " \u0645\u064A\u062C\u0627\u0628\u0627\u064A\u062A \xB7 ",
             ayahWord(ayahs.length)
           ] }),
-          stored >= ayahs.length ? /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)("div", { className: "qg-qibla-card", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)("p", { className: "qg-qibla-lead", children: [
+          stored >= ayahs.length ? /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "qg-qibla-card", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("p", { className: "qg-qibla-lead", children: [
               "\u0635\u0648\u062A \u0627\u0644\u0648\u0631\u062F \u0645\u062D\u0641\u0648\u0638 \u0639\u0644\u0649 \u062C\u0647\u0627\u0632\u0643 (",
               ayahWord(ayahs.length),
               ")\u060C \u0648\u064A\u0639\u0645\u0644 \u0628\u062F\u0648\u0646 \u0627\u062A\u0635\u0627\u0644 \u0628\u0627\u0644\u0625\u0646\u062A\u0631\u0646\u062A."
             ] }),
-            /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("button", { type: "button", className: "qg-qibla-ghost", onClick: clearStored, children: "\u0627\u0645\u0633\u062D \u0627\u0644\u0635\u0648\u062A \u0645\u0646 \u0627\u0644\u062C\u0647\u0627\u0632" })
-          ] }) : bytes !== null ? /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)("div", { className: "qg-qibla-card", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("p", { className: "qg-qibla-lead", children: stored ? `${arNum(stored)} \u0645\u0646 ${arNum(ayahs.length)} \u0645\u062D\u0641\u0648\u0638\u0629 \u0639\u0644\u0649 \u062C\u0647\u0627\u0632\u0643.` : "\u0627\u062D\u0641\u0638 \u0635\u0648\u062A \u0627\u0644\u0648\u0631\u062F \u0639\u0644\u0649 \u062C\u0647\u0627\u0632\u0643 \u0645\u0631\u0629 \u0648\u0627\u062D\u062F\u0629\u060C \u0641\u064A\u0639\u0645\u0644 \u0628\u0639\u062F\u0647\u0627 \u0628\u062F\u0648\u0646 \u0625\u0646\u062A\u0631\u0646\u062A." }),
-            /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("button", { type: "button", className: "qg-qibla-cta", onClick: keepOnDevice, disabled: saving !== null, children: saving ? `\u062C\u0627\u0631\u064D \u0627\u0644\u062D\u0641\u0638 ${arNum(saving.done)}/${arNum(saving.total)}` : `\u0646\u0632\u0651\u0644 \u0627\u0644\u0635\u0648\u062A \u0644\u0644\u0627\u0633\u062A\u062E\u062F\u0627\u0645 \u0628\u062F\u0648\u0646 \u0646\u062A (${arNum((bytes / 1048576).toFixed(1))} \u0645\u064A\u062C\u0627\u0628\u0627\u064A\u062A)` })
+            /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("button", { type: "button", className: "qg-qibla-ghost", onClick: clearStored, children: "\u0627\u0645\u0633\u062D \u0627\u0644\u0635\u0648\u062A \u0645\u0646 \u0627\u0644\u062C\u0647\u0627\u0632" })
+          ] }) : bytes !== null ? /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "qg-qibla-card", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("p", { className: "qg-qibla-lead", children: stored ? `${arNum(stored)} \u0645\u0646 ${arNum(ayahs.length)} \u0645\u062D\u0641\u0648\u0638\u0629 \u0639\u0644\u0649 \u062C\u0647\u0627\u0632\u0643.` : "\u0627\u062D\u0641\u0638 \u0635\u0648\u062A \u0627\u0644\u0648\u0631\u062F \u0639\u0644\u0649 \u062C\u0647\u0627\u0632\u0643 \u0645\u0631\u0629 \u0648\u0627\u062D\u062F\u0629\u060C \u0641\u064A\u0639\u0645\u0644 \u0628\u0639\u062F\u0647\u0627 \u0628\u062F\u0648\u0646 \u0625\u0646\u062A\u0631\u0646\u062A." }),
+            /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("button", { type: "button", className: "qg-qibla-cta", onClick: keepOnDevice, disabled: saving !== null, children: saving ? `\u062C\u0627\u0631\u064D \u0627\u0644\u062D\u0641\u0638 ${arNum(saving.done)}/${arNum(saving.total)}` : `\u0646\u0632\u0651\u0644 \u0627\u0644\u0635\u0648\u062A \u0644\u0644\u0627\u0633\u062A\u062E\u062F\u0627\u0645 \u0628\u062F\u0648\u0646 \u0646\u062A (${arNum((bytes / 1048576).toFixed(1))} \u0645\u064A\u062C\u0627\u0628\u0627\u064A\u062A)` })
           ] }) : null,
-          playing ? /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)("button", { type: "button", className: "qg-qibla-ghost", onClick: stop, children: [
+          playing ? /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("button", { type: "button", className: "qg-qibla-ghost", onClick: stop, children: [
             "\u0648\u0642\u0651\u0641 \xB7 \u0627\u0644\u0622\u064A\u0629 ",
             arNum(portion.from.a + atIndex)
-          ] }) : /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(
+          ] }) : /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(
             "button",
             {
               type: "button",
@@ -17043,29 +16533,29 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
               children: bytes === null ? "\u0627\u062D\u0633\u0628 \u0627\u0644\u062D\u062C\u0645 \u0627\u0644\u0623\u0648\u0644" : "\u0627\u0628\u062F\u0623 \u0627\u0644\u0627\u0633\u062A\u0645\u0627\u0639"
             }
           ),
-          audioError ? /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("p", { className: "qg-note qg-note-center", children: "\u062A\u0639\u0630\u0651\u0631 \u062A\u0634\u063A\u064A\u0644 \u0627\u0644\u062A\u0644\u0627\u0648\u0629. \u0623\u0639\u062F \u0627\u0644\u0645\u062D\u0627\u0648\u0644\u0629." }) : null,
-          playing ? /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("p", { className: "qg-note qg-note-center", children: "\u0639\u0646\u062F \u0625\u062A\u0645\u0627\u0645 \u0627\u0644\u0648\u0631\u062F \u064A\u064F\u0633\u062C\u064E\u0651\u0644 \u062A\u0644\u0642\u0627\u0626\u064A\u064B\u0627." }) : null
-        ] }) : /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)("button", { type: "button", className: "qg-qibla-cta", onClick: playWholeSurah, children: [
+          audioError ? /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("p", { className: "qg-note qg-note-center", children: "\u062A\u0639\u0630\u0651\u0631 \u062A\u0634\u063A\u064A\u0644 \u0627\u0644\u062A\u0644\u0627\u0648\u0629. \u0623\u0639\u062F \u0627\u0644\u0645\u062D\u0627\u0648\u0644\u0629." }) : null,
+          playing ? /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("p", { className: "qg-note qg-note-center", children: "\u0639\u0646\u062F \u0625\u062A\u0645\u0627\u0645 \u0627\u0644\u0648\u0631\u062F \u064A\u064F\u0633\u062C\u064E\u0651\u0644 \u062A\u0644\u0642\u0627\u0626\u064A\u064B\u0627." }) : null
+        ] }) : /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("button", { type: "button", className: "qg-qibla-cta", onClick: playWholeSurah, children: [
           "\u0634\u063A\u0651\u0644 \u0633\u0648\u0631\u0629 ",
           surahByNumber(portion.from.s)?.name,
           " \u0645\u0646 \u0623\u0648\u0644 \u0627\u0644\u0648\u0631\u062F"
         ] })
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("p", { className: "qg-note qg-note-center", children: "\u064A\u062A\u0642\u062F\u0651\u0645 \u0627\u0644\u0648\u0631\u062F \u0639\u0646\u062F \u0627\u0644\u0636\u063A\u0637 \u0639\u0644\u0649 \xAB\u062A\u0645\u0651 \u0627\u0644\u0648\u0631\u062F\xBB\u060C \u0648\u0625\u0646 \u0641\u0648\u0651\u062A\u062A \u064A\u0648\u0645\u064B\u0627 \u062A\u0628\u062F\u0623 \u0645\u0646 \u0627\u0644\u0645\u0648\u0636\u0639 \u0646\u0641\u0633\u0647 \u0627\u0644\u0630\u064A \u062A\u0648\u0642\u0651\u0641\u062A \u0639\u0646\u062F\u0647." })
+      /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("p", { className: "qg-note qg-note-center", children: "\u064A\u062A\u0642\u062F\u0651\u0645 \u0627\u0644\u0648\u0631\u062F \u0639\u0646\u062F \u0627\u0644\u0636\u063A\u0637 \u0639\u0644\u0649 \xAB\u062A\u0645\u0651 \u0627\u0644\u0648\u0631\u062F\xBB\u060C \u0648\u0625\u0646 \u0641\u0648\u0651\u062A\u062A \u064A\u0648\u0645\u064B\u0627 \u062A\u0628\u062F\u0623 \u0645\u0646 \u0627\u0644\u0645\u0648\u0636\u0639 \u0646\u0641\u0633\u0647 \u0627\u0644\u0630\u064A \u062A\u0648\u0642\u0651\u0641\u062A \u0639\u0646\u062F\u0647." })
     ] });
   }
   function Home() {
-    const [query, setQuery] = (0, import_react38.useState)("");
+    const [query, setQuery] = (0, import_react37.useState)("");
     const [bookmarks] = useDeviceState("qg.bookmarks.v1", []);
     const [lastRead] = useDeviceState("qg.last.v1", null);
     const trimmed = query.trim();
-    const surahMatches = (0, import_react38.useMemo)(() => trimmed ? matchSurahs(trimmed) : [], [trimmed]);
-    const [verses, setVerses] = (0, import_react38.useState)({
+    const surahMatches = (0, import_react37.useMemo)(() => trimmed ? matchSurahs(trimmed) : [], [trimmed]);
+    const [verses, setVerses] = (0, import_react37.useState)({
       status: "idle",
       hits: [],
       total: 0
     });
-    (0, import_react38.useEffect)(() => {
+    (0, import_react37.useEffect)(() => {
       setVerses({ status: "idle", hits: [], total: 0 });
     }, [trimmed]);
     const runSearch = async () => {
@@ -17077,28 +16567,28 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
         setVerses({ status: "error", hits: [], total: 0 });
       }
     };
-    const markedSurahs = (0, import_react38.useMemo)(() => new Set((bookmarks ?? []).map((b) => b.n)), [bookmarks]);
+    const markedSurahs = (0, import_react37.useMemo)(() => new Set((bookmarks ?? []).map((b) => b.n)), [bookmarks]);
     const lastSurah = lastRead ? surahByNumber(lastRead.n) : void 0;
-    return /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)("div", { className: "qg-view", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(HomeHead, {}),
-      /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(InstallChip, {}),
-      /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(TileGrid, {}),
-      /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(Greeting, {}),
-      /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(NowPlaying, {}),
-      lastSurah && !trimmed ? /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)(Link, { className: "qg-continue", to: `/surah/${lastSurah.n}`, children: [
-        /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("span", { className: "qg-continue-label", children: "\u0623\u0643\u0645\u0644 \u0645\u0646 \u062D\u064A\u062B \u0648\u0642\u0641\u062A" }),
-        /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)("span", { className: "qg-continue-name", children: [
+    return /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "qg-view", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(HomeHead, {}),
+      /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(InstallChip, {}),
+      /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(TileGrid, {}),
+      /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(Greeting, {}),
+      /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(NowPlaying, {}),
+      lastSurah && !trimmed ? /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)(Link, { className: "qg-continue", to: `/surah/${lastSurah.n}`, children: [
+        /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { className: "qg-continue-label", children: "\u0623\u0643\u0645\u0644 \u0645\u0646 \u062D\u064A\u062B \u0648\u0642\u0641\u062A" }),
+        /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("span", { className: "qg-continue-name", children: [
           "\u0633\u0648\u0631\u0629 ",
           lastSurah.name
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("span", { className: "qg-continue-go", children: "\u0645\u062A\u0627\u0628\u0639\u0629" })
+        /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { className: "qg-continue-go", children: "\u0645\u062A\u0627\u0628\u0639\u0629" })
       ] }) : null,
-      /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)("div", { className: "qg-searchbar", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)("svg", { viewBox: "0 0 24 24", width: "18", height: "18", "aria-hidden": "true", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("circle", { cx: "11", cy: "11", r: "6.5", fill: "none", stroke: "currentColor", strokeWidth: "1.8" }),
-          /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("path", { d: "M16 16l4 4", fill: "none", stroke: "currentColor", strokeWidth: "1.8", strokeLinecap: "round" })
+      /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "qg-searchbar", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("svg", { viewBox: "0 0 24 24", width: "18", height: "18", "aria-hidden": "true", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("circle", { cx: "11", cy: "11", r: "6.5", fill: "none", stroke: "currentColor", strokeWidth: "1.8" }),
+          /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("path", { d: "M16 16l4 4", fill: "none", stroke: "currentColor", strokeWidth: "1.8", strokeLinecap: "round" })
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(
+        /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(
           "input",
           {
             type: "text",
@@ -17108,44 +16598,44 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
             "aria-label": "\u0627\u0628\u062D\u062B \u0641\u064A \u0627\u0644\u0642\u0631\u0622\u0646"
           }
         ),
-        query ? /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("button", { type: "button", className: "qg-searchbar-clear", onClick: () => setQuery(""), "aria-label": "\u0645\u0633\u062D \u0627\u0644\u0628\u062D\u062B", children: "\xD7" }) : null
+        query ? /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("button", { type: "button", className: "qg-searchbar-clear", onClick: () => setQuery(""), "aria-label": "\u0645\u0633\u062D \u0627\u0644\u0628\u062D\u062B", children: "\xD7" }) : null
       ] }),
-      !trimmed ? /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(Browse, { marked: markedSurahs }) : /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)("div", { className: "qg-results", children: [
-        surahMatches.length ? /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)("section", { children: [
-          /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("h2", { className: "qg-h2", children: "\u0627\u0644\u0633\u0648\u0631" }),
-          /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("div", { className: "qg-list", children: surahMatches.map((surah) => /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(SurahRow, { surah, marked: markedSurahs.has(surah.n) }, surah.n)) })
+      !trimmed ? /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(Browse, { marked: markedSurahs }) : /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "qg-results", children: [
+        surahMatches.length ? /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("section", { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("h2", { className: "qg-h2", children: "\u0627\u0644\u0633\u0648\u0631" }),
+          /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("div", { className: "qg-list", children: surahMatches.map((surah) => /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(SurahRow, { surah, marked: markedSurahs.has(surah.n) }, surah.n)) })
         ] }) : null,
-        /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)("section", { children: [
-          /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)("h2", { className: "qg-h2", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("section", { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("h2", { className: "qg-h2", children: [
             "\u0641\u064A \u0627\u0644\u0622\u064A\u0627\u062A",
-            verses.status === "ready" && verses.total ? /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)("span", { className: "qg-h2-count", children: [
+            verses.status === "ready" && verses.total ? /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("span", { className: "qg-h2-count", children: [
               arNum(verses.total),
               " \u0646\u062A\u064A\u062C\u0629"
             ] }) : null
           ] }),
-          verses.status === "idle" ? /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)("div", { className: "qg-empty", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("p", { children: "\u0627\u0644\u0628\u062D\u062B \u0641\u064A \u0627\u0644\u0622\u064A\u0627\u062A \u064A\u0639\u0645\u0644 \u062F\u0648\u0646 \u0625\u0646\u062A\u0631\u0646\u062A\u061B \u0627\u0644\u0646\u0635 \u0643\u0627\u0645\u0644 \u062F\u0627\u062E\u0644 \u0627\u0644\u062A\u0637\u0628\u064A\u0642." }),
-            /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("button", { type: "button", className: "qg-retry", onClick: runSearch, children: "\u0627\u0628\u062D\u062B \u0641\u064A \u0627\u0644\u0622\u064A\u0627\u062A" })
+          verses.status === "idle" ? /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "qg-empty", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("p", { children: "\u0627\u0644\u0628\u062D\u062B \u0641\u064A \u0627\u0644\u0622\u064A\u0627\u062A \u064A\u0639\u0645\u0644 \u062F\u0648\u0646 \u0625\u0646\u062A\u0631\u0646\u062A\u061B \u0627\u0644\u0646\u0635 \u0643\u0627\u0645\u0644 \u062F\u0627\u062E\u0644 \u0627\u0644\u062A\u0637\u0628\u064A\u0642." }),
+            /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("button", { type: "button", className: "qg-retry", onClick: runSearch, children: "\u0627\u0628\u062D\u062B \u0641\u064A \u0627\u0644\u0622\u064A\u0627\u062A" })
           ] }) : null,
-          verses.status === "loading" ? /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("p", { className: "qg-loading", children: "\u062C\u0627\u0631\u064D \u062A\u0646\u0632\u064A\u0644 \u0627\u0644\u0646\u0635 \u0648\u0627\u0644\u0628\u062D\u062B\u2026" }) : null,
-          verses.status === "error" ? /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)("div", { className: "qg-empty", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("p", { children: "\u062A\u0639\u0630\u0651\u0631 \u0641\u062A\u062D \u0627\u0644\u0646\u0635. \u0623\u0639\u062F \u0627\u0644\u0645\u062D\u0627\u0648\u0644\u0629." }),
-            /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("button", { type: "button", className: "qg-retry", onClick: runSearch, children: "\u0623\u0639\u062F \u0627\u0644\u0645\u062D\u0627\u0648\u0644\u0629" })
+          verses.status === "loading" ? /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("p", { className: "qg-loading", children: "\u062C\u0627\u0631\u064D \u062A\u0646\u0632\u064A\u0644 \u0627\u0644\u0646\u0635 \u0648\u0627\u0644\u0628\u062D\u062B\u2026" }) : null,
+          verses.status === "error" ? /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "qg-empty", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("p", { children: "\u062A\u0639\u0630\u0651\u0631 \u0641\u062A\u062D \u0627\u0644\u0646\u0635. \u0623\u0639\u062F \u0627\u0644\u0645\u062D\u0627\u0648\u0644\u0629." }),
+            /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("button", { type: "button", className: "qg-retry", onClick: runSearch, children: "\u0623\u0639\u062F \u0627\u0644\u0645\u062D\u0627\u0648\u0644\u0629" })
           ] }) : null,
-          verses.status === "ready" && verses.hits.length ? /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("div", { className: "qg-list", children: verses.hits.map((hit) => /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)(Link, { className: "qg-vhit", to: `/surah/${hit.n}`, children: [
-            /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)("span", { className: "qg-vhit-meta", children: [
+          verses.status === "ready" && verses.hits.length ? /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("div", { className: "qg-list", children: verses.hits.map((hit) => /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)(Link, { className: "qg-vhit", to: `/surah/${hit.n}`, children: [
+            /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("span", { className: "qg-vhit-meta", children: [
               surahByNumber(hit.n)?.name,
               " \xB7 \u0622\u064A\u0629 ",
               arNum(hit.a)
             ] }),
-            /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("span", { className: "qg-vhit-text", children: hit.text })
+            /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { className: "qg-vhit-text", children: hit.text })
           ] }, `${hit.n}-${hit.a}`)) }) : null,
-          verses.status === "ready" && !verses.hits.length ? /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)("p", { className: "qg-empty", children: [
+          verses.status === "ready" && !verses.hits.length ? /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("p", { className: "qg-empty", children: [
             "\u0644\u0627 \u062A\u0648\u062C\u062F \u0622\u064A\u0627\u062A \u0641\u064A\u0647\u0627 \xAB",
             trimmed,
             "\xBB. \u062C\u0631\u0651\u0628 \u0643\u0644\u0645\u0629 \u0623\u062E\u0631\u0649."
           ] }) : null,
-          verses.status === "ready" && verses.total > verses.hits.length ? /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)("p", { className: "qg-note", children: [
+          verses.status === "ready" && verses.total > verses.hits.length ? /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("p", { className: "qg-note", children: [
             "\u0628\u062A\u0639\u0631\u0636 \u0623\u0648\u0644 ",
             arNum(verses.hits.length),
             " \u0646\u062A\u064A\u062C\u0629 \u0645\u0646 ",
@@ -17163,7 +16653,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     const surah = surahByNumber(surahNumber);
     const reciter = reciterById(player.track?.reciterId ?? reciterId ?? DEFAULT_RECITER);
     const isCurrent = !player.track || player.track.surah === currentSurah;
-    const [ask, setAsk] = (0, import_react38.useState)(null);
+    const [ask, setAsk] = (0, import_react37.useState)(null);
     const onPlay = () => {
       if (isCurrent && player.track) {
         player.toggle();
@@ -17173,33 +16663,33 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       void surahBytes(audioUrl(reciter, currentSurah)).then((bytes) => setAsk({ surah: currentSurah, bytes }));
     };
     const percent = player.duration ? Math.min(100, player.time / player.duration * 100) : 0;
-    return /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)("div", { className: "qg-player", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)("div", { className: "qg-player-top", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)("div", { className: "qg-player-info", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)("span", { className: "qg-player-title", children: [
+    return /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "qg-player", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "qg-player-top", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "qg-player-info", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("span", { className: "qg-player-title", children: [
             "\u0633\u0648\u0631\u0629 ",
             surah?.name
           ] }),
-          /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)(Link, { className: "qg-player-reciter", to: "/reciters", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)(Link, { className: "qg-player-reciter", to: "/reciters", children: [
             reciter.name,
-            /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("span", { className: "qg-player-change", children: "\u062A\u063A\u064A\u064A\u0631" })
+            /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { className: "qg-player-change", children: "\u062A\u063A\u064A\u064A\u0631" })
           ] })
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(
+        /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(
           "button",
           {
             type: "button",
             className: "qg-play",
             onClick: onPlay,
             "aria-label": player.playing ? "\u0625\u064A\u0642\u0627\u0641 \u0645\u0624\u0642\u062A" : "\u062A\u0634\u063A\u064A\u0644",
-            children: player.loading !== null ? /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)("span", { className: "qg-play-pct", children: [
+            children: player.loading !== null ? /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("span", { className: "qg-play-pct", children: [
               arNum(player.loading),
               "\u066A"
-            ] }) : player.playing ? /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(IconPause, {}) : /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(IconPlay, {})
+            ] }) : player.playing ? /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(IconPause, {}) : /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(IconPlay, {})
           }
         )
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("div", { className: "qg-seek", dir: "ltr", children: /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(
+      /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("div", { className: "qg-seek", dir: "ltr", children: /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(
         "input",
         {
           type: "range",
@@ -17212,12 +16702,12 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
           style: { ["--qg-fill"]: `${percent}%` }
         }
       ) }),
-      /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)("div", { className: "qg-times", dir: "ltr", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("span", { children: clock(player.time) }),
-        /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("span", { children: clock(player.duration) })
+      /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "qg-times", dir: "ltr", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { children: clock(player.time) }),
+        /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { children: clock(player.duration) })
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)("div", { className: "qg-player-actions", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)(
+      /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "qg-player-actions", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)(
           "button",
           {
             type: "button",
@@ -17227,11 +16717,11 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
             "aria-label": "\u0627\u0644\u0633\u0648\u0631\u0629 \u0627\u0644\u062A\u0627\u0644\u064A\u0629",
             children: [
               "\u0627\u0644\u062A\u0627\u0644\u064A\u0629",
-              /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(IconNext, {})
+              /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(IconNext, {})
             ]
           }
         ),
-        /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(
+        /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(
           "button",
           {
             type: "button",
@@ -17242,7 +16732,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
             children: player.autoplay ? "\u062A\u0644\u0642\u0627\u0626\u064A \u2713" : "\u062A\u0644\u0642\u0627\u0626\u064A"
           }
         ),
-        /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(
+        /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(
           "button",
           {
             type: "button",
@@ -17254,9 +16744,9 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
           }
         )
       ] }),
-      player.echo.on ? /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)("div", { className: "qg-echo", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("span", { className: "qg-echo-label", children: "\u0645\u0642\u062F\u0627\u0631 \u0627\u0644\u0635\u062F\u0649" }),
-        /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(
+      player.echo.on ? /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "qg-echo", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { className: "qg-echo-label", children: "\u0645\u0642\u062F\u0627\u0631 \u0627\u0644\u0635\u062F\u0649" }),
+        /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(
           "input",
           {
             type: "range",
@@ -17270,15 +16760,15 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
             style: { ["--qg-fill"]: `${Math.round(player.echo.amount * 100)}%` }
           }
         ),
-        /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)("span", { className: "qg-echo-value", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("span", { className: "qg-echo-value", children: [
           arNum(Math.round(player.echo.amount * 100)),
           "\u066A"
         ] })
       ] }) : null,
-      ask ? /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)("div", { className: "qg-ask", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("span", { className: "qg-ask-text", children: ask.bytes === null ? "\u062C\u0627\u0631\u064D \u062C\u0644\u0628 \u062D\u062C\u0645 \u0627\u0644\u0633\u0648\u0631\u0629\u2026" : `\u0633\u0648\u0631\u0629 ${surah?.name} \u062D\u062C\u0645\u0647\u0627 ${arNum(megabytes(ask.bytes))} \u0645\u064A\u062C\u0627. \u0627\u0644\u062A\u0646\u0632\u064A\u0644 \u064A\u0633\u062A\u0647\u0644\u0643 \u0625\u0646\u062A\u0631\u0646\u062A \u0628\u0647\u0630\u0627 \u0627\u0644\u062D\u062C\u0645.` }),
-        /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)("div", { className: "qg-ask-row", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(
+      ask ? /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "qg-ask", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { className: "qg-ask-text", children: ask.bytes === null ? "\u062C\u0627\u0631\u064D \u062C\u0644\u0628 \u062D\u062C\u0645 \u0627\u0644\u0633\u0648\u0631\u0629\u2026" : `\u0633\u0648\u0631\u0629 ${surah?.name} \u062D\u062C\u0645\u0647\u0627 ${arNum(megabytes(ask.bytes))} \u0645\u064A\u062C\u0627. \u0627\u0644\u062A\u0646\u0632\u064A\u0644 \u064A\u0633\u062A\u0647\u0644\u0643 \u0625\u0646\u062A\u0631\u0646\u062A \u0628\u0647\u0630\u0627 \u0627\u0644\u062D\u062C\u0645.` }),
+        /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "qg-ask-row", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(
             "button",
             {
               type: "button",
@@ -17292,16 +16782,16 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
               children: "\u0627\u0628\u062F\u0623 \u0627\u0644\u062A\u0646\u0632\u064A\u0644"
             }
           ),
-          /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("button", { type: "button", className: "qg-pill", onClick: () => setAsk(null), children: "\u0625\u0644\u063A\u0627\u0621" })
+          /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("button", { type: "button", className: "qg-pill", onClick: () => setAsk(null), children: "\u0625\u0644\u063A\u0627\u0621" })
         ] })
       ] }) : null,
-      player.error ? /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("p", { className: "qg-player-error", children: player.error }) : null,
-      player.previewBytes !== null ? /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)("p", { className: "qg-player-hint", children: [
+      player.error ? /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("p", { className: "qg-player-error", children: player.error }) : null,
+      player.previewBytes !== null ? /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("p", { className: "qg-player-hint", children: [
         "\u0645\u0639\u0627\u064A\u0646\u0629 \u0663\u0660 \u062B\u0627\u0646\u064A\u0629 \xB7 \u0646\u0632\u0651\u0644\u062A ",
         arNum(Math.round(player.previewBytes / 1024)),
         " \u0643\u064A\u0644\u0648\u0628\u0627\u064A\u062A \u0645\u0646 \u0623\u0648\u0644 \u0627\u0644\u0633\u0648\u0631\u0629"
       ] }) : null,
-      player.loading !== null ? /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)("p", { className: "qg-player-hint", children: [
+      player.loading !== null ? /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("p", { className: "qg-player-hint", children: [
         "\u0628\u064A\u0646\u0632\u0651\u0644 \u0627\u0644\u0633\u0648\u0631\u0629",
         player.loadingMb ? `\u060C \u062D\u0648\u0627\u0644\u064A ${arNum(Math.round(player.loadingMb))} \u0645\u064A\u062C\u0627\u0628\u0627\u064A\u062A\u060C` : "",
         " \u0642\u0628\u0644 \u0645\u0627 \u062A\u0628\u062F\u0623\u2026 ",
@@ -17320,15 +16810,15 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     const [lastRead, setLastRead, lastSaved] = useDeviceState("qg.last.v1", null);
     const [wird] = useWird();
     const [reciterId] = useDeviceState("qg.reciter.v1", DEFAULT_RECITER);
-    const [ayahs, setAyahs] = (0, import_react38.useState)(() => cachedSurahText(surah.n));
-    const [textError, setTextError] = (0, import_react38.useState)(false);
-    const [attempt, setAttempt] = (0, import_react38.useState)(0);
-    const [tafsirId, setTafsirId] = (0, import_react38.useState)("muyassar");
-    const [tafsirOpen, setTafsirOpen] = (0, import_react38.useState)(null);
-    const [tafsirRows, setTafsirRows] = (0, import_react38.useState)(null);
-    const [tafsirBusy, setTafsirBusy] = (0, import_react38.useState)(false);
-    const [tafsirError, setTafsirError] = (0, import_react38.useState)(false);
-    (0, import_react38.useEffect)(() => {
+    const [ayahs, setAyahs] = (0, import_react37.useState)(() => cachedSurahText(surah.n));
+    const [textError, setTextError] = (0, import_react37.useState)(false);
+    const [attempt, setAttempt] = (0, import_react37.useState)(0);
+    const [tafsirId, setTafsirId] = (0, import_react37.useState)("muyassar");
+    const [tafsirOpen, setTafsirOpen] = (0, import_react37.useState)(null);
+    const [tafsirRows, setTafsirRows] = (0, import_react37.useState)(null);
+    const [tafsirBusy, setTafsirBusy] = (0, import_react37.useState)(false);
+    const [tafsirError, setTafsirError] = (0, import_react37.useState)(false);
+    (0, import_react37.useEffect)(() => {
       let cancelled = false;
       const ready = cachedSurahText(surah.n);
       if (ready) {
@@ -17347,12 +16837,12 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
         cancelled = true;
       };
     }, [surah.n, attempt]);
-    (0, import_react38.useEffect)(() => {
+    (0, import_react37.useEffect)(() => {
       if (lastSaved.ready && lastRead?.n !== surah.n) setLastRead({ n: surah.n, a: 1 });
     }, [surah.n, lastSaved.ready, lastRead?.n, setLastRead]);
     const wirdSurah = wird?.cursor.s;
     const wirdAyah = wird?.cursor.a;
-    (0, import_react38.useEffect)(() => {
+    (0, import_react37.useEffect)(() => {
       if (!ayahs || wirdSurah !== surah.n || !wirdAyah) return;
       const target = document.getElementById(`ay-${wirdAyah}`);
       if (target) target.scrollIntoView({ block: "center" });
@@ -17385,35 +16875,35 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
         setTafsirError(true);
       }).finally(() => setTafsirBusy(false));
     };
-    return /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)("div", { className: "qg-view", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(ReadingProgress, {}),
-      /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(NowPlaying, {}),
-      /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)("div", { className: "qg-crumb", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)(Link, { className: "qg-back", to: "/", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(IconBack, {}),
+    return /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "qg-view", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(ReadingProgress, {}),
+      /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(NowPlaying, {}),
+      /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "qg-crumb", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)(Link, { className: "qg-back", to: "/", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(IconBack, {}),
           "\u0627\u0644\u0633\u0648\u0631"
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)("span", { className: "qg-crumb-meta", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("span", { className: "qg-crumb-meta", children: [
           surah.type,
           " \xB7 ",
           ayahWord(surah.ayahCount)
         ] })
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)("div", { className: "qg-surah-head", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)("h1", { className: "qg-surah-title", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "qg-surah-head", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("h1", { className: "qg-surah-title", children: [
           "\u0633\u0648\u0631\u0629 ",
           surah.name
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)("span", { className: "qg-surah-num", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("span", { className: "qg-surah-num", children: [
           "\u0631\u0642\u0645\u0647\u0627 ",
           arNum(surah.n)
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(Ornament5, { small: true })
+        /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(Ornament5, { small: true })
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(Player, { surah: surah.n }),
-      /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)("div", { className: "qg-toolbar", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("span", { className: "qg-toolbar-label", children: "\u062D\u062C\u0645 \u0627\u0644\u062E\u0637" }),
-        /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(
+      /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(Player, { surah: surah.n }),
+      /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "qg-toolbar", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { className: "qg-toolbar-label", children: "\u062D\u062C\u0645 \u0627\u0644\u062E\u0637" }),
+        /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(
           "button",
           {
             type: "button",
@@ -17423,8 +16913,8 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
             children: "\u0623\u2212"
           }
         ),
-        /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("span", { className: "qg-size-value", children: arNum(fontSize ?? 26) }),
-        /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(
+        /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { className: "qg-size-value", children: arNum(fontSize ?? 26) }),
+        /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(
           "button",
           {
             type: "button",
@@ -17434,27 +16924,27 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
             children: "\u0623+"
           }
         ),
-        canPlay ? /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)("button", { type: "button", className: "qg-listen", onClick: () => player.play(surah.n), children: [
-          /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(IconPlay, {}),
+        canPlay ? /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("button", { type: "button", className: "qg-listen", onClick: () => player.play(surah.n), children: [
+          /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(IconPlay, {}),
           "\u0627\u0633\u0645\u0639 \u0627\u0644\u0633\u0648\u0631\u0629"
-        ] }) : /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(Link, { className: "qg-listen qg-listen-off", to: "/reciters", children: "\u0647\u0630\u0627 \u0627\u0644\u0642\u0627\u0631\u0626 \u0644\u0645 \u064A\u0633\u062C\u0651\u0644 \u0627\u0644\u0633\u0648\u0631\u0629 \u2014 \u063A\u064A\u0651\u0631 \u0627\u0644\u0642\u0627\u0631\u0626" })
+        ] }) : /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(Link, { className: "qg-listen qg-listen-off", to: "/reciters", children: "\u0647\u0630\u0627 \u0627\u0644\u0642\u0627\u0631\u0626 \u0644\u0645 \u064A\u0633\u062C\u0651\u0644 \u0627\u0644\u0633\u0648\u0631\u0629 \u2014 \u063A\u064A\u0651\u0631 \u0627\u0644\u0642\u0627\u0631\u0626" })
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)("div", { className: "qg-mushaf", style: { ["--qg-quran-size"]: `${fontSize ?? 26}px` }, children: [
-        surah.n !== 9 && surah.n !== 1 ? /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("p", { className: "qg-basmala", children: "\u0628\u0650\u0633\u0652\u0645\u0650 \u0671\u0644\u0644\u064E\u0651\u0647\u0650 \u0671\u0644\u0631\u064E\u0651\u062D\u0652\u0645\u064E\u0670\u0646\u0650 \u0671\u0644\u0631\u064E\u0651\u062D\u0650\u064A\u0645\u0650" }) : null,
-        ayahs === null ? textError ? /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)("div", { className: "qg-empty", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("p", { children: "\u062A\u0639\u0630\u0651\u0631 \u062C\u0644\u0628 \u0646\u0635 \u0627\u0644\u0633\u0648\u0631\u0629. \u062A\u062D\u0642\u0651\u0642 \u0645\u0646 \u0627\u0644\u0627\u062A\u0635\u0627\u0644 \u0648\u0623\u0639\u062F \u0627\u0644\u0645\u062D\u0627\u0648\u0644\u0629." }),
-          /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("button", { type: "button", className: "qg-retry", onClick: () => setAttempt((value) => value + 1), children: "\u0623\u0639\u062F \u0627\u0644\u0645\u062D\u0627\u0648\u0644\u0629" })
-        ] }) : /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)("p", { className: "qg-loading", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "qg-mushaf", style: { ["--qg-quran-size"]: `${fontSize ?? 26}px` }, children: [
+        surah.n !== 9 && surah.n !== 1 ? /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("p", { className: "qg-basmala", children: "\u0628\u0650\u0633\u0652\u0645\u0650 \u0671\u0644\u0644\u064E\u0651\u0647\u0650 \u0671\u0644\u0631\u064E\u0651\u062D\u0652\u0645\u064E\u0670\u0646\u0650 \u0671\u0644\u0631\u064E\u0651\u062D\u0650\u064A\u0645\u0650" }) : null,
+        ayahs === null ? textError ? /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "qg-empty", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("p", { children: "\u062A\u0639\u0630\u0651\u0631 \u062C\u0644\u0628 \u0646\u0635 \u0627\u0644\u0633\u0648\u0631\u0629. \u062A\u062D\u0642\u0651\u0642 \u0645\u0646 \u0627\u0644\u0627\u062A\u0635\u0627\u0644 \u0648\u0623\u0639\u062F \u0627\u0644\u0645\u062D\u0627\u0648\u0644\u0629." }),
+          /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("button", { type: "button", className: "qg-retry", onClick: () => setAttempt((value) => value + 1), children: "\u0623\u0639\u062F \u0627\u0644\u0645\u062D\u0627\u0648\u0644\u0629" })
+        ] }) : /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("p", { className: "qg-loading", children: [
           "\u0628\u0646\u062D\u0645\u0651\u0644 \u0646\u0635 \u0633\u0648\u0631\u0629 ",
           surah.name,
           "\u2026"
         ] }) : ayahs.map((ayah, index) => {
           const ayahNumber = index + 1;
           const marked = saved.has(ayahNumber);
-          return /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)("div", { id: `ay-${ayahNumber}`, className: "qg-ayah-block", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)("p", { className: `qg-ayah${marked ? " is-saved" : ""}`, children: [
-              /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("span", { className: "qg-ayah-text", children: ayah }),
-              /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(
+          return /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { id: `ay-${ayahNumber}`, className: "qg-ayah-block", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("p", { className: `qg-ayah${marked ? " is-saved" : ""}`, children: [
+              /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { className: "qg-ayah-text", children: ayah }),
+              /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(
                 "button",
                 {
                   type: "button",
@@ -17466,7 +16956,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
                 }
               )
             ] }),
-            /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(
+            /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(
               "button",
               {
                 type: "button",
@@ -17476,8 +16966,8 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
                 children: "\u0627\u0644\u062A\u0641\u0633\u064A\u0631"
               }
             ),
-            tafsirOpen === ayahNumber ? /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)("div", { className: "qg-tafsir", children: [
-              /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("div", { className: "qg-tafsir-tabs", children: ["muyassar", "ibnkathir"].map((id2) => /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(
+            tafsirOpen === ayahNumber ? /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "qg-tafsir", children: [
+              /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("div", { className: "qg-tafsir-tabs", children: ["muyassar", "ibnkathir"].map((id2) => /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(
                 "button",
                 {
                   type: "button",
@@ -17487,8 +16977,8 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
                 },
                 id2
               )) }),
-              tafsirBusy ? /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("p", { className: "qg-tafsir-text qg-tafsir-muted", children: "\u0628\u0646\u062D\u0645\u0651\u0644 \u0627\u0644\u062A\u0641\u0633\u064A\u0631\u2026" }) : tafsirError ? /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("p", { className: "qg-tafsir-text qg-tafsir-muted", children: TAFSIR_INFO[tafsirId].offline ? "\u062A\u0639\u0630\u0651\u0631 \u062A\u062D\u0645\u064A\u0644 \u0627\u0644\u062A\u0641\u0633\u064A\u0631. \u062A\u062D\u0642\u0651\u0642 \u0645\u0646 \u0627\u0644\u0627\u062A\u0635\u0627\u0644." : "\u062A\u0641\u0633\u064A\u0631 \u0627\u0628\u0646 \u0643\u062B\u064A\u0631 \u064A\u062D\u062A\u0627\u062C \u0627\u062A\u0635\u0627\u0644\u064B\u0627 \u0628\u0627\u0644\u0625\u0646\u062A\u0631\u0646\u062A." }) : /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("p", { className: "qg-tafsir-text", children: tafsirRows?.[ayahNumber - 1] ?? "\u0644\u0627 \u064A\u0648\u062C\u062F \u062A\u0641\u0633\u064A\u0631 \u0645\u0633\u062A\u0642\u0644 \u0644\u0647\u0630\u0647 \u0627\u0644\u0622\u064A\u0629 \u0641\u064A \u0647\u0630\u0647 \u0627\u0644\u062D\u0627\u0634\u064A\u0629." }),
-              /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)("p", { className: "qg-tafsir-source", children: [
+              tafsirBusy ? /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("p", { className: "qg-tafsir-text qg-tafsir-muted", children: "\u0628\u0646\u062D\u0645\u0651\u0644 \u0627\u0644\u062A\u0641\u0633\u064A\u0631\u2026" }) : tafsirError ? /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("p", { className: "qg-tafsir-text qg-tafsir-muted", children: TAFSIR_INFO[tafsirId].offline ? "\u062A\u0639\u0630\u0651\u0631 \u062A\u062D\u0645\u064A\u0644 \u0627\u0644\u062A\u0641\u0633\u064A\u0631. \u062A\u062D\u0642\u0651\u0642 \u0645\u0646 \u0627\u0644\u0627\u062A\u0635\u0627\u0644." : "\u062A\u0641\u0633\u064A\u0631 \u0627\u0628\u0646 \u0643\u062B\u064A\u0631 \u064A\u062D\u062A\u0627\u062C \u0627\u062A\u0635\u0627\u0644\u064B\u0627 \u0628\u0627\u0644\u0625\u0646\u062A\u0631\u0646\u062A." }) : /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("p", { className: "qg-tafsir-text", children: tafsirRows?.[ayahNumber - 1] ?? "\u0644\u0627 \u064A\u0648\u062C\u062F \u062A\u0641\u0633\u064A\u0631 \u0645\u0633\u062A\u0642\u0644 \u0644\u0647\u0630\u0647 \u0627\u0644\u0622\u064A\u0629 \u0641\u064A \u0647\u0630\u0647 \u0627\u0644\u062D\u0627\u0634\u064A\u0629." }),
+              /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("p", { className: "qg-tafsir-source", children: [
                 TAFSIR_INFO[tafsirId].attribution,
                 TAFSIR_INFO[tafsirId].offline ? " \xB7 \u064A\u0639\u0645\u0644 \u0628\u062F\u0648\u0646 \u0625\u0646\u062A\u0631\u0646\u062A" : " \xB7 \u064A\u062D\u062A\u0627\u062C \u0627\u062A\u0635\u0627\u0644\u064B\u0627"
               ] })
@@ -17496,44 +16986,44 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
           ] }, ayahNumber);
         })
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("p", { className: "qg-note qg-note-center", children: "\u0627\u0636\u063A\u0637 \u0639\u0644\u0649 \u0631\u0642\u0645 \u0627\u0644\u0622\u064A\u0629 \u0644\u062D\u0641\u0638\u0647\u0627 \u0641\u064A \u0627\u0644\u0645\u062D\u0641\u0648\u0638\u0627\u062A." }),
-      /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)("div", { className: "qg-surah-nav", children: [
-        previous ? /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)(Link, { className: "qg-navlink", to: `/surah/${previous.n}`, children: [
-          /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(IconBack, {}),
+      /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("p", { className: "qg-note qg-note-center", children: "\u0627\u0636\u063A\u0637 \u0639\u0644\u0649 \u0631\u0642\u0645 \u0627\u0644\u0622\u064A\u0629 \u0644\u062D\u0641\u0638\u0647\u0627 \u0641\u064A \u0627\u0644\u0645\u062D\u0641\u0648\u0638\u0627\u062A." }),
+      /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "qg-surah-nav", children: [
+        previous ? /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)(Link, { className: "qg-navlink", to: `/surah/${previous.n}`, children: [
+          /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(IconBack, {}),
           "\u0633\u0648\u0631\u0629 ",
           previous.name
-        ] }) : /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("span", {}),
-        following ? /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)(Link, { className: "qg-navlink qg-navlink-next", to: `/surah/${following.n}`, children: [
+        ] }) : /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", {}),
+        following ? /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)(Link, { className: "qg-navlink qg-navlink-next", to: `/surah/${following.n}`, children: [
           "\u0633\u0648\u0631\u0629 ",
           following.name,
-          /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(IconNext, {})
+          /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(IconNext, {})
         ] }) : null
       ] })
     ] });
   }
   function AdhkarIndex() {
-    return /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)("div", { className: "qg-view", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)("div", { className: "qg-hero", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("h1", { className: "qg-h1", children: "\u0627\u0644\u0623\u0630\u0643\u0627\u0631" }),
-        /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("p", { className: "qg-hero-sub", children: "\u0645\u0646 \u062D\u0635\u0646 \u0627\u0644\u0645\u0633\u0644\u0645 \xB7 \u0623\u0630\u0643\u0627\u0631 \u0627\u0644\u0635\u0628\u0627\u062D \u0648\u0627\u0644\u0645\u0633\u0627\u0621 \u0648\u063A\u064A\u0631\u0647\u0627" }),
-        /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(Ornament5, {})
+    return /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "qg-view", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "qg-hero", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("h1", { className: "qg-h1", children: "\u0627\u0644\u0623\u0630\u0643\u0627\u0631" }),
+        /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("p", { className: "qg-hero-sub", children: "\u0645\u0646 \u062D\u0635\u0646 \u0627\u0644\u0645\u0633\u0644\u0645 \xB7 \u0623\u0630\u0643\u0627\u0631 \u0627\u0644\u0635\u0628\u0627\u062D \u0648\u0627\u0644\u0645\u0633\u0627\u0621 \u0648\u063A\u064A\u0631\u0647\u0627" }),
+        /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(Ornament5, {})
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("div", { className: "qg-occ-grid", children: adhkarCats.map((cat) => /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)(Link, { className: "qg-occ", to: `/adhkar/${cat.id}`, children: [
-        /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("span", { className: "qg-occ-title", children: cat.title }),
-        /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("span", { className: "qg-occ-sub", children: cat.sub }),
-        /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("span", { className: "qg-occ-meta", children: dhikrWord(cat.items.length) })
+      /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("div", { className: "qg-occ-grid", children: adhkarCats.map((cat) => /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)(Link, { className: "qg-occ", to: `/adhkar/${cat.id}`, children: [
+        /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { className: "qg-occ-title", children: cat.title }),
+        /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { className: "qg-occ-sub", children: cat.sub }),
+        /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { className: "qg-occ-meta", children: dhikrWord(cat.items.length) })
       ] }, cat.id)) }),
-      /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("p", { className: "qg-note", children: "\u0623\u0630\u0643\u0627\u0631 \u0627\u0644\u0635\u0628\u0627\u062D \u0648\u0627\u0644\u0645\u0633\u0627\u0621 \u0647\u064A \u0646\u0641\u0633 \u0627\u0644\u0623\u0630\u0643\u0627\u0631: \u062A\u064F\u0642\u0627\u0644 \u0645\u0631\u0651\u0629 \u0628\u0639\u062F \u0627\u0644\u0641\u062C\u0631 \u0648\u0645\u0631\u0651\u0629 \u0628\u0639\u062F \u0627\u0644\u0639\u0635\u0631. \u0627\u0636\u063A\u0637 \u0639\u0644\u0649 \u0627\u0644\u0630\u0643\u0631 \u0644\u0639\u062F\u0651\u0647." })
+      /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("p", { className: "qg-note", children: "\u0623\u0630\u0643\u0627\u0631 \u0627\u0644\u0635\u0628\u0627\u062D \u0648\u0627\u0644\u0645\u0633\u0627\u0621 \u0647\u064A \u0646\u0641\u0633 \u0627\u0644\u0623\u0630\u0643\u0627\u0631: \u062A\u064F\u0642\u0627\u0644 \u0645\u0631\u0651\u0629 \u0628\u0639\u062F \u0627\u0644\u0641\u062C\u0631 \u0648\u0645\u0631\u0651\u0629 \u0628\u0639\u062F \u0627\u0644\u0639\u0635\u0631. \u0627\u0636\u063A\u0637 \u0639\u0644\u0649 \u0627\u0644\u0630\u0643\u0631 \u0644\u0639\u062F\u0651\u0647." })
     ] });
   }
   function DhikrCard({ text, repeat }) {
-    const [count, setCount] = (0, import_react38.useState)(0);
+    const [count, setCount] = (0, import_react37.useState)(0);
     const done = count >= repeat;
-    return /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)("article", { className: `qg-dhikr${done ? " is-done" : ""}`, children: [
-      /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("p", { className: "qg-dhikr-text", children: text }),
-      /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)("div", { className: "qg-dhikr-foot", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("span", { className: "qg-repeat", children: repeat > 1 ? `\u062A\u064F\u0642\u0627\u0644 ${arNum(repeat)} \u0645\u0631\u0627\u062A` : "\u062A\u064F\u0642\u0627\u0644 \u0645\u0631\u0651\u0629" }),
-        /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(
+    return /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("article", { className: `qg-dhikr${done ? " is-done" : ""}`, children: [
+      /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("p", { className: "qg-dhikr-text", children: text }),
+      /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "qg-dhikr-foot", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { className: "qg-repeat", children: repeat > 1 ? `\u062A\u064F\u0642\u0627\u0644 ${arNum(repeat)} \u0645\u0631\u0627\u062A` : "\u062A\u064F\u0642\u0627\u0644 \u0645\u0631\u0651\u0629" }),
+        /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(
           "button",
           {
             type: "button",
@@ -17550,21 +17040,21 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     const { pathname } = useLocation();
     const id2 = pathname.split("/")[2] || adhkarCats[0].id;
     const cat = adhkarCats.find((c) => c.id === id2) ?? adhkarCats[0];
-    return /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)("div", { className: "qg-view", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)("div", { className: "qg-crumb", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)(Link, { className: "qg-back", to: "/adhkar", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(IconBack, {}),
+    return /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "qg-view", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "qg-crumb", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)(Link, { className: "qg-back", to: "/adhkar", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(IconBack, {}),
           "\u0627\u0644\u0623\u0630\u0643\u0627\u0631"
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("span", { className: "qg-crumb-meta", children: dhikrWord(cat.items.length) })
+        /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { className: "qg-crumb-meta", children: dhikrWord(cat.items.length) })
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)("div", { className: "qg-surah-head", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("h1", { className: "qg-surah-title", children: cat.title }),
-        /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("span", { className: "qg-surah-num", children: cat.sub }),
-        /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(Ornament5, { small: true })
+      /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "qg-surah-head", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("h1", { className: "qg-surah-title", children: cat.title }),
+        /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { className: "qg-surah-num", children: cat.sub }),
+        /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(Ornament5, { small: true })
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("div", { className: "qg-dhikr-list", children: cat.items.map((item, index) => /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(DhikrCard, { text: item.text, repeat: item.repeat }, index)) }),
-      /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("p", { className: "qg-note qg-note-center", children: "\u0627\u0644\u0645\u0635\u062F\u0631: \u062D\u0635\u0646 \u0627\u0644\u0645\u0633\u0644\u0645 \u0644\u0644\u0642\u062D\u0637\u0627\u0646\u064A." })
+      /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("div", { className: "qg-dhikr-list", children: cat.items.map((item, index) => /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(DhikrCard, { text: item.text, repeat: item.repeat }, index)) }),
+      /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("p", { className: "qg-note qg-note-center", children: "\u0627\u0644\u0645\u0635\u062F\u0631: \u062D\u0635\u0646 \u0627\u0644\u0645\u0633\u0644\u0645 \u0644\u0644\u0642\u062D\u0637\u0627\u0646\u064A." })
     ] });
   }
   function Saved() {
@@ -17574,28 +17064,28 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       if (!bookmarksSaved.ready) return;
       setBookmarks(items.filter((b) => !(b.n === n && b.a === a)));
     };
-    return /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)("div", { className: "qg-view", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)("div", { className: "qg-hero", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("h1", { className: "qg-h1", children: "\u0627\u0644\u0645\u062D\u0641\u0648\u0638\u0627\u062A" }),
-        /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("p", { className: "qg-hero-sub", children: items.length ? `${ayahWord(items.length)} \u0645\u062D\u0641\u0648\u0638\u0629` : "\u0627\u0644\u0622\u064A\u0627\u062A \u0627\u0644\u062A\u064A \u062D\u0641\u0638\u062A\u0647\u0627" }),
-        /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(Ornament5, {})
+    return /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "qg-view", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "qg-hero", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("h1", { className: "qg-h1", children: "\u0627\u0644\u0645\u062D\u0641\u0648\u0638\u0627\u062A" }),
+        /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("p", { className: "qg-hero-sub", children: items.length ? `${ayahWord(items.length)} \u0645\u062D\u0641\u0648\u0638\u0629` : "\u0627\u0644\u0622\u064A\u0627\u062A \u0627\u0644\u062A\u064A \u062D\u0641\u0638\u062A\u0647\u0627" }),
+        /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(Ornament5, {})
       ] }),
-      items.length ? /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("div", { className: "qg-list", children: items.map((bookmark) => {
+      items.length ? /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("div", { className: "qg-list", children: items.map((bookmark) => {
         const surah = surahByNumber(bookmark.n);
         const text = bookmark.t ?? "";
-        return /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)("div", { className: "qg-saved", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)(Link, { className: "qg-saved-main", to: `/surah/${bookmark.n}`, children: [
-            /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)("span", { className: "qg-vhit-meta", children: [
+        return /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "qg-saved", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)(Link, { className: "qg-saved-main", to: `/surah/${bookmark.n}`, children: [
+            /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("span", { className: "qg-vhit-meta", children: [
               "\u0633\u0648\u0631\u0629 ",
               surah?.name,
               " \xB7 \u0622\u064A\u0629 ",
               arNum(bookmark.a)
             ] }),
-            /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("span", { className: "qg-saved-text", children: text })
+            /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { className: "qg-saved-text", children: text })
           ] }),
-          /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("button", { type: "button", className: "qg-saved-remove", onClick: () => remove(bookmark.n, bookmark.a), "aria-label": "\u0625\u0632\u0627\u0644\u0629", children: /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(IconStar, { filled: true }) })
+          /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("button", { type: "button", className: "qg-saved-remove", onClick: () => remove(bookmark.n, bookmark.a), "aria-label": "\u0625\u0632\u0627\u0644\u0629", children: /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(IconStar, { filled: true }) })
         ] }, `${bookmark.n}-${bookmark.a}`);
-      }) }) : /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("p", { className: "qg-empty", children: "\u0644\u0627 \u062A\u0648\u062C\u062F \u0622\u064A\u0627\u062A \u0645\u062D\u0641\u0648\u0638\u0629 \u0628\u0639\u062F. \u0623\u062B\u0646\u0627\u0621 \u0627\u0644\u0642\u0631\u0627\u0621\u0629\u060C \u0627\u0636\u063A\u0637 \u0639\u0644\u0649 \u0631\u0642\u0645 \u0627\u0644\u0622\u064A\u0629 \u0644\u062D\u0641\u0638\u0647\u0627 \u0647\u0646\u0627." })
+      }) }) : /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("p", { className: "qg-empty", children: "\u0644\u0627 \u062A\u0648\u062C\u062F \u0622\u064A\u0627\u062A \u0645\u062D\u0641\u0648\u0638\u0629 \u0628\u0639\u062F. \u0623\u062B\u0646\u0627\u0621 \u0627\u0644\u0642\u0631\u0627\u0621\u0629\u060C \u0627\u0636\u063A\u0637 \u0639\u0644\u0649 \u0631\u0642\u0645 \u0627\u0644\u0622\u064A\u0629 \u0644\u062D\u0641\u0638\u0647\u0627 \u0647\u0646\u0627." })
     ] });
   }
   function Reciters() {
@@ -17611,37 +17101,37 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       setReciterId(id2);
       if (player.track) player.play(player.track.surah, id2);
     };
-    return /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)("div", { className: "qg-view", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)("div", { className: "qg-hero", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("h1", { className: "qg-h1", children: "\u0627\u0644\u0642\u0631\u0651\u0627\u0621" }),
-        /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)("p", { className: "qg-hero-sub", children: [
+    return /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "qg-view", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "qg-hero", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("h1", { className: "qg-h1", children: "\u0627\u0644\u0642\u0631\u0651\u0627\u0621" }),
+        /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("p", { className: "qg-hero-sub", children: [
           reciterWord(reciters.length),
           " \xB7 \u0627\u062E\u062A\u0631 \u0645\u0627 \u062A\u062D\u0628 \u0633\u0645\u0627\u0639\u0647"
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(Ornament5, {})
+        /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(Ornament5, {})
       ] }),
-      groups.map((group) => /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)("section", { className: "qg-group", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)("h2", { className: "qg-h2", children: [
+      groups.map((group) => /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("section", { className: "qg-group", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("h2", { className: "qg-h2", children: [
           group.label,
-          /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("span", { className: "qg-h2-count", children: group.note })
+          /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { className: "qg-h2-count", children: group.note })
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("div", { className: "qg-list", children: reciters.filter((r) => r.group === group.key).map((r) => /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)(
+        /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("div", { className: "qg-list", children: reciters.filter((r) => r.group === group.key).map((r) => /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)(
           "button",
           {
             type: "button",
             className: `qg-reciter${r.id === current ? " is-on" : ""}`,
             onClick: () => choose(r.id),
             children: [
-              /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("span", { className: "qg-reciter-name", children: r.name }),
-              r.surahs.length === surahs.length ? null : /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("span", { className: "qg-reciter-meta qg-reciter-part", children: surahWord(r.surahs.length) }),
-              r.id === current ? /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("span", { className: "qg-reciter-tick", children: "\u0645\u062E\u062A\u0627\u0631" }) : null
+              /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { className: "qg-reciter-name", children: r.name }),
+              r.surahs.length === surahs.length ? null : /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { className: "qg-reciter-meta qg-reciter-part", children: surahWord(r.surahs.length) }),
+              r.id === current ? /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { className: "qg-reciter-tick", children: "\u0645\u062E\u062A\u0627\u0631" }) : null
             ]
           },
           r.id
         )) })
       ] }, group.key)),
-      /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(Go, { title: "\u0627\u0644\u0635\u0648\u062A \u064A\u062D\u062A\u0627\u062C \u0625\u0646\u062A\u0631\u0646\u062A", tone: "note", children: "\u0646\u0635 \u0627\u0644\u0642\u0631\u0622\u0646 \u0643\u0627\u0645\u0644 \u0648\u064A\u0639\u0645\u0644 \u062F\u0648\u0646 \u0625\u0646\u062A\u0631\u0646\u062A \u0628\u0639\u062F \u0641\u062A\u062D \u0627\u0644\u0635\u0641\u062D\u0629. \u0627\u0644\u062A\u0644\u0627\u0648\u0629 \u0648\u062D\u062F\u0647\u0627 \u062A\u064F\u0646\u0632\u064E\u0651\u0644 \u0645\u0646 \u0627\u0644\u0625\u0646\u062A\u0631\u0646\u062A\u060C \u0648\u062A\u064F\u062D\u0645\u064E\u0651\u0644 \u0627\u0644\u0633\u0648\u0631\u0629 \u0642\u0628\u0644 \u0628\u062F\u0626\u0647\u0627." }),
-      /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("p", { className: "qg-note", children: "\u063A\u064A\u0631 \u0645\u062A\u0648\u0641\u0631\u064A\u0646 \u0641\u064A \u0627\u0644\u0645\u0635\u062F\u0631 \u0627\u0644\u0635\u0648\u062A\u064A: \u0627\u0644\u0634\u062D\u0627\u062A \u0645\u062D\u0645\u062F \u0623\u0646\u0648\u0631\u060C \u0646\u0635\u0631 \u0627\u0644\u062F\u064A\u0646 \u0637\u0648\u0628\u0627\u0631\u060C \u0639\u0628\u062F \u0627\u0644\u0641\u062A\u0627\u062D \u0627\u0644\u0634\u0639\u0634\u0627\u0639\u064A\u060C \u0643\u0627\u0645\u0644 \u064A\u0648\u0633\u0641 \u0627\u0644\u0628\u0647\u062A\u064A\u0645\u064A." })
+      /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(Go, { title: "\u0627\u0644\u0635\u0648\u062A \u064A\u062D\u062A\u0627\u062C \u0625\u0646\u062A\u0631\u0646\u062A", tone: "note", children: "\u0646\u0635 \u0627\u0644\u0642\u0631\u0622\u0646 \u0643\u0627\u0645\u0644 \u0648\u064A\u0639\u0645\u0644 \u062F\u0648\u0646 \u0625\u0646\u062A\u0631\u0646\u062A \u0628\u0639\u062F \u0641\u062A\u062D \u0627\u0644\u0635\u0641\u062D\u0629. \u0627\u0644\u062A\u0644\u0627\u0648\u0629 \u0648\u062D\u062F\u0647\u0627 \u062A\u064F\u0646\u0632\u064E\u0651\u0644 \u0645\u0646 \u0627\u0644\u0625\u0646\u062A\u0631\u0646\u062A\u060C \u0648\u062A\u064F\u062D\u0645\u064E\u0651\u0644 \u0627\u0644\u0633\u0648\u0631\u0629 \u0642\u0628\u0644 \u0628\u062F\u0626\u0647\u0627." }),
+      /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("p", { className: "qg-note", children: "\u063A\u064A\u0631 \u0645\u062A\u0648\u0641\u0631\u064A\u0646 \u0641\u064A \u0627\u0644\u0645\u0635\u062F\u0631 \u0627\u0644\u0635\u0648\u062A\u064A: \u0627\u0644\u0634\u062D\u0627\u062A \u0645\u062D\u0645\u062F \u0623\u0646\u0648\u0631\u060C \u0646\u0635\u0631 \u0627\u0644\u062F\u064A\u0646 \u0637\u0648\u0628\u0627\u0631\u060C \u0639\u0628\u062F \u0627\u0644\u0641\u062A\u0627\u062D \u0627\u0644\u0634\u0639\u0634\u0627\u0639\u064A\u060C \u0643\u0627\u0645\u0644 \u064A\u0648\u0633\u0641 \u0627\u0644\u0628\u0647\u062A\u064A\u0645\u064A." })
     ] });
   }
   function View({
@@ -17652,22 +17142,22 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
   }) {
     const { pathname } = useLocation();
     const segments = pathname.split("/").filter(Boolean);
-    if (segments[0] === "surah") return /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(Reading, {});
-    if (segments[0] === "adhkar") return segments.length > 1 ? /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(AdhkarCategory, {}) : /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(AdhkarIndex, {});
-    if (segments[0] === "saved") return /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(Saved, {});
-    if (segments[0] === "reciters") return /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(Reciters, {});
-    if (segments[0] === "listen") return /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(Listen, {});
-    if (segments[0] === "qibla") return /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(Qibla, {});
-    if (segments[0] === "prayer") return /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(Prayer, {});
-    if (segments[0] === "wird") return /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(WirdPage, {});
-    if (segments[0] === "hifz") return /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(HifzPage, {});
-    if (segments[0] === "ibtihalat") return /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(IbtihalatScreen, {});
-    if (segments[0] === "bukhari") return /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(CollectionScreen, { collection: COLLECTIONS.bukhari });
-    if (segments[0] === "muslim") return /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(CollectionScreen, { collection: COLLECTIONS.muslim });
-    if (segments[0] === "tirmidhi") return /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(CollectionScreen, { collection: COLLECTIONS.tirmidhi });
-    if (segments[0] === "qisas") return segments.length > 1 ? /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(QisasStory, {}) : /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(QisasIndex, {});
-    if (segments[0] === "appearance") return /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(Appearance, { bg, accent, onBg, onAccent });
-    return /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(Home, {});
+    if (segments[0] === "surah") return /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(Reading, {});
+    if (segments[0] === "adhkar") return segments.length > 1 ? /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(AdhkarCategory, {}) : /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(AdhkarIndex, {});
+    if (segments[0] === "saved") return /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(Saved, {});
+    if (segments[0] === "reciters") return /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(Reciters, {});
+    if (segments[0] === "listen") return /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(Listen, {});
+    if (segments[0] === "qibla") return /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(Qibla, {});
+    if (segments[0] === "prayer") return /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(Prayer, {});
+    if (segments[0] === "wird") return /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(WirdPage, {});
+    if (segments[0] === "hifz") return /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(HifzPage, {});
+    if (segments[0] === "ibtihalat") return /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(IbtihalatScreen, {});
+    if (segments[0] === "bukhari") return /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(CollectionScreen, { collection: COLLECTIONS.bukhari });
+    if (segments[0] === "muslim") return /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(CollectionScreen, { collection: COLLECTIONS.muslim });
+    if (segments[0] === "tirmidhi") return /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(CollectionScreen, { collection: COLLECTIONS.tirmidhi });
+    if (segments[0] === "qisas") return segments.length > 1 ? /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(QisasStory, {}) : /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(QisasIndex, {});
+    if (segments[0] === "appearance") return /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(Appearance, { bg, accent, onBg, onAccent });
+    return /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(Home, {});
   }
   function Appearance({
     bg,
@@ -17675,14 +17165,14 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     onBg,
     onAccent
   }) {
-    return /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)("div", { className: "qg-view", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)("div", { className: "qg-hero", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("h1", { className: "qg-h1", children: "\u0627\u0644\u0645\u0638\u0647\u0631" }),
-        /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("p", { className: "qg-hero-sub", children: "\u0627\u0644\u062E\u0644\u0641\u064A\u0629 \u0648\u0644\u0648\u0646 \u0627\u0644\u0623\u0632\u0631\u0627\u0631 \xB7 \u064A\u064F\u062D\u0641\u0638 \u0639\u0644\u0649 \u062C\u0647\u0627\u0632\u0643" }),
-        /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(Ornament5, {})
+    return /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "qg-view", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "qg-hero", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("h1", { className: "qg-h1", children: "\u0627\u0644\u0645\u0638\u0647\u0631" }),
+        /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("p", { className: "qg-hero-sub", children: "\u0627\u0644\u062E\u0644\u0641\u064A\u0629 \u0648\u0644\u0648\u0646 \u0627\u0644\u0623\u0632\u0631\u0627\u0631 \xB7 \u064A\u064F\u062D\u0641\u0638 \u0639\u0644\u0649 \u062C\u0647\u0627\u0632\u0643" }),
+        /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(Ornament5, {})
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("h2", { className: "qg-h2", children: "\u0627\u0644\u062E\u0644\u0641\u064A\u0629" }),
-      /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("div", { className: "qg-bgs", children: BGS.map((item) => /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)(
+      /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("h2", { className: "qg-h2", children: "\u0627\u0644\u062E\u0644\u0641\u064A\u0629" }),
+      /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("div", { className: "qg-bgs", children: BGS.map((item) => /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)(
         "button",
         {
           type: "button",
@@ -17690,15 +17180,15 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
           onClick: () => onBg(item.id),
           "aria-pressed": bg === item.id,
           children: [
-            /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("span", { className: `qg-bgswatch qg-bgswatch-${item.id}`, "aria-hidden": "true" }),
-            /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("span", { className: "qg-bgname", children: item.label }),
-            /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("span", { className: "qg-bgnote", children: item.note })
+            /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { className: `qg-bgswatch qg-bgswatch-${item.id}`, "aria-hidden": "true" }),
+            /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { className: "qg-bgname", children: item.label }),
+            /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { className: "qg-bgnote", children: item.note })
           ]
         },
         item.id
       )) }),
-      /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("h2", { className: "qg-h2", children: "\u0644\u0648\u0646 \u0627\u0644\u0623\u0632\u0631\u0627\u0631" }),
-      /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("div", { className: "qg-accs", children: ACCENTS.map((item) => /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)(
+      /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("h2", { className: "qg-h2", children: "\u0644\u0648\u0646 \u0627\u0644\u0623\u0632\u0631\u0627\u0631" }),
+      /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("div", { className: "qg-accs", children: ACCENTS.map((item) => /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)(
         "button",
         {
           type: "button",
@@ -17706,22 +17196,22 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
           onClick: () => onAccent(item.id),
           "aria-pressed": accent === item.id,
           children: [
-            /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("span", { className: "qg-accdot", style: { background: item.hex }, "aria-hidden": "true" }),
+            /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { className: "qg-accdot", style: { background: item.hex }, "aria-hidden": "true" }),
             item.label
           ]
         },
         item.id
       )) }),
-      /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("h2", { className: "qg-h2", children: "\u0645\u0639\u0627\u064A\u0646\u0629" }),
-      /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)("div", { className: "qg-sample", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("p", { className: "qg-sample-verse", children: "\u0641\u064E\u0625\u0650\u0646\u064E\u0651 \u0645\u064E\u0639\u064E \u0671\u0644\u0652\u0639\u064F\u0633\u0652\u0631\u0650 \u064A\u064F\u0633\u0652\u0631\u064B\u0627" }),
-        /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)("div", { className: "qg-sample-row", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("span", { className: "qg-sample-btn", children: "\u0632\u0631 \u0623\u0633\u0627\u0633\u064A" }),
-          /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("span", { className: "qg-sample-chip", children: "\u0645\u062E\u062A\u0627\u0631" }),
-          /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("span", { className: "qg-sample-num", children: "\u0665" })
+      /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("h2", { className: "qg-h2", children: "\u0645\u0639\u0627\u064A\u0646\u0629" }),
+      /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "qg-sample", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("p", { className: "qg-sample-verse", children: "\u0641\u064E\u0625\u0650\u0646\u064E\u0651 \u0645\u064E\u0639\u064E \u0671\u0644\u0652\u0639\u064F\u0633\u0652\u0631\u0650 \u064A\u064F\u0633\u0652\u0631\u064B\u0627" }),
+        /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "qg-sample-row", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { className: "qg-sample-btn", children: "\u0632\u0631 \u0623\u0633\u0627\u0633\u064A" }),
+          /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { className: "qg-sample-chip", children: "\u0645\u062E\u062A\u0627\u0631" }),
+          /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { className: "qg-sample-num", children: "\u0665" })
         ] })
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("p", { className: "qg-note", children: "\u0635\u0641\u062D\u0629 \u0627\u0644\u0642\u0631\u0627\u0621\u0629 \u0628\u062A\u0641\u0636\u0644 \u0628\u0646\u0641\u0633 \u0627\u0644\u0648\u0636\u0648\u062D \u0645\u0647\u0645\u0627 \u0627\u062E\u062A\u0631\u062A: \u0644\u0648 \u0644\u0648\u0646 \u0627\u0644\u0623\u0632\u0631\u0627\u0631 \u0642\u0631\u064A\u0628 \u0645\u0646 \u0627\u0644\u062E\u0644\u0641\u064A\u0629\u060C \u0627\u0644\u062A\u0637\u0628\u064A\u0642 \u0628\u064A\u0639\u062F\u0651\u0644 \u062F\u0631\u062C\u062A\u0647 \u0648\u0644\u0648\u0646 \u0627\u0644\u0643\u062A\u0627\u0628\u0629 \u0639\u0644\u064A\u0647 \u062A\u0644\u0642\u0627\u0626\u064A\u064B\u0627." })
+      /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("p", { className: "qg-note", children: "\u0635\u0641\u062D\u0629 \u0627\u0644\u0642\u0631\u0627\u0621\u0629 \u0628\u062A\u0641\u0636\u0644 \u0628\u0646\u0641\u0633 \u0627\u0644\u0648\u0636\u0648\u062D \u0645\u0647\u0645\u0627 \u0627\u062E\u062A\u0631\u062A: \u0644\u0648 \u0644\u0648\u0646 \u0627\u0644\u0623\u0632\u0631\u0627\u0631 \u0642\u0631\u064A\u0628 \u0645\u0646 \u0627\u0644\u062E\u0644\u0641\u064A\u0629\u060C \u0627\u0644\u062A\u0637\u0628\u064A\u0642 \u0628\u064A\u0639\u062F\u0651\u0644 \u062F\u0631\u062C\u062A\u0647 \u0648\u0644\u0648\u0646 \u0627\u0644\u0643\u062A\u0627\u0628\u0629 \u0639\u0644\u064A\u0647 \u062A\u0644\u0642\u0627\u0626\u064A\u064B\u0627." })
     ] });
   }
   function App() {
@@ -17730,8 +17220,8 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     const [bg, setBg, bgSaved] = useDeviceState("qg.bg.v2", "wine");
     const [accentId, setAccentId, accentSaved] = useDeviceState("qg.accent.v2", "gold");
     const { pathname } = useLocation();
-    const [mounted, setMounted] = (0, import_react38.useState)(false);
-    (0, import_react38.useEffect)(() => {
+    const [mounted, setMounted] = (0, import_react37.useState)(false);
+    (0, import_react37.useEffect)(() => {
       setMounted(true);
     }, []);
     const activeBg = bgSaved.ready && isBg(bg) ? bg : "wine";
@@ -17739,7 +17229,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     const bgInfo = BGS.find((item) => item.id === activeBg) ?? BGS[0];
     const accentInfo = ACCENTS.find((item) => item.id === activeAccent) ?? ACCENTS[0];
     const accent = accentVars(accentInfo.hex, bgInfo.hex, bgInfo.dark);
-    return /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(cu, { lang: "ar", dir: "rtl", children: /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)(
+    return /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(cu, { lang: "ar", dir: "rtl", children: /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)(
       "div",
       {
         className: "qg-app",
@@ -17753,16 +17243,16 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
           ["--qg-accent-glow"]: accent.glow
         },
         children: [
-          /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(Splash, {}),
-          /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(Masthead, { accent: accent.accent }),
-          /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(Tabs, {}),
-          /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(
+          /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(Splash, {}),
+          /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(Masthead, { accent: accent.accent }),
+          /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(Tabs, {}),
+          /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(
             PlayerProvider,
             {
               reciterId: reciterSaved.ready ? reciterId : DEFAULT_RECITER,
               autoplay: autoplaySaved.ready ? autoplay : true,
               setAutoplay: (value) => autoplaySaved.ready && setAutoplay(value),
-              children: /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("div", { className: `qg-swap${mounted ? " qg-anim" : ""}`, children: /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(
+              children: /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("div", { className: `qg-swap${mounted ? " qg-anim" : ""}`, children: /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(
                 View,
                 {
                   bg: activeBg,
@@ -17781,10 +17271,10 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     const [reciterId] = useDeviceState("qg.reciter.v1", DEFAULT_RECITER);
     const reciter = reciterById(reciterId ?? DEFAULT_RECITER);
     const player = usePlayer();
-    const [sizes, setSizes] = (0, import_react38.useState)({});
-    const [pending, setPending] = (0, import_react38.useState)(false);
-    const [started, setStarted] = (0, import_react38.useState)(false);
-    (0, import_react38.useEffect)(() => {
+    const [sizes, setSizes] = (0, import_react37.useState)({});
+    const [pending, setPending] = (0, import_react37.useState)(false);
+    const [started, setStarted] = (0, import_react37.useState)(false);
+    (0, import_react37.useEffect)(() => {
       if (!started) return;
       let cancelled = false;
       const list2 = [...reciter.surahs].sort((a, b) => a - b);
@@ -17810,42 +17300,42 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     const known = Object.values(sizes).filter((value) => typeof value === "number");
     const total = known.reduce((sum, value) => sum + value, 0);
     const list = [...reciter.surahs].sort((a, b) => a - b);
-    return /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)("div", { className: "qg-view", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)("div", { className: "qg-hero", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("h1", { className: "qg-h1", children: "\u0627\u0644\u0627\u0633\u062A\u0645\u0627\u0639" }),
-        /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)("p", { className: "qg-hero-sub", children: [
+    return /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "qg-view", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "qg-hero", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("h1", { className: "qg-h1", children: "\u0627\u0644\u0627\u0633\u062A\u0645\u0627\u0639" }),
+        /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("p", { className: "qg-hero-sub", children: [
           "\u0623\u062D\u062C\u0627\u0645 \u0627\u0644\u062A\u0644\u0627\u0648\u0629 \u0627\u0644\u062D\u0642\u064A\u0642\u064A\u0629 \xB7 ",
           reciter.name
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(Ornament5, {})
+        /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(Ornament5, {})
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)("div", { className: "qg-total", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)("div", { className: "qg-total-main", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("span", { className: "qg-total-num", children: known.length ? `${arNum(megabytes(total))} \u0645\u064A\u062C\u0627` : "\u2026" }),
-          /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("span", { className: "qg-total-sub", children: !started ? "\u0627\u0644\u0623\u062D\u062C\u0627\u0645 \u063A\u064A\u0631 \u0645\u062D\u0633\u0648\u0628\u0629. \u0627\u0636\u063A\u0637 \u0627\u0644\u0632\u0631 \u0644\u062A\u064F\u062D\u0633\u0628 \u0645\u0631\u0629 \u0648\u0627\u062D\u062F\u0629 \u0641\u0642\u0637." : pending ? `\u064A\u064F\u062D\u0633\u0628 \u0645\u0646 \u0627\u0644\u0645\u0644\u0641\u0627\u062A \u0646\u0641\u0633\u0647\u0627\u2026 ${arNum(known.length)} \u0645\u0646 ${arNum(list.length)}` : `${surahWord(known.length)} \u0628\u0635\u0648\u062A ${reciter.name}` })
+      /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "qg-total", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "qg-total-main", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { className: "qg-total-num", children: known.length ? `${arNum(megabytes(total))} \u0645\u064A\u062C\u0627` : "\u2026" }),
+          /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { className: "qg-total-sub", children: !started ? "\u0627\u0644\u0623\u062D\u062C\u0627\u0645 \u063A\u064A\u0631 \u0645\u062D\u0633\u0648\u0628\u0629. \u0627\u0636\u063A\u0637 \u0627\u0644\u0632\u0631 \u0644\u062A\u064F\u062D\u0633\u0628 \u0645\u0631\u0629 \u0648\u0627\u062D\u062F\u0629 \u0641\u0642\u0637." : pending ? `\u064A\u064F\u062D\u0633\u0628 \u0645\u0646 \u0627\u0644\u0645\u0644\u0641\u0627\u062A \u0646\u0641\u0633\u0647\u0627\u2026 ${arNum(known.length)} \u0645\u0646 ${arNum(list.length)}` : `${surahWord(known.length)} \u0628\u0635\u0648\u062A ${reciter.name}` })
         ] }),
-        started ? /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(Link, { className: "qg-total-link", to: "/reciters", children: "\u062A\u063A\u064A\u064A\u0631 \u0627\u0644\u0642\u0627\u0631\u0626" }) : /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("button", { type: "button", className: "qg-total-link", onClick: () => setStarted(true), children: "\u0627\u062D\u0633\u0628 \u0627\u0644\u0623\u062D\u062C\u0627\u0645" })
+        started ? /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(Link, { className: "qg-total-link", to: "/reciters", children: "\u062A\u063A\u064A\u064A\u0631 \u0627\u0644\u0642\u0627\u0631\u0626" }) : /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("button", { type: "button", className: "qg-total-link", onClick: () => setStarted(true), children: "\u0627\u062D\u0633\u0628 \u0627\u0644\u0623\u062D\u062C\u0627\u0645" })
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(NowPlaying, {}),
-      player.previewBytes !== null ? /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)("p", { className: "qg-note qg-note-center", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(NowPlaying, {}),
+      player.previewBytes !== null ? /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("p", { className: "qg-note qg-note-center", children: [
         "\u0627\u0644\u0645\u0639\u0627\u064A\u0646\u0629 \u0646\u0632\u0651\u0644\u062A ",
         arNum(Math.round(player.previewBytes / 1024)),
         " \u0643\u064A\u0644\u0648\u0628\u0627\u064A\u062A \u0645\u0646 \u0623\u0648\u0644 \u0627\u0644\u0633\u0648\u0631\u0629\u060C \u0648\u0628\u062A\u0642\u0641 \u0628\u0639\u062F \u0663\u0660 \u062B\u0627\u0646\u064A\u0629."
       ] }) : null,
-      /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("div", { className: "qg-list", children: list.map((n) => {
+      /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("div", { className: "qg-list", children: list.map((n) => {
         const surah = surahByNumber(n);
         const bytes = sizes[n];
         const size = typeof bytes === "number" ? `${arNum(megabytes(bytes))} \u0645\u064A\u062C\u0627` : bytes === null ? "\u2014" : "\u2026";
-        return /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)("div", { className: "qg-lrow", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("span", { className: "qg-badge", children: arNum(n) }),
-          /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)("span", { className: "qg-srow-main", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)("span", { className: "qg-srow-name", children: [
+        return /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "qg-lrow", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { className: "qg-badge", children: arNum(n) }),
+          /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("span", { className: "qg-srow-main", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("span", { className: "qg-srow-name", children: [
               "\u0633\u0648\u0631\u0629 ",
               surah?.name
             ] }),
-            /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("span", { className: "qg-srow-meta", children: size })
+            /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { className: "qg-srow-meta", children: size })
           ] }),
-          /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)(
+          /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)(
             "button",
             {
               type: "button",
@@ -17853,14 +17343,14 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
               onClick: () => player.preview(n),
               "aria-label": `\u0645\u0639\u0627\u064A\u0646\u0629 \u0663\u0660 \u062B\u0627\u0646\u064A\u0629 \u0645\u0646 \u0633\u0648\u0631\u0629 ${surah?.name}`,
               children: [
-                /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(IconPlay, {}),
+                /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(IconPlay, {}),
                 "\u0663\u0660 \u062B\u0627\u0646\u064A\u0629"
               ]
             }
           )
         ] }, n);
       }) }),
-      /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("p", { className: "qg-note", children: "\u062A\u0646\u0632\u0651\u0644 \u0627\u0644\u0645\u0639\u0627\u064A\u0646\u0629 \u0646\u062D\u0648 \u0664\u0668\u0660 \u0643\u064A\u0644\u0648\u0628\u0627\u064A\u062A \u0645\u0646 \u0623\u0648\u0644 \u0627\u0644\u0633\u0648\u0631\u0629 \u0641\u0642\u0637\u060C \u0648\u062A\u062A\u0648\u0642\u0641 \u0628\u0639\u062F \u0663\u0660 \u062B\u0627\u0646\u064A\u0629. \u062A\u064F\u0646\u0632\u064E\u0651\u0644 \u0627\u0644\u0633\u0648\u0631\u0629 \u0643\u0627\u0645\u0644\u0629 \u0639\u0646\u062F \u062A\u0634\u063A\u064A\u0644\u0647\u0627 \u0645\u0646 \u0635\u0641\u062D\u0629 \u0627\u0644\u0642\u0631\u0627\u0621\u0629\u060C \u0648\u0627\u0644\u062A\u0644\u0627\u0648\u0629 \u062A\u062D\u062A\u0627\u062C \u0625\u0646\u062A\u0631\u0646\u062A." })
+      /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("p", { className: "qg-note", children: "\u062A\u0646\u0632\u0651\u0644 \u0627\u0644\u0645\u0639\u0627\u064A\u0646\u0629 \u0646\u062D\u0648 \u0664\u0668\u0660 \u0643\u064A\u0644\u0648\u0628\u0627\u064A\u062A \u0645\u0646 \u0623\u0648\u0644 \u0627\u0644\u0633\u0648\u0631\u0629 \u0641\u0642\u0637\u060C \u0648\u062A\u062A\u0648\u0642\u0641 \u0628\u0639\u062F \u0663\u0660 \u062B\u0627\u0646\u064A\u0629. \u062A\u064F\u0646\u0632\u064E\u0651\u0644 \u0627\u0644\u0633\u0648\u0631\u0629 \u0643\u0627\u0645\u0644\u0629 \u0639\u0646\u062F \u062A\u0634\u063A\u064A\u0644\u0647\u0627 \u0645\u0646 \u0635\u0641\u062D\u0629 \u0627\u0644\u0642\u0631\u0627\u0621\u0629\u060C \u0648\u0627\u0644\u062A\u0644\u0627\u0648\u0629 \u062A\u062D\u062A\u0627\u062C \u0625\u0646\u062A\u0631\u0646\u062A." })
     ] });
   }
   function greetingText() {
@@ -17876,17 +17366,17 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
   var WELCOME_CLIP_READY = true;
   function Greeting() {
     const player = usePlayer();
-    const text = (0, import_react38.useMemo)(greetingText, []);
+    const text = (0, import_react37.useMemo)(greetingText, []);
     const on2 = true;
-    const [mode, setMode] = (0, import_react38.useState)("clip");
-    const [voice2, setVoice] = (0, import_react38.useState)(null);
-    const clipRef = (0, import_react38.useRef)(null);
-    const playedRef = (0, import_react38.useRef)(false);
-    const startedRef = (0, import_react38.useRef)(0);
-    const autoRef = (0, import_react38.useRef)(false);
-    const playingRef = (0, import_react38.useRef)(player.playing);
+    const [mode, setMode] = (0, import_react37.useState)("clip");
+    const [voice2, setVoice] = (0, import_react37.useState)(null);
+    const clipRef = (0, import_react37.useRef)(null);
+    const playedRef = (0, import_react37.useRef)(false);
+    const startedRef = (0, import_react37.useRef)(0);
+    const autoRef = (0, import_react37.useRef)(false);
+    const playingRef = (0, import_react37.useRef)(player.playing);
     playingRef.current = player.playing;
-    (0, import_react38.useEffect)(() => {
+    (0, import_react37.useEffect)(() => {
       if (typeof window === "undefined" || !("speechSynthesis" in window)) return;
       const synth = window.speechSynthesis;
       const pick = () => {
@@ -17897,7 +17387,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       synth.addEventListener("voiceschanged", pick);
       return () => synth.removeEventListener("voiceschanged", pick);
     }, []);
-    const playClip = (0, import_react38.useCallback)(() => {
+    const playClip = (0, import_react37.useCallback)(() => {
       if (!WELCOME_CLIP_READY) return Promise.resolve("fail");
       if (typeof window === "undefined" || typeof Audio === "undefined") {
         return Promise.resolve("fail");
@@ -17915,7 +17405,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
         (err) => err instanceof Error && err.name === "NotAllowedError" ? "blocked" : "fail"
       );
     }, []);
-    const playDevice = (0, import_react38.useCallback)(() => {
+    const playDevice = (0, import_react37.useCallback)(() => {
       if (!voice2 || typeof window === "undefined") return false;
       const synth = window.speechSynthesis;
       synth.cancel();
@@ -17928,7 +17418,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       synth.speak(utterance);
       return true;
     }, [voice2, text]);
-    const play = (0, import_react38.useCallback)(
+    const play = (0, import_react37.useCallback)(
       (force = false) => {
         if (!on2 || playingRef.current) return;
         if (welcomeState === "done") return;
@@ -17967,7 +17457,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       },
       [on2, playClip, playDevice]
     );
-    (0, import_react38.useEffect)(() => {
+    (0, import_react37.useEffect)(() => {
       if (!on2 || autoRef.current || welcomeState !== "idle") return;
       autoRef.current = true;
       const boot = async () => {
@@ -18000,29 +17490,29 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
         window.removeEventListener("keydown", once);
       };
     }, [on2, play]);
-    (0, import_react38.useEffect)(() => {
+    (0, import_react37.useEffect)(() => {
       if (mode === "text" && voice2) setMode("device");
     }, [mode, voice2]);
     return null;
   }
   function Browse({ marked }) {
-    const [filter, setFilter] = (0, import_react38.useState)("all");
+    const [filter, setFilter] = (0, import_react37.useState)("all");
     const filters = [
       { id: "all", label: "\u0627\u0644\u0643\u0644" },
       { id: "\u0645\u0643\u064A\u0629", label: "\u0645\u0643\u064A\u0629" },
       { id: "\u0645\u062F\u0646\u064A\u0629", label: "\u0645\u062F\u0646\u064A\u0629" }
     ];
     const list = filter === "all" ? surahs : surahs.filter((surah) => surah.type === filter);
-    return /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)("section", { className: "qg-browse", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("div", { className: "qg-browse-head", children: /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)("h2", { className: "qg-h2", children: [
+    return /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("section", { className: "qg-browse", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("div", { className: "qg-browse-head", children: /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("h2", { className: "qg-h2", children: [
         "\u0627\u0644\u0645\u0635\u062D\u0641",
-        /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)("span", { className: "qg-h2-count", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("span", { className: "qg-h2-count", children: [
           surahWord(surahs.length),
           " \xB7 ",
           ayahWord(TOTAL_AYAHS)
         ] })
       ] }) }),
-      /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("div", { className: "qg-chips", role: "group", "aria-label": "\u062A\u0635\u0641\u064A\u0629 \u0627\u0644\u0633\u0648\u0631", children: filters.map((item) => /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)(
+      /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("div", { className: "qg-chips", role: "group", "aria-label": "\u062A\u0635\u0641\u064A\u0629 \u0627\u0644\u0633\u0648\u0631", children: filters.map((item) => /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)(
         "button",
         {
           type: "button",
@@ -18031,22 +17521,22 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
           "aria-pressed": filter === item.id,
           children: [
             item.label,
-            /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("span", { className: "qg-chip-n", children: arNum(item.id === "all" ? surahs.length : surahs.filter((surah) => surah.type === item.id).length) })
+            /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { className: "qg-chip-n", children: arNum(item.id === "all" ? surahs.length : surahs.filter((surah) => surah.type === item.id).length) })
           ]
         },
         item.id
       )) }),
-      /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("div", { className: "qg-grid", children: list.map((surah) => /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)(Link, { className: "qg-tile", to: `/surah/${surah.n}`, children: [
-        /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("span", { className: "qg-tile-n", children: arNum(surah.n) }),
-        /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("span", { className: "qg-tile-name", children: surah.name }),
-        /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("span", { className: "qg-tile-meta", children: ayahWord(surah.ayahCount) }),
-        marked.has(surah.n) ? /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("span", { className: "qg-tile-dot", "aria-label": "\u0622\u064A\u0629 \u0645\u062D\u0641\u0648\u0638\u0629" }) : null
+      /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("div", { className: "qg-grid", children: list.map((surah) => /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)(Link, { className: "qg-tile", to: `/surah/${surah.n}`, children: [
+        /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { className: "qg-tile-n", children: arNum(surah.n) }),
+        /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { className: "qg-tile-name", children: surah.name }),
+        /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { className: "qg-tile-meta", children: ayahWord(surah.ayahCount) }),
+        marked.has(surah.n) ? /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { className: "qg-tile-dot", "aria-label": "\u0622\u064A\u0629 \u0645\u062D\u0641\u0648\u0638\u0629" }) : null
       ] }, surah.n)) })
     ] });
   }
   function ReadingProgress() {
-    const [percent, setPercent] = (0, import_react38.useState)(0);
-    (0, import_react38.useEffect)(() => {
+    const [percent, setPercent] = (0, import_react37.useState)(0);
+    (0, import_react37.useEffect)(() => {
       const read = () => {
         const doc = document.documentElement;
         const max = doc.scrollHeight - window.innerHeight;
@@ -18060,12 +17550,12 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
         window.removeEventListener("resize", read);
       };
     }, []);
-    return /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("div", { className: "qg-prog", "aria-hidden": "true", children: /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("span", { className: "qg-prog-fill", style: { width: `${percent}%` } }) });
+    return /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("div", { className: "qg-prog", "aria-hidden": "true", children: /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { className: "qg-prog-fill", style: { width: `${percent}%` } }) });
   }
 
   // src/main.tsx
-  var import_jsx_runtime34 = __toESM(require_jsx_runtime());
-  (0, import_client.createRoot)(document.getElementById("root")).render(/* @__PURE__ */ (0, import_jsx_runtime34.jsx)(FileRouter, { children: /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(App, {}) }));
+  var import_jsx_runtime33 = __toESM(require_jsx_runtime());
+  (0, import_client.createRoot)(document.getElementById("root")).render(/* @__PURE__ */ (0, import_jsx_runtime33.jsx)(FileRouter, { children: /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(App, {}) }));
 })();
 /*! Bundled license information:
 
