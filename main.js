@@ -12646,6 +12646,68 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     }
   };
 
+  // src/ibtihalat.ts
+  var ARCHIVE = "https://archive.org/download";
+  var file = (item, name) => `${ARCHIVE}/${item}/${encodeURIComponent(name)}`;
+  var IBTIHALAT = [
+    {
+      id: "naqshbandi-wisal",
+      title: "\u0639\u064A\u062F\u0648\u0627 \u0639\u0644\u064A\u0627 \u0627\u0644\u0648\u0635\u0627\u0644",
+      reciter: "\u0633\u064A\u062F \u0627\u0644\u0646\u0642\u0634\u0628\u0646\u062F\u064A",
+      seconds: 369,
+      url: file(
+        "Sheikh-Sayed-Al-Naqshbandi-Ibtihalat",
+        "\u0627\u0644\u0634\u064A\u062E \u0633\u064A\u062F \u0627\u0644\u0646\u0642\u0634\u0628\u0646\u062F\u0649    \u0639\u064A\u062F\u0648\u0627 \u0639\u0644\u064A\u0627 \u0627\u0644\u0648\u0635\u0627\u0644 _ \u0627\u0628\u062A\u0647\u0627\u0644 \u0646\u0627\u062F\u0631 \u0645\u0646 \u0633\u0648\u0631\u064A\u0627 1958 \u0645.mp3"
+      )
+    },
+    {
+      id: "naqshbandi-salat",
+      title: "\u0627\u0644\u0644\u0647\u0645 \u0635\u0644\u0650\u0651 \u0639\u0644\u0649 \u0633\u064A\u062F\u0646\u0627 \u0645\u062D\u0645\u062F",
+      reciter: "\u0633\u064A\u062F \u0627\u0644\u0646\u0642\u0634\u0628\u0646\u062F\u064A",
+      seconds: 1158,
+      url: file(
+        "Sheikh-Sayed-Al-Naqshbandi-Ibtihalat",
+        "\u0627\u0644\u0644\u0647\u0645 \u0635\u0644\u0650 \u0639\u0644\u0649 \u0633\u064A\u062F\u0646\u0627 \u0645\u062D\u0645\u062F + \u0646\u0633\u0628 \u0634\u0631\u064A\u0641  \u0627\u0644\u0634\u064A\u062E \u0633\u064A\u062F \u0627\u0644\u0646\u0642\u0634\u0628\u0646\u062F\u064A  \u0627\u0644\u0645\u0633\u062C\u062F \u0627\u0644\u0627\u062D\u0645\u062F\u0649 \u0628\u0640 \u0637\u0646\u0637\u0627.mp3"
+      )
+    },
+    {
+      id: "tobar-fajr",
+      title: "\u062F\u0639\u0627\u0621 \u0627\u0644\u0641\u062C\u0631",
+      reciter: "\u0646\u0635\u0631 \u0627\u0644\u062F\u064A\u0646 \u0637\u0648\u0628\u0627\u0631",
+      seconds: 2700,
+      url: file("doaaelfajr", "\u062F\u0639\u0627\u0621 \u0627\u0644\u0641\u062C\u0631.mp3")
+    },
+    {
+      id: "tobar-ibtihalat-fajr",
+      title: "\u0627\u0628\u062A\u0647\u0627\u0644\u0627\u062A \u0627\u0644\u0641\u062C\u0631",
+      reciter: "\u0646\u0635\u0631 \u0627\u0644\u062F\u064A\u0646 \u0637\u0648\u0628\u0627\u0631",
+      seconds: 1380,
+      url: file("tubar", "tubar.mp3")
+    },
+    {
+      id: "omran-baraya",
+      title: "\u0625\u0644\u0647\u064A \u062A\u0628\u0627\u0631\u0643\u062A \u0631\u0628 \u0627\u0644\u0628\u0631\u0627\u064A\u0627",
+      reciter: "\u0645\u062D\u0645\u062F \u0639\u0645\u0631\u0627\u0646 \u0648\u0633\u0639\u064A\u062F \u062D\u0627\u0641\u0638",
+      seconds: 178,
+      url: file("Mohamed-Omran-and-Said-Hafez-Ibtihalat", "\u0625\u0644\u0647\u064A \u062A\u0628\u0627\u0631\u0643\u062A \u0631\u0628 \u0627\u0644\u0628\u0631\u0627\u064A\u0627   \u0645\u062D\u0645\u062F \u0639\u0645\u0631\u0627\u0646 \u0648 \u0633\u0639\u064A\u062F \u062D\u0627\u0641\u0638.mp3")
+    },
+    {
+      id: "omran-afwak",
+      title: "\u0631\u0628\u0627\u0647 \u0639\u0641\u0648\u0643 \u0625\u0646\u064A \u0648\u062C\u0647\u062A \u0648\u062C\u0647\u064A \u0625\u0644\u064A\u0643",
+      reciter: "\u0645\u062D\u0645\u062F \u0639\u0645\u0631\u0627\u0646 \u0648\u0633\u0639\u064A\u062F \u062D\u0627\u0641\u0638",
+      seconds: 85,
+      url: file("Mohamed-Omran-and-Said-Hafez-Ibtihalat", "\u0631\u0628\u0627\u0647 \u0639\u0641\u0648\u0643 \u0625\u0646\u064A \u0648\u062C\u0647\u062A \u0648\u062C\u0647\u064A \u0625\u0644\u064A\u0643   \u0645\u062D\u0645\u062F \u0639\u0645\u0631\u0627\u0646 \u0648 \u0633\u0639\u064A\u062F \u062D\u0627\u0641\u0638.mp3")
+    },
+    {
+      id: "omran-khaliqi",
+      title: "\u064A\u0627 \u062E\u0627\u0644\u0642\u064A \u0648\u0631\u0627\u0632\u0642\u064A",
+      reciter: "\u0645\u062D\u0645\u062F \u0639\u0645\u0631\u0627\u0646 \u0648\u0633\u0639\u064A\u062F \u062D\u0627\u0641\u0638",
+      seconds: 102,
+      url: file("Mohamed-Omran-and-Said-Hafez-Ibtihalat", "\u064A\u0627 \u062E\u0627\u0644\u0642\u064A \u0648 \u0631\u0627\u0632\u0642\u064A \u0648 \u0639\u0627\u0644\u0645\u0627 \u0628\u062E\u0627\u0641\u0642\u064A   \u0645\u062D\u0645\u062F \u0639\u0645\u0631\u0627\u0646 \u0648 \u0633\u0639\u064A\u062F \u062D\u0627\u0641\u0638.mp3")
+    }
+  ];
+  var ibtihalReciters = () => Array.from(new Set(IBTIHALAT.map((item) => item.reciter)));
+
   // src/install.ts
   var import_react31 = __toESM(require_react());
   var deferred = null;
@@ -14082,6 +14144,14 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       /* @__PURE__ */ (0, import_jsx_runtime29.jsx)("path", { d: "M17 27l4 4 8-9", fill: "none", stroke: `url(#${id2}-g)`, strokeWidth: "2.6", strokeLinecap: "round", strokeLinejoin: "round" })
     ] });
   }
+  var IconIbtihal = () => /* @__PURE__ */ (0, import_jsx_runtime29.jsxs)("svg", { viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: "1.4", strokeLinecap: "round", strokeLinejoin: "round", children: [
+    /* @__PURE__ */ (0, import_jsx_runtime29.jsx)("path", { d: "M12 3.2c2.6 0 4.6 2 4.6 4.5 0 2.1-1.4 3.5-2.6 4.3-.7.5-1 1-1 1.7v.6" }),
+    /* @__PURE__ */ (0, import_jsx_runtime29.jsx)("path", { d: "M9.4 9.1c-.7-.7-1.1-1.6-1.1-2.6" }),
+    /* @__PURE__ */ (0, import_jsx_runtime29.jsx)("path", { d: "M12 17.2v3.3" }),
+    /* @__PURE__ */ (0, import_jsx_runtime29.jsx)("path", { d: "M8.6 20.5h6.8" }),
+    /* @__PURE__ */ (0, import_jsx_runtime29.jsx)("path", { d: "M5.4 6.2c.9.4 1.5 1.1 1.8 1.9" }),
+    /* @__PURE__ */ (0, import_jsx_runtime29.jsx)("path", { d: "M18.6 6.2c-.9.4-1.5 1.1-1.8 1.9" })
+  ] });
   var TILE_ART = {
     mushaf: IconMushaf,
     beads: IconBeads,
@@ -14094,7 +14164,8 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     bukhari: IconBukhari,
     muslim: IconMuslim,
     tirmidhi: IconTirmidhi,
-    hifz: IconHifz
+    hifz: IconHifz,
+    ibtihal: IconIbtihal
   };
 
   // src/Collection.tsx
@@ -14102,9 +14173,9 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
 
   // src/collection-data.ts
   var cache = /* @__PURE__ */ new Map();
-  async function collectionSize(file) {
+  async function collectionSize(file2) {
     try {
-      const response = await fetch(file, { method: "HEAD" });
+      const response = await fetch(file2, { method: "HEAD" });
       if (!response.ok) return null;
       const length = response.headers.get("content-length");
       return length ? Number(length) : null;
@@ -15080,6 +15151,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     { to: "/prayer", label: "\u0645\u0648\u0627\u0642\u064A\u062A \u0627\u0644\u0635\u0644\u0627\u0629", icon: "clock" },
     { to: "/qibla", label: "\u0627\u0644\u0642\u0628\u0644\u0629", icon: "compass" },
     { to: "/listen", label: "\u0627\u0644\u0627\u0633\u062A\u0645\u0627\u0639", icon: "phones" },
+    { to: "/ibtihalat", label: "\u0627\u0628\u062A\u0647\u0627\u0644\u0627\u062A", icon: "ibtihal" },
     { to: "/saved", label: "\u0627\u0644\u0645\u062D\u0641\u0648\u0638\u0627\u062A", icon: "mark" },
     { to: "/appearance", label: "\u0627\u0644\u0645\u0638\u0647\u0631", icon: "palette" }
   ];
@@ -15487,6 +15559,112 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
         ] }),
         getAsr() ? /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("button", { type: "button", className: "qg-hifz-switch", onClick: () => setMode("listen"), children: "\u0627\u0644\u062A\u0633\u0645\u064A\u0639 \u0628\u0627\u0644\u0635\u0648\u062A" }) : null
       ] })
+    ] });
+  }
+  function clockTime(seconds) {
+    const total = Math.max(0, Math.round(seconds || 0));
+    const m = Math.floor(total / 60);
+    const s = total % 60;
+    return `${arNum(m)}:${String(s).padStart(2, "0")}`;
+  }
+  function IbtihalatScreen() {
+    const [current, setCurrent] = (0, import_react36.useState)(null);
+    const [playing, setPlaying] = (0, import_react36.useState)(false);
+    const [loading, setLoading] = (0, import_react36.useState)(null);
+    const [progress, setProgress] = (0, import_react36.useState)(0);
+    const [duration, setDuration] = (0, import_react36.useState)(0);
+    const [error, setError] = (0, import_react36.useState)("");
+    const audioRef = (0, import_react36.useRef)(null);
+    (0, import_react36.useEffect)(() => {
+      const el2 = audioRef.current;
+      return () => {
+        el2?.pause();
+      };
+    }, []);
+    const toggle = (item) => {
+      const el2 = audioRef.current;
+      if (!el2) return;
+      if (current?.id === item.id) {
+        if (playing) {
+          el2.pause();
+          setPlaying(false);
+        } else {
+          void el2.play().then(() => setPlaying(true)).catch(() => {
+            setError("\u062A\u0639\u0630\u0651\u0631 \u0627\u0644\u062A\u0634\u063A\u064A\u0644 \u2014 \u062A\u062D\u0642\u0651\u0642 \u0645\u0646 \u0627\u0644\u0627\u062A\u0635\u0627\u0644 \u0628\u0627\u0644\u0625\u0646\u062A\u0631\u0646\u062A.");
+          });
+        }
+        return;
+      }
+      setError("");
+      setCurrent(item);
+      setProgress(0);
+      setDuration(item.seconds);
+      setLoading(item.id);
+      el2.src = item.url;
+      el2.load();
+      void el2.play().then(() => {
+        setPlaying(true);
+        setLoading(null);
+      }).catch(() => {
+        setError("\u062A\u0639\u0630\u0651\u0631 \u0627\u0644\u062A\u0634\u063A\u064A\u0644 \u2014 \u062A\u062D\u0642\u0651\u0642 \u0645\u0646 \u0627\u0644\u0627\u062A\u0635\u0627\u0644 \u0628\u0627\u0644\u0625\u0646\u062A\u0631\u0646\u062A.");
+        setPlaying(false);
+        setLoading(null);
+      });
+    };
+    const groups = ibtihalReciters();
+    return /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)("div", { className: "qg-view", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)("div", { className: "qg-hero", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("h1", { className: "qg-h1", children: "\u0627\u0628\u062A\u0647\u0627\u0644\u0627\u062A" }),
+        /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("p", { className: "qg-hero-sub", children: "\u062A\u064F\u0628\u062B\u0651 \u0645\u0646 \u0627\u0644\u0625\u0646\u062A\u0631\u0646\u062A\u060C \u0648\u062A\u062D\u062A\u0627\u062C \u0627\u062A\u0635\u0627\u0644\u064B\u0627. \u0627\u0644\u0642\u0631\u0622\u0646 \u0648\u0627\u0644\u0623\u0630\u0643\u0627\u0631 \u064A\u0639\u0645\u0644\u0627\u0646 \u0628\u062F\u0648\u0646 \u0634\u0628\u0643\u0629." }),
+        /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(Ornament4, {})
+      ] }),
+      groups.map((reciter) => /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)("section", { className: "qg-ibt-group", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("h2", { className: "qg-ibt-head", children: reciter }),
+        /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("div", { className: "qg-list", children: IBTIHALAT.filter((item) => item.reciter === reciter).map((item) => {
+          const active = current?.id === item.id;
+          return /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)(
+            "button",
+            {
+              type: "button",
+              className: `qg-ibt-row${active ? " is-active" : ""}`,
+              onClick: () => toggle(item),
+              children: [
+                /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("span", { className: "qg-ibt-play", "aria-hidden": "true", children: loading === item.id ? "\u2026" : active && playing ? "\u275A\u275A" : "\u25B6" }),
+                /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("span", { className: "qg-ibt-title", children: item.title }),
+                /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("span", { className: "qg-ibt-time", children: clockTime(active && duration ? duration : item.seconds) })
+              ]
+            },
+            item.id
+          );
+        }) })
+      ] }, reciter)),
+      error ? /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("p", { className: "qg-hifz-note", children: error }) : null,
+      /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("div", { className: `qg-ibt-player${current ? " is-on" : ""}`, children: current ? /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)(import_jsx_runtime31.Fragment, { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("div", { className: "qg-ibt-bar", children: /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("span", { style: { width: `${duration ? Math.min(100, progress / duration * 100) : 0}%` } }) }),
+        /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)("div", { className: "qg-ibt-now", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("span", { className: "qg-ibt-now-title", children: current.title }),
+          /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("span", { className: "qg-ibt-now-reciter", children: current.reciter })
+        ] })
+      ] }) : null }),
+      /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(
+        "audio",
+        {
+          ref: audioRef,
+          preload: "none",
+          onLoadedMetadata: (event) => setDuration(event.currentTarget.duration || 0),
+          onTimeUpdate: (event) => setProgress(event.currentTarget.currentTime),
+          onEnded: () => {
+            setPlaying(false);
+            setProgress(0);
+          },
+          onPause: () => setPlaying(false),
+          onError: () => {
+            setError("\u062A\u0639\u0630\u0651\u0631 \u0627\u0644\u062A\u0634\u063A\u064A\u0644 \u2014 \u062A\u062D\u0642\u0651\u0642 \u0645\u0646 \u0627\u0644\u0627\u062A\u0635\u0627\u0644 \u0628\u0627\u0644\u0625\u0646\u062A\u0631\u0646\u062A.");
+            setPlaying(false);
+            setLoading(null);
+          }
+        }
+      )
     ] });
   }
   function WirdPage() {
@@ -16172,6 +16350,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     if (segments[0] === "prayer") return /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(Prayer, {});
     if (segments[0] === "wird") return /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(WirdPage, {});
     if (segments[0] === "hifz") return /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(HifzPage, {});
+    if (segments[0] === "ibtihalat") return /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(IbtihalatScreen, {});
     if (segments[0] === "bukhari") return /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(CollectionScreen, { collection: COLLECTIONS.bukhari });
     if (segments[0] === "muslim") return /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(CollectionScreen, { collection: COLLECTIONS.muslim });
     if (segments[0] === "tirmidhi") return /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(CollectionScreen, { collection: COLLECTIONS.tirmidhi });
