@@ -15886,6 +15886,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     const [voice2, setVoice] = (0, import_react36.useState)(null);
     const clipRef = (0, import_react36.useRef)(null);
     const playedRef = (0, import_react36.useRef)(false);
+    const startedRef = (0, import_react36.useRef)(0);
     const autoRef = (0, import_react36.useRef)(false);
     const playingRef = (0, import_react36.useRef)(player.playing);
     playingRef.current = player.playing;
@@ -15934,6 +15935,9 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       (force = false) => {
         if (!on2 || playingRef.current) return;
         if (!force && playedRef.current) return;
+        const now = Date.now();
+        if (force && now - startedRef.current < 600) return;
+        startedRef.current = now;
         const audio = clipRef.current;
         if (audio) {
           try {
