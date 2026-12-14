@@ -7610,4 +7610,91 @@ body {
   transform: translateX(-20px);
   background: var(--qg-accent-ink);
 }
+.qg-qibla-calib {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 10px 0 2px;
+  padding: 10px 12px;
+  border-radius: 14px;
+  border: 1px solid var(--qg-hair);
+  background: var(--qg-card);
+}
+.qg-qibla-calib-copy {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.qg-qibla-calib-title {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--qg-ink);
+}
+.qg-qibla-calib-sub {
+  margin: 2px 0 0;
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--qg-ink2);
+}
+.qg-qibla-calib-actions {
+  display: flex;
+  gap: 6px;
+  flex: 0 0 auto;
+}
+.qg-qibla-calib-btn {
+  width: auto;
+  margin-top: 0;
+  padding: 8px 12px;
+  font-size: 12.5px;
+}
+.qg-dial-bezel {
+  fill: none;
+  stroke: var(--qg-hair);
+  stroke-width: 1.5;
+}
+.qg-dial-tick.is-long {
+  stroke: var(--qg-ink2);
+  stroke-width: 1.6;
+}
+.qg-dial-degree {
+  fill: var(--qg-ink2);
+  font-family: "Cairo Arabic", sans-serif;
+  font-size: 9px;
+  opacity: 0.75;
+}
+.qg-dial-cardinal.is-north {
+  fill: var(--qg-accent);
+  font-size: 15px;
+}
+.qg-qibla-spoke {
+  stroke: var(--qg-accent);
+  stroke-width: 1.2;
+  opacity: 0.55;
+}
+.qg-qibla-mark {
+  fill: var(--qg-accent);
+  stroke: var(--qg-accent-ink);
+  stroke-width: 1;
+}
+.qg-qibla-door {
+  fill: var(--qg-accent-ink);
+  opacity: 0.85;
+}
+.qg-dial-index {
+  fill: var(--qg-ink);
+}
+.qg-dial.is-aligned .qg-qibla-mark {
+  filter: drop-shadow(0 0 6px var(--qg-accent));
+}
+.qg-dial.is-aligned .qg-dial-index {
+  fill: var(--qg-accent);
+}
+.qg-needle-face {
+  fill: var(--qg-ink);
+  opacity: 0.92;
+}
+.qg-needle-tail {
+  fill: var(--qg-ink2);
+  opacity: 0.5;
+}
 /*! tailwindcss v3.4.19 | MIT License | https://tailwindcss.com*/
