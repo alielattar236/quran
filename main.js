@@ -15573,6 +15573,63 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     return answered ? total : null;
   }
 
+  // src/portion-audio.ts
+  var CACHE = "qg-portion-audio-v1";
+  var cacheSupported = () => typeof caches !== "undefined";
+  var keyOf = (folder, surah, ayah) => ayahUrl(folder, surah, ayah);
+  async function storedCount(folder, ayahs) {
+    if (!cacheSupported()) return 0;
+    const cache2 = await caches.open(CACHE);
+    let found = 0;
+    for (const item of ayahs) {
+      if (await cache2.match(keyOf(folder, item.s, item.a))) found += 1;
+    }
+    return found;
+  }
+  async function downloadPortion(folder, ayahs, onProgress) {
+    if (!cacheSupported()) return { stored: 0, failed: ayahs.length };
+    const cache2 = await caches.open(CACHE);
+    let stored = 0;
+    let failed = 0;
+    let done = 0;
+    for (const item of ayahs) {
+      const url = keyOf(folder, item.s, item.a);
+      try {
+        if (!await cache2.match(url)) {
+          const response = await fetch(url);
+          if (!response.ok) throw new Error(String(response.status));
+          await cache2.put(url, response.clone());
+        }
+        stored += 1;
+      } catch {
+        failed += 1;
+      }
+      done += 1;
+      onProgress?.(done, ayahs.length);
+    }
+    return { stored, failed };
+  }
+  async function ayahPlaybackUrl(folder, surah, ayah) {
+    const url = keyOf(folder, surah, ayah);
+    if (cacheSupported()) {
+      try {
+        const cache2 = await caches.open(CACHE);
+        const hit = await cache2.match(url);
+        if (hit) {
+          const blob = await hit.blob();
+          return URL.createObjectURL(blob);
+        }
+      } catch {
+      }
+    }
+    return url;
+  }
+  async function forgetPortion(folder, ayahs) {
+    if (!cacheSupported()) return;
+    const cache2 = await caches.open(CACHE);
+    for (const item of ayahs) await cache2.delete(keyOf(folder, item.s, item.a));
+  }
+
   // src/App.tsx
   var import_jsx_runtime33 = __toESM(require_jsx_runtime());
   var isBg = (value) => !!value && BGS.some((item) => item.id === value);
@@ -16652,7 +16709,29 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     const [playing, setPlaying] = (0, import_react38.useState)(false);
     const [atIndex, setAtIndex] = (0, import_react38.useState)(0);
     const [audioError, setAudioError] = (0, import_react38.useState)(false);
+    const [stored, setStored] = (0, import_react38.useState)(0);
+    const [saving, setSaving] = (0, import_react38.useState)(null);
     const audioRef = (0, import_react38.useRef)(null);
+    const refreshStored = (0, import_react38.useCallback)(() => {
+      if (!folder) return;
+      void storedCount(folder, ayahs).then(setStored);
+    }, [folder, ayahs]);
+    (0, import_react38.useEffect)(() => {
+      refreshStored();
+    }, [refreshStored]);
+    const keepOnDevice = async () => {
+      if (!folder) return;
+      setSaving({ done: 0, total: ayahs.length });
+      const result = await downloadPortion(folder, ayahs, (done, total) => setSaving({ done, total }));
+      setSaving(null);
+      refreshStored();
+      if (result.failed) setAudioError(true);
+    };
+    const clearStored = async () => {
+      if (!folder) return;
+      await forgetPortion(folder, ayahs);
+      refreshStored();
+    };
     const finish = (0, import_react38.useCallback)(() => {
       setPlaying(false);
       setAtIndex(0);
@@ -16684,7 +16763,9 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
           finish();
           return;
         }
-        audio.src = ayahUrl(folder, item.s, item.a);
+        void ayahPlaybackUrl(folder, item.s, item.a).then((src) => {
+          audio.src = src;
+        });
         audio.onended = () => {
           if (index + 1 >= ayahs.length) finish();
           else {
@@ -16738,6 +16819,17 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
             " \u0645\u064A\u062C\u0627\u0628\u0627\u064A\u062A \xB7 ",
             ayahWord(ayahs.length)
           ] }),
+          stored >= ayahs.length ? /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)("div", { className: "qg-qibla-card", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)("p", { className: "qg-qibla-lead", children: [
+              "\u0635\u0648\u062A \u0627\u0644\u0648\u0631\u062F \u0645\u062D\u0641\u0648\u0638 \u0639\u0644\u0649 \u062C\u0647\u0627\u0632\u0643 (",
+              ayahWord(ayahs.length),
+              ")\u060C \u0648\u064A\u0639\u0645\u0644 \u0628\u062F\u0648\u0646 \u0627\u062A\u0635\u0627\u0644 \u0628\u0627\u0644\u0625\u0646\u062A\u0631\u0646\u062A."
+            ] }),
+            /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("button", { type: "button", className: "qg-qibla-ghost", onClick: clearStored, children: "\u0627\u0645\u0633\u062D \u0627\u0644\u0635\u0648\u062A \u0645\u0646 \u0627\u0644\u062C\u0647\u0627\u0632" })
+          ] }) : bytes !== null ? /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)("div", { className: "qg-qibla-card", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("p", { className: "qg-qibla-lead", children: stored ? `${arNum(stored)} \u0645\u0646 ${arNum(ayahs.length)} \u0645\u062D\u0641\u0648\u0638\u0629 \u0639\u0644\u0649 \u062C\u0647\u0627\u0632\u0643.` : "\u0627\u062D\u0641\u0638 \u0635\u0648\u062A \u0627\u0644\u0648\u0631\u062F \u0639\u0644\u0649 \u062C\u0647\u0627\u0632\u0643 \u0645\u0631\u0629 \u0648\u0627\u062D\u062F\u0629\u060C \u0641\u064A\u0639\u0645\u0644 \u0628\u0639\u062F\u0647\u0627 \u0628\u062F\u0648\u0646 \u0625\u0646\u062A\u0631\u0646\u062A." }),
+            /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("button", { type: "button", className: "qg-qibla-cta", onClick: keepOnDevice, disabled: saving !== null, children: saving ? `\u062C\u0627\u0631\u064D \u0627\u0644\u062D\u0641\u0638 ${arNum(saving.done)}/${arNum(saving.total)}` : `\u0646\u0632\u0651\u0644 \u0627\u0644\u0635\u0648\u062A \u0644\u0644\u0627\u0633\u062A\u062E\u062F\u0627\u0645 \u0628\u062F\u0648\u0646 \u0646\u062A (${arNum((bytes / 1048576).toFixed(1))} \u0645\u064A\u062C\u0627\u0628\u0627\u064A\u062A)` })
+          ] }) : null,
           playing ? /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)("button", { type: "button", className: "qg-qibla-ghost", onClick: stop, children: [
             "\u0648\u0642\u0651\u0641 \xB7 \u0627\u0644\u0622\u064A\u0629 ",
             arNum(portion.from.a + atIndex)
