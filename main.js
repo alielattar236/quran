@@ -13400,6 +13400,8 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
   var REARM_DEG = 14;
   var SMOOTH = 0.18;
   var SPIKE_DEG = 45;
+  var AR_DIRS = ["\u0634\u0645\u0627\u0644", "\u0634\u0645\u0627\u0644 \u0634\u0631\u0642", "\u0634\u0631\u0642", "\u062C\u0646\u0648\u0628 \u0634\u0631\u0642", "\u062C\u0646\u0648\u0628", "\u062C\u0646\u0648\u0628 \u063A\u0631\u0628", "\u063A\u0631\u0628", "\u0634\u0645\u0627\u0644 \u063A\u0631\u0628"];
+  var dirName = (deg3) => AR_DIRS[Math.round(wrap(deg3) / 45) % 8];
   var CARDINALS = [
     { deg: 0, label: "\u0634" },
     { deg: 90, label: "\u0642" },
@@ -13440,6 +13442,8 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     const roseRef = (0, import_react32.useRef)(null);
     const targetRef = (0, import_react32.useRef)(null);
     const shownRef = (0, import_react32.useRef)(null);
+    const degRef = (0, import_react32.useRef)(null);
+    const dirRef = (0, import_react32.useRef)(null);
     (0, import_react32.useEffect)(() => {
       calibRef.current = calib;
     }, [calib]);
@@ -13453,12 +13457,16 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
             shownRef.current = null;
             rose.setAttribute("transform", "rotate(0 150 150)");
           } else {
-            const shown = shownRef.current;
-            const next = shown === null ? target : Math.abs((target - shown + 540) % 360 - 180) < 0.12 ? target : wrap(shown + ((target - shown + 540) % 360 - 180) * 0.22);
+            const shown2 = shownRef.current;
+            const next = shown2 === null ? target : Math.abs((target - shown2 + 540) % 360 - 180) < 0.12 ? target : wrap(shown2 + ((target - shown2 + 540) % 360 - 180) * 0.22);
             shownRef.current = next;
             rose.setAttribute("transform", `rotate(${-next} 150 150)`);
           }
         }
+        const deg3 = degRef.current;
+        const shown = shownRef.current;
+        if (deg3) deg3.textContent = shown === null ? "\u2014" : `${arNum(Math.round(shown))}\xB0`;
+        if (dirRef.current) dirRef.current.textContent = shown === null ? "" : dirName(shown);
         frame = requestAnimationFrame(step);
       };
       frame = requestAnimationFrame(step);
@@ -13644,67 +13652,91 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
         /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("button", { type: "button", className: "qg-qibla-cta", onClick: askLocation, disabled: geoState === "asking", children: geoState === "asking" ? "\u062C\u0627\u0631\u064D \u062A\u062D\u062F\u064A\u062F \u0645\u0648\u0642\u0639\u0643\u2026" : "\u062D\u062F\u0651\u062F \u0645\u0648\u0642\u0639\u064A" }),
         /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("p", { className: "qg-note qg-note-center", children: geoState === "denied" ? "\u0631\u0641\u0636 \u0627\u0644\u0645\u062A\u0635\u0641\u062D \u0627\u0644\u0648\u0635\u0648\u0644 \u0625\u0644\u0649 \u0627\u0644\u0645\u0648\u0642\u0639. \u064A\u0645\u0643\u0646\u0643 \u0627\u0644\u0633\u0645\u0627\u062D \u0628\u0647 \u0645\u0646 \u0625\u0639\u062F\u0627\u062F\u0627\u062A \u0627\u0644\u0645\u0648\u0642\u0639 \u062B\u0645 \u0625\u0639\u0627\u062F\u0629 \u0627\u0644\u0645\u062D\u0627\u0648\u0644\u0629." : geoState === "error" ? "\u0627\u0644\u062C\u0647\u0627\u0632 \u0644\u0627 \u064A\u0648\u0641\u0651\u0631 \u062E\u062F\u0645\u0629 \u0627\u0644\u0645\u0648\u0642\u0639 \u0644\u0644\u0645\u062A\u0635\u0641\u062D." : "\u0646\u0637\u0644\u0628 \u0645\u0648\u0642\u0639\u0643 \u0645\u0631\u0629 \u0648\u0627\u062D\u062F\u0629 \u0639\u0646\u062F \u0627\u0644\u0636\u063A\u0637 \u0641\u0642\u0637\u060C \u0648\u0644\u0627 \u064A\u0648\u062C\u062F \u0623\u064A \u062A\u062A\u0628\u0651\u0639 \u0641\u064A \u0627\u0644\u062E\u0644\u0641\u064A\u0629." })
       ] }) : /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)(import_jsx_runtime27.Fragment, { children: [
-        /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("div", { className: `qg-dial${heading === null ? " is-static" : ""}${aligned ? " is-aligned" : ""}`, children: /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("svg", { viewBox: "0 0 300 300", role: "img", "aria-label": `\u0627\u062A\u062C\u0627\u0647 \u0627\u0644\u0642\u0628\u0644\u0629 ${arNum(Math.round(bearing ?? 0))} \u062F\u0631\u062C\u0629 \u0645\u0646 \u0627\u0644\u0634\u0645\u0627\u0644`, children: [
-          /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("circle", { cx: "150", cy: "150", r: "134", className: "qg-dial-bezel" }),
-          /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("circle", { cx: "150", cy: "150", r: "126", className: "qg-dial-ring" }),
-          /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("circle", { cx: "150", cy: "150", r: "104", className: "qg-dial-inner" }),
-          /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("g", { ref: roseRef, children: [
-            Array.from({ length: 72 }).map((_2, index) => {
-              const angle = index * 5;
-              const major = angle % 90 === 0;
-              const long = angle % 30 === 0;
-              const medium = angle % 15 === 0;
-              const length = major ? 18 : long ? 13 : medium ? 8 : 4.5;
-              return /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(
-                "line",
+        heading === null ? null : /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("div", { className: `qg-dial${aligned ? " is-aligned" : ""}`, children: [
+          /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("svg", { viewBox: "0 0 300 300", role: "img", "aria-label": `\u0627\u062A\u062C\u0627\u0647 \u0627\u0644\u0642\u0628\u0644\u0629 ${arNum(Math.round(bearing ?? 0))} \u062F\u0631\u062C\u0629 \u0645\u0646 \u0627\u0644\u0634\u0645\u0627\u0644`, children: [
+            /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("circle", { cx: "150", cy: "150", r: "134", className: "qg-dial-bezel" }),
+            /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("circle", { cx: "150", cy: "150", r: "126", className: "qg-dial-ring" }),
+            /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("circle", { cx: "150", cy: "150", r: "104", className: "qg-dial-inner" }),
+            /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("g", { ref: roseRef, children: [
+              Array.from({ length: 72 }).map((_2, index) => {
+                const angle = index * 5;
+                const major = angle % 90 === 0;
+                const long = angle % 30 === 0;
+                const medium = angle % 15 === 0;
+                const length = major ? 18 : long ? 13 : medium ? 8 : 4.5;
+                return /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(
+                  "line",
+                  {
+                    x1: "150",
+                    y1: 24,
+                    x2: "150",
+                    y2: 24 + length,
+                    className: major ? "qg-dial-tick is-major" : long ? "qg-dial-tick is-long" : medium ? "qg-dial-tick is-medium" : "qg-dial-tick",
+                    transform: `rotate(${angle} 150 150)`
+                  },
+                  angle
+                );
+              }),
+              [30, 60, 120, 150, 210, 240, 300, 330].map((angle) => /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(
+                "text",
                 {
-                  x1: "150",
-                  y1: 24,
-                  x2: "150",
-                  y2: 24 + length,
-                  className: major ? "qg-dial-tick is-major" : long ? "qg-dial-tick is-long" : medium ? "qg-dial-tick is-medium" : "qg-dial-tick",
-                  transform: `rotate(${angle} 150 150)`
+                  x: "150",
+                  y: "60",
+                  className: "qg-dial-degree",
+                  textAnchor: "middle",
+                  transform: `rotate(${angle} 150 150)`,
+                  children: arNum(angle)
                 },
                 angle
-              );
-            }),
-            [30, 60, 120, 150, 210, 240, 300, 330].map((angle) => /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(
-              "text",
-              {
-                x: "150",
-                y: "60",
-                className: "qg-dial-degree",
-                textAnchor: "middle",
-                transform: `rotate(${angle} 150 150)`,
-                children: arNum(angle)
-              },
-              angle
-            )),
-            CARDINALS.map((item) => /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(
-              "text",
-              {
-                x: "150",
-                y: "82",
-                className: `qg-dial-cardinal${item.deg === 0 ? " is-north" : ""}`,
-                textAnchor: "middle",
-                transform: `rotate(${item.deg} 150 150)`,
-                children: item.label
-              },
-              item.deg
-            )),
-            bearing !== null ? /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("g", { transform: `rotate(${bearing} 150 150)`, className: "qg-dial-qibla", children: [
-              /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("line", { x1: "150", y1: "118", x2: "150", y2: "44", className: "qg-qibla-spoke" }),
-              /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("rect", { x: "143", y: "22", width: "14", height: "14", rx: "2", className: "qg-qibla-mark" }),
-              /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("rect", { x: "146.5", y: "25.5", width: "7", height: "7", rx: "1", className: "qg-qibla-door" })
-            ] }) : null
+              )),
+              CARDINALS.map((item) => /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(
+                "text",
+                {
+                  x: "150",
+                  y: "82",
+                  className: `qg-dial-cardinal${item.deg === 0 ? " is-north" : ""}`,
+                  textAnchor: "middle",
+                  transform: `rotate(${item.deg} 150 150)`,
+                  children: item.label
+                },
+                item.deg
+              )),
+              /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("path", { d: "M150 8 L157 22 L143 22 Z", className: "qg-dial-north" }),
+              bearing !== null ? /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("g", { transform: `rotate(${bearing} 150 150)`, className: "qg-dial-qibla", children: [
+                /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("line", { x1: "150", y1: "118", x2: "150", y2: "44", className: "qg-qibla-spoke" }),
+                /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("rect", { x: "143", y: "22", width: "14", height: "14", rx: "2", className: "qg-qibla-mark" }),
+                /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("rect", { x: "146.5", y: "25.5", width: "7", height: "7", rx: "1", className: "qg-qibla-door" })
+              ] }) : null
+            ] }),
+            /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("path", { d: "M150 12 L157 26 L143 26 Z", className: "qg-dial-index" }),
+            /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("circle", { cx: "150", cy: "150", r: "6.5", className: "qg-dial-hub" })
           ] }),
-          /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("g", { className: "qg-dial-needle", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("path", { d: "M150 46 L156 150 L150 160 L144 150 Z", className: "qg-needle-face" }),
-            /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("path", { d: "M150 254 L154.5 150 L150 142 L145.5 150 Z", className: "qg-needle-tail" })
-          ] }),
-          /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("path", { d: "M150 12 L157 26 L143 26 Z", className: "qg-dial-index" }),
-          /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("circle", { cx: "150", cy: "150", r: "6.5", className: "qg-dial-hub" })
-        ] }) }),
+          /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("div", { className: "qg-dial-readout", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(
+              "span",
+              {
+                className: "qg-dial-deg",
+                ref: degRef,
+                role: "button",
+                tabIndex: 0,
+                "aria-label": "\u0642\u0631\u0627\u0621\u0629 \u0627\u0644\u062D\u0633\u0651\u0627\u0633",
+                onClick: () => {
+                  const next = !debugOpenRef.current;
+                  debugOpenRef.current = next;
+                  setDebugOpen(next);
+                  if (next) setDbg({ ...debugRef.current });
+                },
+                children: heading === null ? "\u2014" : `${arNum(Math.round(heading))}\xB0`
+              }
+            ),
+            /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("span", { className: "qg-dial-dir", ref: dirRef, children: heading === null ? "" : dirName(heading) }),
+            /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("span", { className: "qg-dial-qibla-cap", children: [
+              "\u0627\u0644\u0642\u0628\u0644\u0629 ",
+              arNum(Math.round(bearing ?? 0)),
+              "\xB0"
+            ] })
+          ] })
+        ] }),
         /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("div", { className: "qg-qibla-sound", children: [
           /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("span", { className: "qg-qibla-sound-label", children: "\u0631\u0646\u0651\u0629 \u0639\u0646\u062F \u0636\u0628\u0637 \u0627\u0644\u0642\u0628\u0644\u0629" }),
           /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(
@@ -13723,46 +13755,18 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
             }
           )
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("div", { className: "qg-qibla-read", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("div", { className: "qg-qibla-fig", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)(
-              "span",
-              {
-                className: "qg-qibla-num",
-                role: "button",
-                tabIndex: 0,
-                "aria-label": "\u0642\u0631\u0627\u0621\u0629 \u0627\u0644\u062D\u0633\u0651\u0627\u0633",
-                onClick: () => {
-                  const next = !debugOpenRef.current;
-                  debugOpenRef.current = next;
-                  setDebugOpen(next);
-                  if (next) setDbg({ ...debugRef.current });
-                },
-                children: [
-                  arNum(Math.round(bearing ?? 0)),
-                  "\xB0"
-                ]
-              }
-            ),
-            /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("span", { className: "qg-qibla-cap", children: "\u0645\u0646 \u0627\u0644\u0634\u0645\u0627\u0644" })
-          ] }),
-          /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("div", { className: "qg-qibla-fig", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("span", { className: "qg-qibla-num", children: formatKm(distance2 ?? 0) }),
-            /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("span", { className: "qg-qibla-cap", children: "\u0643\u0645 \u0644\u0644\u0643\u0639\u0628\u0629" })
-          ] })
+        /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("p", { className: "qg-note qg-note-center", children: [
+          formatKm(distance2 ?? 0),
+          " \u0643\u0645 \u0625\u0644\u0649 \u0627\u0644\u0643\u0639\u0628\u0629"
         ] }),
-        heading === null ? /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("p", { className: "qg-qibla-status", children: [
-          compass === "unsupported" ? "\u0627\u0644\u0645\u062A\u0635\u0641\u062D \u062F\u0647 \u0645\u0634 \u0628\u064A\u062F\u0639\u0645 \u0628\u0648\u0635\u0644\u0629 \u0627\u0644\u062C\u0647\u0627\u0632. \u0627\u0644\u0642\u0628\u0644\u0629 \u0639\u0644\u0649 " : compass === "denied" ? "\u0644\u0627\u0632\u0645 \u062A\u0633\u0645\u062D \u0628\u0627\u0644\u0648\u0635\u0648\u0644 \u0644\u062D\u0633\u0651\u0627\u0633 \u0627\u0644\u062D\u0631\u0643\u0629 \u0645\u0646 \u0625\u0639\u062F\u0627\u062F\u0627\u062A \u0627\u0644\u0645\u062A\u0635\u0641\u062D\u060C \u0648\u0628\u0639\u062F\u0647\u0627 \u0627\u0636\u063A\u0637 \xAB\u0634\u063A\u0651\u0644 \u0627\u0644\u0628\u0648\u0635\u0644\u0629\xBB \u062A\u0627\u0646\u064A. \u0627\u0644\u0642\u0628\u0644\u0629 \u0639\u0644\u0649 " : compass === "silent" ? "\u0645\u0634 \u0644\u0627\u0642\u064A \u062D\u0633\u0651\u0627\u0633 \u0627\u0644\u062D\u0631\u0643\u0629 \u0641\u064A \u0627\u0644\u0645\u0648\u0628\u0627\u064A\u0644\u060C \u0641\u0645\u0634 \u0647\u0642\u062F\u0631 \u0623\u062D\u0631\u0651\u0643 \u0627\u0644\u0625\u0628\u0631\u0629. \u0627\u0644\u0642\u0628\u0644\u0629 \u0639\u0644\u0649 " : steady ? "\u0627\u0644\u0628\u0648\u0635\u0644\u0629 \u063A\u064A\u0631 \u0645\u0639\u0627\u064A\u0631\u0629: \u0627\u0644\u062C\u0647\u0627\u0632 \u064A\u0631\u0633\u0644 \u0627\u062A\u062C\u0627\u0647\u064B\u0627 \u0646\u0633\u0628\u064A\u064B\u0627 \u064A\u062A\u062D\u0631\u0643 \u0645\u0646 \u062A\u0644\u0642\u0627\u0621 \u0646\u0641\u0633\u0647\u060C \u0644\u0630\u0644\u0643 \u0644\u0627 \u0646\u0639\u0631\u0636 \u0625\u0628\u0631\u0629 \u062A\u062F\u0651\u0639\u064A \u0627\u0644\u0636\u0628\u0637. \u0648\u062C\u0651\u0647 \u0623\u0639\u0644\u0649 \u0627\u0644\u0647\u0627\u062A\u0641 \u0646\u062D\u0648 \u0627\u0644\u0634\u0645\u0627\u0644\u060C \u0648\u0627\u0644\u0642\u0628\u0644\u0629 \u0639\u0644\u0649 " : "\u0627\u0644\u062C\u0647\u0627\u0632 \u0644\u0627 \u064A\u0631\u0633\u0644 \u0642\u0631\u0627\u0621\u0629 \u0628\u0648\u0635\u0644\u0629 \u062D\u0642\u064A\u0642\u064A\u0629\u060C \u0644\u0630\u0644\u0643 \u0644\u0627 \u0646\u0639\u0631\u0636 \u0625\u0628\u0631\u0629 \u0645\u062A\u062D\u0631\u0643\u0629. \u0648\u062C\u0651\u0647 \u0623\u0639\u0644\u0649 \u0627\u0644\u0647\u0627\u062A\u0641 \u0646\u062D\u0648 \u0627\u0644\u0634\u0645\u0627\u0644\u060C \u0648\u0627\u0644\u0642\u0628\u0644\u0629 \u0639\u0644\u0649 ",
+        heading === null ? /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("div", { className: "qg-qibla-card", children: /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("p", { className: "qg-qibla-lead", children: [
+          compass === "unsupported" ? "\u0627\u0644\u0645\u062A\u0635\u0641\u062D \u062F\u0647 \u0645\u0634 \u0628\u064A\u062F\u0639\u0645 \u0628\u0648\u0635\u0644\u0629 \u0627\u0644\u062C\u0647\u0627\u0632. \u0627\u0644\u0642\u0628\u0644\u0629 \u0639\u0644\u0649 " : compass === "denied" ? "\u0644\u0627\u0632\u0645 \u062A\u0633\u0645\u062D \u0628\u0627\u0644\u0648\u0635\u0648\u0644 \u0644\u062D\u0633\u0651\u0627\u0633 \u0627\u0644\u062D\u0631\u0643\u0629 \u0645\u0646 \u0625\u0639\u062F\u0627\u062F\u0627\u062A \u0627\u0644\u0645\u062A\u0635\u0641\u062D\u060C \u0648\u0628\u0639\u062F\u0647\u0627 \u0627\u0636\u063A\u0637 \xAB\u0634\u063A\u0651\u0644 \u0627\u0644\u0628\u0648\u0635\u0644\u0629\xBB \u062A\u0627\u0646\u064A. \u0627\u0644\u0642\u0628\u0644\u0629 \u0639\u0644\u0649 " : compass === "silent" ? "\u0645\u0634 \u0644\u0627\u0642\u064A \u062D\u0633\u0651\u0627\u0633 \u0627\u0644\u062D\u0631\u0643\u0629 \u0641\u064A \u0627\u0644\u0645\u0648\u0628\u0627\u064A\u0644\u060C \u0641\u0645\u0634 \u0647\u0642\u062F\u0631 \u0623\u062D\u0631\u0651\u0643 \u0627\u0644\u0625\u0628\u0631\u0629. \u0627\u0644\u0642\u0628\u0644\u0629 \u0639\u0644\u0649 " : steady ? "\u0627\u0644\u0628\u0648\u0635\u0644\u0629 \u063A\u064A\u0631 \u0645\u0639\u0627\u064A\u0631\u0629: \u0627\u0644\u062C\u0647\u0627\u0632 \u064A\u0631\u0633\u0644 \u0627\u062A\u062C\u0627\u0647\u064B\u0627 \u0646\u0633\u0628\u064A\u064B\u0627 \u064A\u062A\u062D\u0631\u0643 \u0645\u0646 \u062A\u0644\u0642\u0627\u0621 \u0646\u0641\u0633\u0647. \u0627\u0644\u0642\u0628\u0644\u0629 \u0639\u0644\u0649 " : "\u0627\u0644\u062C\u0647\u0627\u0632 \u0644\u0627 \u064A\u0631\u0633\u0644 \u0642\u0631\u0627\u0621\u0629 \u0628\u0648\u0635\u0644\u0629 \u062D\u0642\u064A\u0642\u064A\u0629\u060C \u0644\u0630\u0644\u0643 \u0644\u0627 \u0646\u0639\u0631\u0636 \u0625\u0628\u0631\u0629 \u0645\u062A\u062D\u0631\u0643\u0629. \u0648\u062C\u0651\u0647 \u0623\u0639\u0644\u0649 \u0627\u0644\u0647\u0627\u062A\u0641 \u0646\u062D\u0648 \u0627\u0644\u0634\u0645\u0627\u0644\u060C \u0648\u0627\u0644\u0642\u0628\u0644\u0629 \u0639\u0644\u0649 ",
           /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("b", { children: [
             arNum(Math.round(bearing ?? 0)),
             "\xB0"
           ] }),
           " \u0645\u0646 \u0627\u0644\u0634\u0645\u0627\u0644."
-        ] }) : unreliable || rough ? /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("p", { className: "qg-qibla-status", children: "\u0642\u0631\u0627\u0621\u0629 \u0627\u0644\u0628\u0648\u0635\u0644\u0629 \u063A\u064A\u0631 \u062F\u0642\u064A\u0642\u0629 \u0627\u0644\u0622\u0646\u060C \u0644\u0630\u0644\u0643 \u0644\u0646 \u0646\u062D\u0633\u0628\u0647\u0627. \u062D\u0631\u0651\u0643 \u0627\u0644\u0647\u0627\u062A\u0641 \u0639\u0644\u0649 \u0634\u0643\u0644 \u0668 \u0641\u064A \u0627\u0644\u0647\u0648\u0627\u0621 \u0639\u062F\u0629 \u0645\u0631\u0627\u062A\u060C \u0648\u0627\u0628\u062A\u0639\u062F \u0639\u0646 \u0627\u0644\u0645\u0639\u0627\u062F\u0646 \u0648\u0627\u0644\u0623\u062C\u0647\u0632\u0629." }) : /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("p", { className: "qg-qibla-status", children: [
-          "\u0627\u0644\u0628\u0648\u0635\u0644\u0629 \u062A\u0639\u0645\u0644. \u0644\u0641 \u0628\u0627\u0644\u0647\u0627\u062A\u0641 \u062D\u062A\u0649 \u062A\u0635\u064A\u0631 \u0627\u0644\u0625\u0628\u0631\u0629 \u062A\u062C\u0627\u0647 \u0627\u0644\u0639\u0644\u0627\u0645\u0629.",
-          soundOn ? " \u0648\u0633\u062A\u0633\u0645\u0639 \u0631\u0646\u0651\u0629 \u0642\u0635\u064A\u0631\u0629 \u0639\u0646\u062F \u0627\u0644\u0636\u0628\u0637 \u0639\u0644\u064A\u0647\u0627." : "",
-          accuracy !== null ? ` \u062F\u0642\u0629 \u0627\u0644\u0628\u0648\u0635\u0644\u0629 ${arNum(Math.round(accuracy))}\xB0` : ""
-        ] }),
+        ] }) }) : unreliable || rough ? /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("p", { className: "qg-qibla-status", children: "\u0642\u0631\u0627\u0621\u0629 \u0627\u0644\u0628\u0648\u0635\u0644\u0629 \u063A\u064A\u0631 \u062F\u0642\u064A\u0642\u0629 \u0627\u0644\u0622\u0646\u060C \u0644\u0630\u0644\u0643 \u0644\u0646 \u0646\u062D\u0633\u0628\u0647\u0627. \u062D\u0631\u0651\u0643 \u0627\u0644\u0647\u0627\u062A\u0641 \u0639\u0644\u0649 \u0634\u0643\u0644 \u0668 \u0641\u064A \u0627\u0644\u0647\u0648\u0627\u0621 \u0639\u062F\u0629 \u0645\u0631\u0627\u062A\u060C \u0648\u0627\u0628\u062A\u0639\u062F \u0639\u0646 \u0627\u0644\u0645\u0639\u0627\u062F\u0646 \u0648\u0627\u0644\u0623\u062C\u0647\u0632\u0629." }) : null,
         debugOpen ? /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("div", { className: "qg-qibla-status", dir: "ltr", style: { textAlign: "left", fontFamily: "monospace" }, children: [
           /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("div", { children: [
             "events: ",
