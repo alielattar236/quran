@@ -13417,7 +13417,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
   // src/Qibla.tsx
   var import_jsx_runtime27 = __toESM(require_jsx_runtime());
   var ALIGN_DEG = 5;
-  var ASSET_VERSION = "101";
+  var ASSET_VERSION = "102";
   var ALIGN_HOLD_MS = 700;
   var REARM_DEG = 14;
   var SMOOTH = 0.18;
@@ -14751,6 +14751,71 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
 
   // src/qisas-audio.ts
   var STORY_AUDIO = {
+    adam: [
+      { file: "qisas-audio/adam/adam-01.mp3", seconds: 189 },
+      { file: "qisas-audio/adam/adam-02.mp3", seconds: 189 },
+      { file: "qisas-audio/adam/adam-03.mp3", seconds: 158 },
+      { file: "qisas-audio/adam/adam-04.mp3", seconds: 164 },
+      { file: "qisas-audio/adam/adam-05.mp3", seconds: 166 },
+      { file: "qisas-audio/adam/adam-06.mp3", seconds: 162 },
+      { file: "qisas-audio/adam/adam-07.mp3", seconds: 167 },
+      { file: "qisas-audio/adam/adam-08.mp3", seconds: 155 },
+      { file: "qisas-audio/adam/adam-09.mp3", seconds: 169 },
+      { file: "qisas-audio/adam/adam-10.mp3", seconds: 171 },
+      { file: "qisas-audio/adam/adam-11.mp3", seconds: 156 },
+      { file: "qisas-audio/adam/adam-12.mp3", seconds: 174 },
+      { file: "qisas-audio/adam/adam-13.mp3", seconds: 172 },
+      { file: "qisas-audio/adam/adam-14.mp3", seconds: 163 },
+      { file: "qisas-audio/adam/adam-15.mp3", seconds: 158 },
+      { file: "qisas-audio/adam/adam-16.mp3", seconds: 160 },
+      { file: "qisas-audio/adam/adam-17.mp3", seconds: 169 },
+      { file: "qisas-audio/adam/adam-18.mp3", seconds: 143 },
+      { file: "qisas-audio/adam/adam-19.mp3", seconds: 169 },
+      { file: "qisas-audio/adam/adam-20.mp3", seconds: 147 }
+    ],
+    ayyub: [
+      { file: "qisas-audio/ayyub/ayyub-01.mp3", seconds: 158 },
+      { file: "qisas-audio/ayyub/ayyub-02.mp3", seconds: 174 },
+      { file: "qisas-audio/ayyub/ayyub-03.mp3", seconds: 147 },
+      { file: "qisas-audio/ayyub/ayyub-04.mp3", seconds: 140 },
+      { file: "qisas-audio/ayyub/ayyub-05.mp3", seconds: 152 },
+      { file: "qisas-audio/ayyub/ayyub-06.mp3", seconds: 164 },
+      { file: "qisas-audio/ayyub/ayyub-07.mp3", seconds: 151 },
+      { file: "qisas-audio/ayyub/ayyub-08.mp3", seconds: 140 },
+      { file: "qisas-audio/ayyub/ayyub-09.mp3", seconds: 147 },
+      { file: "qisas-audio/ayyub/ayyub-10.mp3", seconds: 135 },
+      { file: "qisas-audio/ayyub/ayyub-11.mp3", seconds: 141 },
+      { file: "qisas-audio/ayyub/ayyub-12.mp3", seconds: 140 },
+      { file: "qisas-audio/ayyub/ayyub-13.mp3", seconds: 174 },
+      { file: "qisas-audio/ayyub/ayyub-14.mp3", seconds: 152 },
+      { file: "qisas-audio/ayyub/ayyub-15.mp3", seconds: 159 }
+    ],
+    dawud: [
+      { file: "qisas-audio/dawud/dawud-01.mp3", seconds: 180 },
+      { file: "qisas-audio/dawud/dawud-02.mp3", seconds: 189 },
+      { file: "qisas-audio/dawud/dawud-03.mp3", seconds: 197 },
+      { file: "qisas-audio/dawud/dawud-04.mp3", seconds: 172 },
+      { file: "qisas-audio/dawud/dawud-05.mp3", seconds: 173 },
+      { file: "qisas-audio/dawud/dawud-06.mp3", seconds: 154 },
+      { file: "qisas-audio/dawud/dawud-07.mp3", seconds: 174 },
+      { file: "qisas-audio/dawud/dawud-08.mp3", seconds: 163 },
+      { file: "qisas-audio/dawud/dawud-09.mp3", seconds: 160 },
+      { file: "qisas-audio/dawud/dawud-10.mp3", seconds: 161 },
+      { file: "qisas-audio/dawud/dawud-11.mp3", seconds: 159 },
+      { file: "qisas-audio/dawud/dawud-12.mp3", seconds: 165 },
+      { file: "qisas-audio/dawud/dawud-13.mp3", seconds: 157 },
+      { file: "qisas-audio/dawud/dawud-14.mp3", seconds: 157 },
+      { file: "qisas-audio/dawud/dawud-15.mp3", seconds: 158 },
+      { file: "qisas-audio/dawud/dawud-16.mp3", seconds: 181 },
+      { file: "qisas-audio/dawud/dawud-17.mp3", seconds: 151 },
+      { file: "qisas-audio/dawud/dawud-18.mp3", seconds: 157 },
+      { file: "qisas-audio/dawud/dawud-19.mp3", seconds: 154 },
+      { file: "qisas-audio/dawud/dawud-20.mp3", seconds: 147 },
+      { file: "qisas-audio/dawud/dawud-21.mp3", seconds: 162 },
+      { file: "qisas-audio/dawud/dawud-22.mp3", seconds: 138 },
+      { file: "qisas-audio/dawud/dawud-23.mp3", seconds: 152 },
+      { file: "qisas-audio/dawud/dawud-24.mp3", seconds: 147 }
+    ],
     yunus: [
       { file: "qisas-audio/yunus/yunus-01.mp3", seconds: 123 },
       { file: "qisas-audio/yunus/yunus-02.mp3", seconds: 270 },
@@ -14802,7 +14867,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     }, [needed]);
     return text;
   }
-  var STORIES_VERSION = "101";
+  var STORIES_VERSION = "102";
   var storiesCache = null;
   var storiesPromise = null;
   function loadStories() {
