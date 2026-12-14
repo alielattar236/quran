@@ -17986,7 +17986,8 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     return "\u0637\u0627\u0628 \u0644\u064A\u0644\u0643\u060C \u0648\u0642\u0631\u0627\u0621\u0629\u064C \u0647\u0627\u062F\u0626\u0629 \u062A\u064F\u0637\u0645\u0626\u0646 \u0627\u0644\u0642\u0644\u0628.";
   }
   var WELCOME_CLIP = "welcome-ar-v4.mp3";
-  var welcomePlayedThisLaunch = false;
+  var welcomeState = "idle";
+  var welcomeRetryUsed = false;
   var WELCOME_CLIP_READY = true;
   function Greeting() {
     const player = usePlayer();
@@ -18045,8 +18046,12 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     const play = (0, import_react38.useCallback)(
       (force = false) => {
         if (!on2 || playingRef.current) return;
-        if (welcomePlayedThisLaunch) return;
-        if (!force && playedRef.current) return;
+        if (welcomeState === "done") return;
+        if (welcomeState === "attempted") {
+          if (!force || welcomeRetryUsed) return;
+          welcomeRetryUsed = true;
+        }
+        welcomeState = "attempted";
         const now = Date.now();
         if (force && now - startedRef.current < 600) return;
         startedRef.current = now;
@@ -18060,7 +18065,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
         void playClip().then((result) => {
           if (result === "ok") {
             playedRef.current = true;
-            welcomePlayedThisLaunch = true;
+            welcomeState = "done";
             setMode("clip");
             return;
           }
@@ -18078,7 +18083,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       [on2, playClip, playDevice]
     );
     (0, import_react38.useEffect)(() => {
-      if (!on2 || autoRef.current || welcomePlayedThisLaunch) return;
+      if (!on2 || autoRef.current || welcomeState !== "idle") return;
       autoRef.current = true;
       const boot = async () => {
         if (WELCOME_CLIP_READY && typeof Audio !== "undefined") {
@@ -18094,7 +18099,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
           audio.muted = false;
           if (!audio.paused) {
             playedRef.current = true;
-            welcomePlayedThisLaunch = true;
+            welcomeState = "done";
             setMode("clip");
             return;
           }
