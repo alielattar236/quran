@@ -13417,7 +13417,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
   // src/Qibla.tsx
   var import_jsx_runtime27 = __toESM(require_jsx_runtime());
   var ALIGN_DEG = 5;
-  var ASSET_VERSION = "103";
+  var ASSET_VERSION = "104";
   var ALIGN_HOLD_MS = 700;
   var REARM_DEG = 14;
   var SMOOTH = 0.18;
@@ -14816,6 +14816,24 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       { file: "qisas-audio/dawud/dawud-23.mp3", seconds: 152 },
       { file: "qisas-audio/dawud/dawud-24.mp3", seconds: 147 }
     ],
+    hud: [
+      { file: "qisas-audio/hud/hud-01.mp3", seconds: 218 },
+      { file: "qisas-audio/hud/hud-02.mp3", seconds: 188 },
+      { file: "qisas-audio/hud/hud-03.mp3", seconds: 195 },
+      { file: "qisas-audio/hud/hud-04.mp3", seconds: 192 },
+      { file: "qisas-audio/hud/hud-05.mp3", seconds: 187 },
+      { file: "qisas-audio/hud/hud-06.mp3", seconds: 180 },
+      { file: "qisas-audio/hud/hud-07.mp3", seconds: 172 },
+      { file: "qisas-audio/hud/hud-08.mp3", seconds: 176 },
+      { file: "qisas-audio/hud/hud-09.mp3", seconds: 178 },
+      { file: "qisas-audio/hud/hud-10.mp3", seconds: 175 },
+      { file: "qisas-audio/hud/hud-11.mp3", seconds: 176 },
+      { file: "qisas-audio/hud/hud-12.mp3", seconds: 187 },
+      { file: "qisas-audio/hud/hud-13.mp3", seconds: 168 },
+      { file: "qisas-audio/hud/hud-14.mp3", seconds: 146 },
+      { file: "qisas-audio/hud/hud-15.mp3", seconds: 177 },
+      { file: "qisas-audio/hud/hud-16.mp3", seconds: 174 }
+    ],
     yunus: [
       { file: "qisas-audio/yunus/yunus-01.mp3", seconds: 123 },
       { file: "qisas-audio/yunus/yunus-02.mp3", seconds: 270 },
@@ -14867,7 +14885,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     }, [needed]);
     return text;
   }
-  var STORIES_VERSION = "103";
+  var STORIES_VERSION = "104";
   var storiesCache = null;
   var storiesPromise = null;
   function loadStories() {
@@ -15112,6 +15130,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     const lastSaved = (0, import_react35.useRef)(0);
     const pendingSeek = (0, import_react35.useRef)(null);
     const audioMode = (0, import_react35.useRef)("one");
+    const audioAtRef = (0, import_react35.useRef)(null);
     const [audioAt, setAudioAt] = (0, import_react35.useState)(null);
     const [audioOn, setAudioOn] = (0, import_react35.useState)(false);
     const [audioFailed, setAudioFailed] = (0, import_react35.useState)(false);
@@ -15129,8 +15148,9 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     };
     const remember = () => {
       const el2 = audioRef.current;
-      if (!el2 || audioAt === null || !Number.isFinite(el2.currentTime) || el2.currentTime <= 0) return;
-      const value = { scene: audioAt, word: activeWord.current, seconds: el2.currentTime };
+      const at3 = audioAtRef.current;
+      if (!el2 || at3 === null || !Number.isFinite(el2.currentTime) || el2.currentTime <= 0) return;
+      const value = { scene: at3, word: activeWord.current, seconds: el2.currentTime };
       writePosition(story.id, value);
       setResume(value);
     };
@@ -15142,8 +15162,9 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
         el2.removeAttribute("src");
         el2.load();
       }
-      if (audioAt !== null) markWord(audioAt, -1);
+      if (audioAtRef.current !== null) markWord(audioAtRef.current, -1);
       activeWord.current = -1;
+      audioAtRef.current = null;
       setAudioOn(false);
       setAudioAt(null);
       setAudioFailed(false);
@@ -15158,6 +15179,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       if (!el2 || !track) return;
       audioMode.current = how;
       setAudioFailed(false);
+      audioAtRef.current = at3;
       setAudioAt(at3);
       setAudioOn(true);
       activeWord.current = -1;
@@ -15169,42 +15191,45 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       });
     };
     const toggleAudio = (at3, how) => {
-      if (audioOn && audioAt === at3) {
+      if (audioOn && audioAtRef.current === at3) {
         stopAudio(true);
         return;
       }
-      if (audioAt !== null) markWord(audioAt, -1);
+      if (audioAtRef.current !== null) markWord(audioAtRef.current, -1);
       startAudio(at3, how);
     };
     const audioEnded = () => {
-      if (audioAt === null) return;
-      markWord(audioAt, -1);
-      if (audioMode.current === "all" && audioAt + 1 < tracks.length) {
-        startAudio(audioAt + 1, "all");
+      const at3 = audioAtRef.current;
+      if (at3 === null) return;
+      markWord(at3, -1);
+      if (audioMode.current === "all" && at3 + 1 < tracks.length) {
+        startAudio(at3 + 1, "all");
         return;
       }
-      if (audioAt + 1 >= tracks.length) {
+      if (at3 + 1 >= tracks.length) {
         clearPosition(story.id);
         setResume(null);
       }
       activeWord.current = -1;
+      audioAtRef.current = null;
       setAudioOn(false);
       setAudioAt(null);
     };
     const audioTicking = () => {
       const el2 = audioRef.current;
-      if (!el2 || audioAt === null) return;
-      const entry = timingAt(audioAt);
+      const at3 = audioAtRef.current;
+      if (!el2 || at3 === null) return;
+      const entry = timingAt(at3);
       if (entry && entry.words.length) {
         const word = wordIndexAt(entry.words, el2.currentTime * 1e3);
         if (word !== activeWord.current) {
           activeWord.current = word;
-          markWord(audioAt, word);
+          markWord(at3, word);
         }
       }
       if (el2.currentTime - lastSaved.current > 5) {
         lastSaved.current = el2.currentTime;
-        writePosition(story.id, { scene: audioAt, word: activeWord.current, seconds: el2.currentTime });
+        writePosition(story.id, { scene: at3, word: activeWord.current, seconds: el2.currentTime });
       }
     };
     const audioLoaded = () => {
