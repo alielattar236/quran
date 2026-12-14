@@ -14174,7 +14174,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
   var BGS = [
     { id: "navy", label: "\u0643\u062D\u0644\u064A", note: "\u0627\u0644\u0623\u0632\u0631\u0642 \u0627\u0644\u062F\u0627\u0643\u0646 \u0645\u0646 \u0635\u0648\u0631\u062A\u0643", hex: "#0d1730", dark: true },
     { id: "black", label: "\u0623\u0633\u0648\u062F", note: "\u0642\u0631\u064A\u0628 \u0645\u0646 \u0627\u0644\u0623\u0633\u0648\u062F", hex: "#080a10", dark: true },
-    { id: "wine", label: "\u0646\u0628\u064A\u062A\u064A", note: "\u0639\u0646\u0651\u0627\u0628\u064A \u063A\u0627\u0645\u0642", hex: "#3b1220", dark: true },
+    { id: "wine", label: "\u0646\u0628\u064A\u062A\u064A", note: "\u0639\u0646\u0651\u0627\u0628\u064A \u063A\u0627\u0645\u0642", hex: "#40101f", dark: true },
     { id: "light", label: "\u0641\u0627\u062A\u062D", note: "\u0623\u0628\u064A\u0636 \u0645\u0631\u064A\u062D \u0644\u0644\u0646\u0647\u0627\u0631", hex: "#fdfdfe", dark: false },
     { id: "emerald", label: "\u0632\u0645\u0631\u062F\u064A", note: "\u0623\u062E\u0636\u0631 \u063A\u0627\u0645\u0642 \u0647\u0627\u062F\u0626", hex: "#0b2a22", dark: true },
     { id: "teal", label: "\u0623\u0632\u0631\u0642 \u0645\u062E\u0636\u0631", note: "\u0623\u0632\u0631\u0642 \u0645\u062E\u0636\u0631\u0651 \u062F\u0627\u0643\u0646", hex: "#062026", dark: true }
@@ -15729,14 +15729,14 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
   function App() {
     const [reciterId, , reciterSaved] = useDeviceState("qg.reciter.v1", DEFAULT_RECITER);
     const [autoplay, setAutoplay, autoplaySaved] = useDeviceState("qg.autoplay.v1", true);
-    const [bg, setBg, bgSaved] = useDeviceState("qg.bg.v1", "navy");
-    const [accentId, setAccentId, accentSaved] = useDeviceState("qg.accent.v1", "blue");
+    const [bg, setBg, bgSaved] = useDeviceState("qg.bg.v2", "wine");
+    const [accentId, setAccentId, accentSaved] = useDeviceState("qg.accent.v2", "gold");
     const { pathname } = useLocation();
     const [mounted, setMounted] = (0, import_react36.useState)(false);
     (0, import_react36.useEffect)(() => {
       setMounted(true);
     }, []);
-    const activeBg = bgSaved.ready && isBg(bg) ? bg : "navy";
+    const activeBg = bgSaved.ready && isBg(bg) ? bg : "wine";
     const activeAccent = accentSaved.ready && isAccent(accentId) ? accentId : "blue";
     const bgInfo = BGS.find((item) => item.id === activeBg) ?? BGS[0];
     const accentInfo = ACCENTS.find((item) => item.id === activeAccent) ?? ACCENTS[0];
