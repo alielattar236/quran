@@ -16765,21 +16765,21 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
         }
         void ayahPlaybackUrl(folder, item.s, item.a).then((src) => {
           audio.src = src;
-        });
-        audio.onended = () => {
-          if (index + 1 >= ayahs.length) finish();
-          else {
-            setAtIndex(index + 1);
-            playFrom(index + 1);
-          }
-        };
-        audio.onerror = () => {
-          setAudioError(true);
-          setPlaying(false);
-        };
-        audio.play().catch(() => {
-          setAudioError(true);
-          setPlaying(false);
+          audio.onended = () => {
+            if (index + 1 >= ayahs.length) finish();
+            else {
+              setAtIndex(index + 1);
+              playFrom(index + 1);
+            }
+          };
+          audio.onerror = () => {
+            setAudioError(true);
+            setPlaying(false);
+          };
+          audio.play().catch(() => {
+            setAudioError(true);
+            setPlaying(false);
+          });
         });
       },
       [ayahs, finish, folder]
