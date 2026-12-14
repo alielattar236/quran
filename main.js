@@ -13753,8 +13753,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
                 /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("rect", { x: "146.5", y: "25.5", width: "7", height: "7", rx: "1", className: "qg-qibla-door" })
               ] }) : null
             ] }),
-            /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("path", { d: "M150 12 L157 26 L143 26 Z", className: "qg-dial-index" }),
-            /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("circle", { cx: "150", cy: "150", r: "6.5", className: "qg-dial-hub" })
+            /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("path", { d: "M150 12 L157 26 L143 26 Z", className: "qg-dial-index" })
           ] }),
           /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("div", { className: "qg-dial-readout", children: [
             /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(
@@ -15132,7 +15131,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     }, [needed]);
     return text;
   }
-  var STORIES_VERSION = "83";
+  var STORIES_VERSION = "84";
   var storiesCache = null;
   var storiesPromise = null;
   function loadStories() {
