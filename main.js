@@ -13418,6 +13418,18 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     const [compass, setCompass] = (0, import_react32.useState)("off");
     const eventSeenRef = (0, import_react32.useRef)(false);
     const silenceRef = (0, import_react32.useRef)(null);
+    const absoluteAtRef = (0, import_react32.useRef)(0);
+    const sampleCountRef = (0, import_react32.useRef)(0);
+    const debugOpenRef = (0, import_react32.useRef)(false);
+    const debugRef = (0, import_react32.useRef)({
+      events: 0,
+      kind: "\u2014",
+      alpha: null,
+      absolute: false,
+      webkit: null
+    });
+    const [debugOpen, setDebugOpen] = (0, import_react32.useState)(false);
+    const [dbg, setDbg] = (0, import_react32.useState)(debugRef.current);
     const [soundOn, setSoundOn] = useDeviceState("qg.qibla.sound.v1", true);
     const [calib, setCalib] = useDeviceState("qg.qibla.cal.v1", 0);
     const handlerRef = (0, import_react32.useRef)(null);
@@ -13525,15 +13537,30 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       }
       const handler = (event) => {
         const detail = event;
-        const usable = typeof detail.webkitCompassHeading === "number" && Number.isFinite(detail.webkitCompassHeading) || typeof detail.alpha === "number" && Number.isFinite(detail.alpha);
-        if (usable) {
-          eventSeenRef.current = true;
-          if (silenceRef.current !== null) {
-            window.clearTimeout(silenceRef.current);
-            silenceRef.current = null;
-          }
+        const iosHeading = typeof detail.webkitCompassHeading === "number" && Number.isFinite(detail.webkitCompassHeading);
+        const hasAlpha = typeof detail.alpha === "number" && Number.isFinite(detail.alpha);
+        const isAbsolute = iosHeading || detail.absolute === true;
+        sampleCountRef.current += 1;
+        debugRef.current = {
+          events: sampleCountRef.current,
+          kind: iosHeading ? "webkit" : isAbsolute ? "absolute" : hasAlpha ? "relative" : "empty",
+          alpha: hasAlpha ? Math.round(detail.alpha * 10) / 10 : null,
+          absolute: detail.absolute === true,
+          webkit: iosHeading ? Math.round(detail.webkitCompassHeading) : null
+        };
+        if (debugOpenRef.current) setDbg({ ...debugRef.current });
+        if (isAbsolute) {
+          absoluteAtRef.current = performance.now();
+        } else if (hasAlpha && performance.now() - absoluteAtRef.current < 2500) {
+          return;
         }
-        if (typeof detail.webkitCompassHeading === "number" && Number.isFinite(detail.webkitCompassHeading)) {
+        if (!iosHeading && !hasAlpha) return;
+        eventSeenRef.current = true;
+        if (silenceRef.current !== null) {
+          window.clearTimeout(silenceRef.current);
+          silenceRef.current = null;
+        }
+        if (iosHeading) {
           absorb(
             wrap(detail.webkitCompassHeading),
             true,
@@ -13541,17 +13568,16 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
           );
           return;
         }
-        if (typeof detail.alpha === "number" && Number.isFinite(detail.alpha)) {
-          absorb(wrap(360 - detail.alpha), detail.absolute === true, null);
-        }
+        absorb(wrap(360 - detail.alpha), isAbsolute, null);
       };
       handlerRef.current = handler;
       window.addEventListener("deviceorientationabsolute", handler, true);
       window.addEventListener("deviceorientation", handler, true);
       setCompass("on");
+      absoluteAtRef.current = 0;
       silenceRef.current = window.setTimeout(() => {
         if (!eventSeenRef.current) setCompass("silent");
-      }, 2600);
+      }, 1200);
     };
     (0, import_react32.useEffect)(() => {
       return () => {
@@ -13699,10 +13725,25 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
         ] }),
         /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("div", { className: "qg-qibla-read", children: [
           /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("div", { className: "qg-qibla-fig", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("span", { className: "qg-qibla-num", children: [
-              arNum(Math.round(bearing ?? 0)),
-              "\xB0"
-            ] }),
+            /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)(
+              "span",
+              {
+                className: "qg-qibla-num",
+                role: "button",
+                tabIndex: 0,
+                "aria-label": "\u0642\u0631\u0627\u0621\u0629 \u0627\u0644\u062D\u0633\u0651\u0627\u0633",
+                onClick: () => {
+                  const next = !debugOpenRef.current;
+                  debugOpenRef.current = next;
+                  setDebugOpen(next);
+                  if (next) setDbg({ ...debugRef.current });
+                },
+                children: [
+                  arNum(Math.round(bearing ?? 0)),
+                  "\xB0"
+                ]
+              }
+            ),
             /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("span", { className: "qg-qibla-cap", children: "\u0645\u0646 \u0627\u0644\u0634\u0645\u0627\u0644" })
           ] }),
           /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("div", { className: "qg-qibla-fig", children: [
@@ -13722,6 +13763,40 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
           soundOn ? " \u0648\u0633\u062A\u0633\u0645\u0639 \u0631\u0646\u0651\u0629 \u0642\u0635\u064A\u0631\u0629 \u0639\u0646\u062F \u0627\u0644\u0636\u0628\u0637 \u0639\u0644\u064A\u0647\u0627." : "",
           accuracy !== null ? ` \u062F\u0642\u0629 \u0627\u0644\u0628\u0648\u0635\u0644\u0629 ${arNum(Math.round(accuracy))}\xB0` : ""
         ] }),
+        debugOpen ? /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("div", { className: "qg-qibla-status", dir: "ltr", style: { textAlign: "left", fontFamily: "monospace" }, children: [
+          /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("div", { children: [
+            "events: ",
+            dbg.events,
+            " \xB7 kind: ",
+            dbg.kind
+          ] }),
+          /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("div", { children: [
+            "alpha: ",
+            dbg.alpha === null ? "null" : dbg.alpha
+          ] }),
+          /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("div", { children: [
+            "absolute: ",
+            dbg.absolute ? "true" : "false"
+          ] }),
+          /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("div", { children: [
+            "webkitHeading: ",
+            dbg.webkit === null ? "null" : dbg.webkit
+          ] }),
+          /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("div", { children: [
+            "heading: ",
+            heading === null ? "null" : Math.round(heading)
+          ] }),
+          /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("div", { children: [
+            "raw: ",
+            rawHeading === null ? "null" : Math.round(rawHeading),
+            " \xB7 source: ",
+            source ?? "null"
+          ] }),
+          /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("div", { children: [
+            "compass: ",
+            compass
+          ] })
+        ] }) : null,
         heading !== null ? /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("div", { className: "qg-qibla-calib", children: [
           /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("div", { className: "qg-qibla-calib-copy", children: [
             /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("p", { className: "qg-qibla-calib-title", children: "\u0625\u0646 \u0643\u0627\u0646\u062A \u0627\u0644\u0625\u0628\u0631\u0629 \u0645\u0627\u0626\u0644\u0629" }),
