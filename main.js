@@ -13518,7 +13518,11 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
           return;
         }
       }
-      if (handlerRef.current) return;
+      if (handlerRef.current) {
+        window.removeEventListener("deviceorientationabsolute", handlerRef.current, true);
+        window.removeEventListener("deviceorientation", handlerRef.current, true);
+        handlerRef.current = null;
+      }
       const handler = (event) => {
         const detail = event;
         const usable = typeof detail.webkitCompassHeading === "number" && Number.isFinite(detail.webkitCompassHeading) || typeof detail.alpha === "number" && Number.isFinite(detail.alpha);
@@ -13553,6 +13557,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       return () => {
         if (silenceRef.current !== null) window.clearTimeout(silenceRef.current);
         const handler = handlerRef.current;
+        handlerRef.current = null;
         if (!handler) return;
         window.removeEventListener("deviceorientationabsolute", handler, true);
         window.removeEventListener("deviceorientation", handler, true);
