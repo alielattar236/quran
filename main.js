@@ -13445,6 +13445,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     const degRef = (0, import_react32.useRef)(null);
     const tickRef = (0, import_react32.useRef)(null);
     const lastTickRef = (0, import_react32.useRef)(0);
+    const lastHeardRef = (0, import_react32.useRef)(null);
     const dirRef = (0, import_react32.useRef)(null);
     (0, import_react32.useEffect)(() => {
       calibRef.current = calib;
@@ -13467,7 +13468,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
         }
         const deg3 = degRef.current;
         const shown = shownRef.current;
-        if (deg3) deg3.textContent = shown === null ? "\u2014" : `${arNum(Math.round(shown))}\xB0`;
+        if (deg3) deg3.textContent = shown === null ? "\u2014" : `${Math.round(shown)}\xB0`;
         if (dirRef.current) dirRef.current.textContent = shown === null ? "" : dirName(shown);
         frame = requestAnimationFrame(step);
       };
@@ -13534,7 +13535,9 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
         state.cos = state.cos * (1 - weight) + cos * weight;
       }
       const smoothed = wrap(Math.atan2(state.sin, state.cos) * 180 / Math.PI);
-      if (Math.abs((smoothed - (rawHeading ?? smoothed) + 540) % 360 - 180) >= 1) playTick();
+      const heard = lastHeardRef.current;
+      lastHeardRef.current = smoothed;
+      if (heard !== null && Math.abs((smoothed - heard + 540) % 360 - 180) >= 1) playTick();
       setRawHeading(smoothed);
       setAccuracy(acc);
       headingRef.current = { value: wrap(smoothed - calibRef.current), at: performance.now() };
@@ -13747,14 +13750,17 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
                   setDebugOpen(next);
                   if (next) setDbg({ ...debugRef.current });
                 },
-                children: heading === null ? "\u2014" : `${arNum(Math.round(heading))}\xB0`
+                children: heading === null ? "\u2014" : `${Math.round(heading)}\xB0`
               }
             ),
             /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("span", { className: "qg-dial-dir", ref: dirRef, children: heading === null ? "" : dirName(heading) }),
             /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("span", { className: "qg-dial-qibla-cap", children: [
-              "\u0627\u0644\u0642\u0628\u0644\u0629 ",
-              arNum(Math.round(bearing ?? 0)),
-              "\xB0"
+              "\u0627\u0644\u0642\u0628\u0644\u0629",
+              " ",
+              /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("span", { dir: "ltr", style: { unicodeBidi: "isolate" }, children: [
+                Math.round(bearing ?? 0),
+                "\xB0"
+              ] })
             ] })
           ] })
         ] }),
@@ -13782,11 +13788,12 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
         ] }),
         heading === null ? /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("div", { className: "qg-qibla-card", children: /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("p", { className: "qg-qibla-lead", children: [
           compass === "unsupported" ? "\u0627\u0644\u0645\u062A\u0635\u0641\u062D \u062F\u0647 \u0645\u0634 \u0628\u064A\u062F\u0639\u0645 \u0628\u0648\u0635\u0644\u0629 \u0627\u0644\u062C\u0647\u0627\u0632. \u0627\u0644\u0642\u0628\u0644\u0629 \u0639\u0644\u0649 " : compass === "denied" ? "\u0644\u0627\u0632\u0645 \u062A\u0633\u0645\u062D \u0628\u0627\u0644\u0648\u0635\u0648\u0644 \u0644\u062D\u0633\u0651\u0627\u0633 \u0627\u0644\u062D\u0631\u0643\u0629 \u0645\u0646 \u0625\u0639\u062F\u0627\u062F\u0627\u062A \u0627\u0644\u0645\u062A\u0635\u0641\u062D\u060C \u0648\u0628\u0639\u062F\u0647\u0627 \u0627\u0636\u063A\u0637 \xAB\u0634\u063A\u0651\u0644 \u0627\u0644\u0628\u0648\u0635\u0644\u0629\xBB \u062A\u0627\u0646\u064A. \u0627\u0644\u0642\u0628\u0644\u0629 \u0639\u0644\u0649 " : compass === "silent" ? "\u0645\u0634 \u0644\u0627\u0642\u064A \u062D\u0633\u0651\u0627\u0633 \u0627\u0644\u062D\u0631\u0643\u0629 \u0641\u064A \u0627\u0644\u0645\u0648\u0628\u0627\u064A\u0644\u060C \u0641\u0645\u0634 \u0647\u0642\u062F\u0631 \u0623\u062D\u0631\u0651\u0643 \u0627\u0644\u0625\u0628\u0631\u0629. \u0627\u0644\u0642\u0628\u0644\u0629 \u0639\u0644\u0649 " : steady ? "\u0627\u0644\u0628\u0648\u0635\u0644\u0629 \u063A\u064A\u0631 \u0645\u0639\u0627\u064A\u0631\u0629: \u0627\u0644\u062C\u0647\u0627\u0632 \u064A\u0631\u0633\u0644 \u0627\u062A\u062C\u0627\u0647\u064B\u0627 \u0646\u0633\u0628\u064A\u064B\u0627 \u064A\u062A\u062D\u0631\u0643 \u0645\u0646 \u062A\u0644\u0642\u0627\u0621 \u0646\u0641\u0633\u0647. \u0627\u0644\u0642\u0628\u0644\u0629 \u0639\u0644\u0649 " : "\u0627\u0644\u062C\u0647\u0627\u0632 \u0644\u0627 \u064A\u0631\u0633\u0644 \u0642\u0631\u0627\u0621\u0629 \u0628\u0648\u0635\u0644\u0629 \u062D\u0642\u064A\u0642\u064A\u0629\u060C \u0644\u0630\u0644\u0643 \u0644\u0627 \u0646\u0639\u0631\u0636 \u0625\u0628\u0631\u0629 \u0645\u062A\u062D\u0631\u0643\u0629. \u0648\u062C\u0651\u0647 \u0623\u0639\u0644\u0649 \u0627\u0644\u0647\u0627\u062A\u0641 \u0646\u062D\u0648 \u0627\u0644\u0634\u0645\u0627\u0644\u060C \u0648\u0627\u0644\u0642\u0628\u0644\u0629 \u0639\u0644\u0649 ",
-          /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("b", { children: [
-            arNum(Math.round(bearing ?? 0)),
+          /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("b", { dir: "ltr", style: { unicodeBidi: "isolate" }, children: [
+            Math.round(bearing ?? 0),
             "\xB0"
           ] }),
-          " \u0645\u0646 \u0627\u0644\u0634\u0645\u0627\u0644."
+          " ",
+          "\u0645\u0646 \u0627\u0644\u0634\u0645\u0627\u0644."
         ] }) }) : unreliable || rough ? /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("p", { className: "qg-qibla-status", children: "\u0642\u0631\u0627\u0621\u0629 \u0627\u0644\u0628\u0648\u0635\u0644\u0629 \u063A\u064A\u0631 \u062F\u0642\u064A\u0642\u0629 \u0627\u0644\u0622\u0646\u060C \u0644\u0630\u0644\u0643 \u0644\u0646 \u0646\u062D\u0633\u0628\u0647\u0627. \u062D\u0631\u0651\u0643 \u0627\u0644\u0647\u0627\u062A\u0641 \u0639\u0644\u0649 \u0634\u0643\u0644 \u0668 \u0641\u064A \u0627\u0644\u0647\u0648\u0627\u0621 \u0639\u062F\u0629 \u0645\u0631\u0627\u062A\u060C \u0648\u0627\u0628\u062A\u0639\u062F \u0639\u0646 \u0627\u0644\u0645\u0639\u0627\u062F\u0646 \u0648\u0627\u0644\u0623\u062C\u0647\u0632\u0629." }) : null,
         debugOpen ? /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("div", { className: "qg-qibla-status", dir: "ltr", style: { textAlign: "left", fontFamily: "monospace" }, children: [
           /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("div", { children: [
