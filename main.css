@@ -7659,12 +7659,13 @@ body {
 .qg-dial-degree {
   fill: var(--qg-ink2);
   font-family: "Cairo Arabic", sans-serif;
-  font-size: 9px;
-  opacity: 0.75;
+  font-size: 10.5px;
+  font-weight: 600;
+  opacity: 0.92;
 }
 .qg-dial-cardinal.is-north {
   fill: var(--qg-accent);
-  font-size: 15px;
+  font-size: 16px;
 }
 .qg-qibla-spoke {
   stroke: var(--qg-accent);
