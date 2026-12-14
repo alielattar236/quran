@@ -13417,7 +13417,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
   // src/Qibla.tsx
   var import_jsx_runtime27 = __toESM(require_jsx_runtime());
   var ALIGN_DEG = 5;
-  var ASSET_VERSION = "90";
+  var ASSET_VERSION = "91";
   var ALIGN_HOLD_MS = 700;
   var REARM_DEG = 14;
   var SMOOTH = 0.18;
@@ -15138,7 +15138,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     }, [needed]);
     return text;
   }
-  var STORIES_VERSION = "90";
+  var STORIES_VERSION = "91";
   var storiesCache = null;
   var storiesPromise = null;
   function loadStories() {
@@ -15242,7 +15242,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     if (!stories) return /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(QisasLoading, { failed, onRetry: retry });
     return /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(QisasStoryBody, { stories });
   }
-  var MISSING_FRAMES = /* @__PURE__ */ new Set(["un-13", "un-14"]);
+  var MISSING_FRAMES = /* @__PURE__ */ new Set(["un-13", "un-14", "a-17", "a-18", "a-19", "a-20"]);
   function SceneFrame({ scene, i, seed }) {
     const [broken, setBroken] = (0, import_react36.useState)(!scene.img || MISSING_FRAMES.has(scene.img));
     if (broken) return /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(SceneArt, { kind: scene.art, seed });
