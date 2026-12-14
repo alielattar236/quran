@@ -17057,7 +17057,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
               children: [
                 /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("span", { className: "qg-ibt-play", "aria-hidden": "true", children: loading === item.id ? "\u2026" : active && playing ? "\u275A\u275A" : "\u25B6" }),
                 /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("span", { className: "qg-ibt-title", children: item.title }),
-                /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("span", { className: "qg-ibt-time", children: clockTime(active && duration ? duration : item.seconds) })
+                /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("span", { className: "qg-ibt-time", dir: "ltr", children: clockTime(active && duration ? duration : item.seconds) })
               ]
             },
             item.id
