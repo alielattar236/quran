@@ -15910,7 +15910,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("path", { d: "M15.4 9.2a3.6 3.6 0 0 1 0 5.6", fill: "none", stroke: "currentColor", strokeWidth: "1.5", strokeLinecap: "round" })
   ] });
   var IconStar4 = () => /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("svg", { viewBox: "0 0 24 24", width: "15", height: "15", "aria-hidden": "true", children: /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("path", { d: "M12 3.4l1.9 5.7 5.7 1.9-5.7 1.9L12 18.6l-1.9-5.7L4.4 11l5.7-1.9z", fill: "none", stroke: "currentColor", strokeWidth: "1.1", strokeLinejoin: "round" }) });
-  var WELCOME_CLIP = "welcome-ar-v2.mp3";
+  var WELCOME_CLIP = "welcome-ar-v3.mp3";
   var WELCOME_CLIP_READY = true;
   function Greeting() {
     const [enabled, setEnabled, enabledSaved] = useDeviceState("qg.greet.v1", true);
