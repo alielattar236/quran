@@ -14429,12 +14429,44 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
   var isAccent = (value) => !!value && ACCENTS.some((item) => item.id === value);
   function Masthead({ accent }) {
     return /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)("header", { className: "qg-mast", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("span", { className: "qg-mast-name", children: "\u0627\u0644\u0642\u0631\u0622\u0646 \u0648\u0627\u0644\u0623\u0630\u0643\u0627\u0631" }),
+      /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)("div", { className: "qg-brand", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("img", { className: "qg-brand-mark qg-brand-gold", src: "wordmark-gold.png", alt: "\u0627\u062A\u0632\u0627\u0646", height: "26" }),
+        /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("img", { className: "qg-brand-mark qg-brand-wine", src: "wordmark-wine.png", alt: "\u0627\u062A\u0632\u0627\u0646", height: "26" }),
+        /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("span", { className: "qg-brand-sub", children: "\u0627\u0644\u0642\u0631\u0622\u0646 \u0648\u0627\u0644\u0623\u0630\u0643\u0627\u0631" })
+      ] }),
       /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)(Link, { className: "qg-mast-appearance", to: "/appearance", children: [
         /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("span", { className: "qg-mast-dot", style: { background: accent }, "aria-hidden": "true" }),
         "\u0627\u0644\u0645\u0638\u0647\u0631"
       ] })
     ] });
+  }
+  function Splash() {
+    const [gone, setGone] = (0, import_react36.useState)(false);
+    (0, import_react36.useEffect)(() => {
+      if (typeof window === "undefined") {
+        setGone(true);
+        return;
+      }
+      const standalone2 = window.matchMedia && window.matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
+      let seen = "";
+      try {
+        seen = sessionStorage.getItem("qg.splash") ?? "";
+      } catch {
+        seen = "1";
+      }
+      if (!standalone2 || seen === "1") {
+        setGone(true);
+        return;
+      }
+      try {
+        sessionStorage.setItem("qg.splash", "1");
+      } catch {
+      }
+      const timer = setTimeout(() => setGone(true), 560);
+      return () => clearTimeout(timer);
+    }, []);
+    if (gone) return null;
+    return /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("div", { className: "qg-splash", "aria-hidden": "true", children: /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("img", { src: "wordmark-gold.png", alt: "" }) });
   }
   var IconPlay = () => /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("svg", { viewBox: "0 0 24 24", width: "22", height: "22", "aria-hidden": "true", children: /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("path", { d: "M8 5.5v13l11-6.5z", fill: "currentColor" }) });
   var IconPause = () => /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)("svg", { viewBox: "0 0 24 24", width: "22", height: "22", "aria-hidden": "true", children: [
@@ -14941,6 +14973,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     }, []);
     if (installed) return null;
     return /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)("div", { className: "qg-install", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("img", { className: "qg-install-icon", src: "icon-192.png", alt: "", width: "38", height: "38" }),
       /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)("div", { className: "qg-install-copy", children: [
         /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("p", { className: "qg-install-title", children: "\u062B\u0628\u0651\u062A \u0627\u0644\u062A\u0637\u0628\u064A\u0642" }),
         /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("p", { className: "qg-install-sub", children: available ? "\u0623\u064A\u0642\u0648\u0646\u0629 \u0639\u0644\u0649 \u0627\u0644\u0634\u0627\u0634\u0629\u060C \u0648\u064A\u0641\u062A\u062D \u062F\u0648\u0646 \u0634\u0631\u064A\u0637 \u0627\u0644\u0639\u0646\u0648\u0627\u0646\u060C \u0648\u064A\u0639\u0645\u0644 \u062F\u0648\u0646 \u0625\u0646\u062A\u0631\u0646\u062A." : "\u0645\u0646 \u0642\u0627\u0626\u0645\u0629 \u0627\u0644\u0645\u062A\u0635\u0641\u062D \u22EE \u0627\u062E\u062A\u0631 \xAB\u062A\u062B\u0628\u064A\u062A \u0627\u0644\u062A\u0637\u0628\u064A\u0642\xBB\u060C \u062B\u0645 \u064A\u0641\u062A\u062D \u062F\u0648\u0646 \u0634\u0631\u064A\u0637 \u0627\u0644\u0639\u0646\u0648\u0627\u0646." })
@@ -15737,7 +15770,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       setMounted(true);
     }, []);
     const activeBg = bgSaved.ready && isBg(bg) ? bg : "wine";
-    const activeAccent = accentSaved.ready && isAccent(accentId) ? accentId : "blue";
+    const activeAccent = accentSaved.ready && isAccent(accentId) ? accentId : "gold";
     const bgInfo = BGS.find((item) => item.id === activeBg) ?? BGS[0];
     const accentInfo = ACCENTS.find((item) => item.id === activeAccent) ?? ACCENTS[0];
     const accent = accentVars(accentInfo.hex, bgInfo.hex, bgInfo.dark);
@@ -15755,6 +15788,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
           ["--qg-accent-glow"]: accent.glow
         },
         children: [
+          /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(Splash, {}),
           /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(Masthead, { accent: accent.accent }),
           /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(Tabs, {}),
           /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(
@@ -15876,7 +15910,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("path", { d: "M15.4 9.2a3.6 3.6 0 0 1 0 5.6", fill: "none", stroke: "currentColor", strokeWidth: "1.5", strokeLinecap: "round" })
   ] });
   var IconStar4 = () => /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("svg", { viewBox: "0 0 24 24", width: "15", height: "15", "aria-hidden": "true", children: /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("path", { d: "M12 3.4l1.9 5.7 5.7 1.9-5.7 1.9L12 18.6l-1.9-5.7L4.4 11l5.7-1.9z", fill: "none", stroke: "currentColor", strokeWidth: "1.1", strokeLinejoin: "round" }) });
-  var WELCOME_CLIP = "welcome-ar.mp3";
+  var WELCOME_CLIP = "welcome-ar-v2.mp3";
   var WELCOME_CLIP_READY = true;
   function Greeting() {
     const [enabled, setEnabled, enabledSaved] = useDeviceState("qg.greet.v1", true);

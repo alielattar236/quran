@@ -5382,6 +5382,62 @@ body {
   gap: 10px;
   padding: 4px 0 12px;
 }
+.qg-splash {
+  position: fixed;
+  inset: 0;
+  z-index: 300;
+  background: #40101f;
+  display: grid;
+  place-items: center;
+  animation: qg-splash-out 260ms ease 300ms forwards;
+}
+.qg-splash img {
+  width: 54%;
+  max-width: 300px;
+  height: auto;
+}
+@keyframes qg-splash-out {
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+.qg-brand {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+}
+.qg-brand-mark {
+  height: 26px;
+  width: auto;
+  display: block;
+}
+.qg-brand-wine {
+  display: none;
+}
+.qg-app[data-bg=light] .qg-brand-gold {
+  display: none;
+}
+.qg-app[data-bg=light] .qg-brand-wine {
+  display: block;
+}
+.qg-brand-sub {
+  font-family:
+    "Cairo Arabic",
+    system-ui,
+    sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--qg-ink2);
+  letter-spacing: 0;
+  white-space: nowrap;
+}
+.qg-install-icon {
+  border-radius: 10px;
+  flex: 0 0 auto;
+  margin-inline-start: 2px;
+}
 .qg-mast-name {
   font-size: 13px;
   font-weight: 700;
