@@ -5,7 +5,13 @@
   var __getOwnPropNames = Object.getOwnPropertyNames;
   var __getProtoOf = Object.getPrototypeOf;
   var __hasOwnProp = Object.prototype.hasOwnProperty;
-  var __commonJS = (cb, mod) => function __require() {
+  var __require = /* @__PURE__ */ ((x2) => typeof require !== "undefined" ? require : typeof Proxy !== "undefined" ? new Proxy(x2, {
+    get: (a, b) => (typeof require !== "undefined" ? require : a)[b]
+  }) : x2)(function(x2) {
+    if (typeof require !== "undefined") return require.apply(this, arguments);
+    throw Error('Dynamic require of "' + x2 + '" is not supported');
+  });
+  var __commonJS = (cb, mod) => function __require2() {
     return mod || (0, cb[__getOwnPropNames(cb)[0]])((mod = { exports: {} }).exports, mod), mod.exports;
   };
   var __copyProps = (to, from, except, desc) => {
@@ -12694,10 +12700,18 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     engineLoading = (async () => {
       try {
         const url = new URL("engine/engine.js", document.baseURI).href;
-        const mod = await import(
-          /* @vite-ignore */
-          url
-        );
+        let mod;
+        try {
+          mod = await import(
+            /* @vite-ignore */
+            url
+          );
+        } catch {
+          mod = await import(
+            /* @vite-ignore */
+            "./engine/engine.js"
+          );
+        }
         await mod.preload({
           assetBase: new URL("engine/", document.baseURI).href,
           onProgress: (progress) => onProgress?.(progress?.fraction ?? 0)
@@ -16434,8 +16448,10 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
         setNote(`\u062A\u0648\u0642\u0651\u0641 \u2014 \u0627\u0644\u0635\u0648\u0627\u0628 \xAB${passage[absolute]?.text ?? ""}\xBB`);
       }
     };
-    const startListening = async (from) => {
-      let asr = typeof navigator !== "undefined" && navigator.onLine ? getAsr() : null;
+    const engineTriedRef = (0, import_react38.useRef)(false);
+    const [engineActive, setEngineActive] = (0, import_react38.useState)(false);
+    const startListening = async (from, forceEngine = false) => {
+      let asr = forceEngine ? null : typeof navigator !== "undefined" && navigator.onLine ? getAsr() : null;
       if (!asr) {
         setNote("\u0628\u0646\u0634\u063A\u0651\u0644 \u0645\u062D\u0631\u0651\u0643 \u0627\u0644\u062A\u0633\u0645\u064A\u0639\u2026");
         const engine = await loadEngine((fraction) => {
@@ -16454,6 +16470,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
             fromAyah: lesson.a,
             toAyah: lesson.b
           });
+          setEngineActive(true);
         }
       }
       if (!asr) {
@@ -16461,6 +16478,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
         setNote("\u0627\u0644\u062A\u0633\u0645\u064A\u0639 \u0628\u0627\u0644\u0635\u0648\u062A \u063A\u064A\u0631 \u0645\u062A\u0627\u062D \u0627\u0644\u0622\u0646.");
         return;
       }
+      if (asr && !forceEngine) setEngineActive(false);
       asrRef.current = asr;
       buildAligner(from);
       setStates(passage.slice(from).map(() => "pending"));
@@ -16474,8 +16492,15 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
             onFinal: (stream) => feed(stream.words),
             onError: (code) => {
               setListening(false);
+              const canFallBack = !forceEngine && !engineTriedRef.current && (code === "not-allowed" || code === "service-not-allowed" || code === "network" || code === "audio-capture" || code === "language-not-supported");
+              if (canFallBack) {
+                engineTriedRef.current = true;
+                setNote("\u0628\u0646\u062C\u0631\u0651\u0628 \u0645\u062D\u0631\u0651\u0643 \u0627\u0644\u062A\u0633\u0645\u064A\u0639 \u0639\u0644\u0649 \u0627\u0644\u062C\u0647\u0627\u0632\u2026");
+                void startListening(from, true);
+                return;
+              }
               if (code === "not-allowed" || code === "service-not-allowed") setNote("\u0644\u0645 \u064A\u064F\u0633\u0645\u062D \u0628\u0627\u0633\u062A\u062E\u062F\u0627\u0645 \u0627\u0644\u0645\u064A\u0643\u0631\u0648\u0641\u0648\u0646.");
-              else if (code === "network") setNote("\u0627\u0644\u062A\u0639\u0631\u0651\u0641 \u0627\u0644\u0635\u0648\u062A\u064A \u064A\u062D\u062A\u0627\u062C \u0625\u0646\u062A\u0631\u0646\u062A.");
+              else if (code === "network") setNote("\u0627\u0644\u062A\u0639\u0631\u0651\u0641 \u0627\u0644\u0635\u0648\u062A\u064A \u064A\u062D\u062A\u0627\u062C \u0625\u0646\u062A\u0631\u0646\u062A\u060C \u0648\u0645\u062D\u0631\u0651\u0643 \u0627\u0644\u062C\u0647\u0627\u0632 \u0645\u0634 \u0645\u062A\u0627\u062D.");
               else if (code === "no-speech") setNote("\u0644\u0645 \u0623\u0633\u0645\u0639 \u0635\u0648\u062A\u064B\u0627. \u0623\u0639\u062F \u0627\u0644\u0645\u062D\u0627\u0648\u0644\u0629.");
               else setNote("\u062A\u0639\u0630\u0651\u0631 \u0627\u0644\u062A\u0639\u0631\u0651\u0641 \u0639\u0644\u0649 \u0627\u0644\u0635\u0648\u062A.");
             },
@@ -16541,7 +16566,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
         }) }),
         /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)("div", { className: `qg-hifz-live${listening ? " is-on" : ""}`, children: [
           /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("span", { className: "qg-hifz-dot" }),
-          /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("span", { children: listening ? "\u064A\u0633\u0645\u0639 \u0627\u0644\u0622\u0646\u2026 \u0627\u0642\u0631\u0623 \u0628\u0627\u0644\u0635\u0648\u062A" : halt !== null ? "\u062A\u0648\u0642\u0651\u0641 \u0639\u0646\u062F \u0643\u0644\u0645\u0629" : "\u0627\u0644\u062A\u0633\u0645\u064A\u0639 \u0628\u0627\u0644\u0635\u0648\u062A" })
+          /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("span", { children: listening ? `\u064A\u0633\u0645\u0639 \u0627\u0644\u0622\u0646\u2026 \u0627\u0642\u0631\u0623 \u0628\u0627\u0644\u0635\u0648\u062A${engineActive ? " \xB7 \u0627\u0644\u0645\u062D\u0631\u0651\u0643 \u0639\u0644\u0649 \u0627\u0644\u062C\u0647\u0627\u0632" : ""}` : halt !== null ? "\u062A\u0648\u0642\u0651\u0641 \u0639\u0646\u062F \u0643\u0644\u0645\u0629" : "\u0627\u0644\u062A\u0633\u0645\u064A\u0639 \u0628\u0627\u0644\u0635\u0648\u062A" })
         ] }),
         note ? /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("p", { className: "qg-hifz-note", children: note }) : null,
         /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("div", { className: "qg-hifz-actions", children: listening ? /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("button", { type: "button", className: "qg-hifz-start is-live", onClick: stopListening, children: "\u0623\u0648\u0642\u0641 \u0627\u0644\u062A\u0633\u0645\u064A\u0639" }) : /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(
