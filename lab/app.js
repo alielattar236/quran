@@ -41469,7 +41469,7 @@ async function main() {
   const tilawa = await createTilawa({
     tier: "auto",
     telemetry: false,
-    wasmPaths: new URL("ort/", location.href).href,
+    wasmPaths: new URL("ort2/", location.href).href,
     onProgress: (p) => {
       lab.progress = { fraction: p.fraction, loaded: p.loadedBytes, total: p.totalBytes, stage: p.stage };
       bar.style.width = Math.round((p.fraction || 0) * 100) + "%";
