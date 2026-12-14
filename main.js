@@ -13506,7 +13506,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
   // src/Qibla.tsx
   var import_jsx_runtime27 = __toESM(require_jsx_runtime());
   var ALIGN_DEG = 5;
-  var ASSET_VERSION = "117";
+  var ASSET_VERSION = "118";
   var ALIGN_HOLD_MS = 700;
   var REARM_DEG = 14;
   var SMOOTH = 0.18;
@@ -15043,7 +15043,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     }, [needed]);
     return text;
   }
-  var STORIES_VERSION = "117";
+  var STORIES_VERSION = "118";
   var storiesCache = null;
   var storiesPromise = null;
   function loadStories() {
@@ -15936,30 +15936,6 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     }
   ) });
   var PlayerContext = (0, import_react37.createContext)(null);
-  async function downloadTrack(reciter, surah, onProgress, onSize) {
-    const response = await fetch(audioUrl(reciter, surah));
-    if (!response.ok) throw new Error(`HTTP ${response.status}`);
-    const total = Number(response.headers.get("content-length") || 0);
-    if (total) onSize(Math.round(total / (1024 * 1024) * 10) / 10);
-    if (!response.body || !total) {
-      const blob = await response.blob();
-      return URL.createObjectURL(blob);
-    }
-    const reader = response.body.getReader();
-    const chunks = [];
-    let received = 0;
-    for (; ; ) {
-      const { done, value } = await reader.read();
-      if (done) break;
-      if (value) {
-        chunks.push(value);
-        received += value.length;
-        onProgress(Math.min(99, Math.round(received / total * 100)));
-      }
-    }
-    onProgress(100);
-    return URL.createObjectURL(new Blob(chunks, { type: "audio/mpeg" }));
-  }
   var usePlayer = () => {
     const value = (0, import_react37.useContext)(PlayerContext);
     if (!value) throw new Error("player missing");
@@ -15994,8 +15970,8 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     const graphRef = (0, import_react37.useRef)(null);
     const [track, setTrack] = (0, import_react37.useState)(null);
     const [playing, setPlaying] = (0, import_react37.useState)(false);
-    const [loading, setLoading] = (0, import_react37.useState)(null);
-    const [loadingMb, setLoadingMb] = (0, import_react37.useState)(null);
+    const [buffering, setBuffering] = (0, import_react37.useState)(false);
+    const resumeRef = (0, import_react37.useRef)(null);
     const [time, setTime] = (0, import_react37.useState)(0);
     const [duration, setDuration] = (0, import_react37.useState)(0);
     const [error, setError] = (0, import_react37.useState)(null);
@@ -16055,10 +16031,10 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
         setDuration(30);
         setPreviewing(true);
         setPreviewBytes(null);
-        setLoading(0);
+        setBuffering(true);
         try {
           const clip = await previewClip(audioUrl(reciter, surah), 480 * 1024);
-          setLoading(null);
+          setBuffering(false);
           setPreviewBytes(clip.bytes);
           if (cacheRef.current) URL.revokeObjectURL(cacheRef.current.url);
           cacheRef.current = { key: `preview/${reciterId}/${surah}`, url: clip.url };
@@ -16068,7 +16044,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
           applyEcho(echo.on, echo.amount);
           await audio.play();
         } catch {
-          setLoading(null);
+          setBuffering(false);
           setPreviewing(false);
           setError("\u062A\u0639\u0630\u0651\u0631 \u062C\u0644\u0628 \u0627\u0644\u0645\u0639\u0627\u064A\u0646\u0629. \u0623\u0639\u062F \u0627\u0644\u0645\u062D\u0627\u0648\u0644\u0629 \u0639\u0646\u062F \u0639\u0648\u062F\u0629 \u0627\u0644\u0627\u062A\u0635\u0627\u0644.");
         }
@@ -16090,29 +16066,19 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
         }
         setError(null);
         const key = `${rid}/${surah}`;
+        const audio = audioRef.current;
+        if (!audio) return;
         try {
-          let url;
-          if (cacheRef.current && cacheRef.current.key === key) {
-            url = cacheRef.current.url;
-          } else {
-            setLoading(0);
-            setLoadingMb(null);
-            url = await downloadTrack(reciter, surah, setLoading, setLoadingMb);
-            setLoading(null);
-            setLoadingMb(null);
-            if (cacheRef.current) URL.revokeObjectURL(cacheRef.current.url);
-            cacheRef.current = { key, url };
-          }
-          const audio = audioRef.current;
-          if (!audio) return;
-          audio.src = url;
+          audio.src = cacheRef.current && cacheRef.current.key === key ? cacheRef.current.url : audioUrl(reciter, surah);
+          if (!resumeRef.current || resumeRef.current.key !== key) resumeRef.current = null;
           applyEcho(echo.on, echo.amount);
+          setBuffering(true);
           await audio.play();
-        } catch {
-          setLoading(null);
-          setLoadingMb(null);
+        } catch (failure) {
+          setBuffering(false);
           setPlaying(false);
-          setError("\u062A\u0639\u0630\u0651\u0631 \u062A\u062D\u0645\u064A\u0644 \u0627\u0644\u0635\u0648\u062A. \u0627\u0644\u0627\u0633\u062A\u0645\u0627\u0639 \u064A\u062D\u062A\u0627\u062C \u0627\u062A\u0635\u0627\u0644\u064B\u0627 \u0628\u0627\u0644\u0625\u0646\u062A\u0631\u0646\u062A\u061B \u0623\u0639\u062F \u0627\u0644\u0645\u062D\u0627\u0648\u0644\u0629 \u0639\u0646\u062F \u0639\u0648\u062F\u0629 \u0627\u0644\u0627\u062A\u0635\u0627\u0644.");
+          if (failure?.name === "AbortError") return;
+          setError("\u062A\u0639\u0630\u0651\u0631 \u062A\u0634\u063A\u064A\u0644 \u0627\u0644\u0635\u0648\u062A. \u0627\u0644\u0627\u0633\u062A\u0645\u0627\u0639 \u064A\u062D\u062A\u0627\u062C \u0627\u062A\u0635\u0627\u0644\u064B\u0627 \u0628\u0627\u0644\u0625\u0646\u062A\u0631\u0646\u062A\u061B \u0623\u0639\u062F \u0627\u0644\u0645\u062D\u0627\u0648\u0644\u0629 \u0639\u0646\u062F \u0639\u0648\u062F\u0629 \u0627\u0644\u0627\u062A\u0635\u0627\u0644.");
         }
       },
       [reciterId, applyEcho, echo.on, echo.amount]
@@ -16136,6 +16102,18 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       if (audio.paused) void audio.play().catch(() => setError("\u062A\u0639\u0630\u0651\u0631 \u062A\u0634\u063A\u064A\u0644 \u0627\u0644\u0635\u0648\u062A. \u0623\u0639\u062F \u0627\u0644\u0645\u062D\u0627\u0648\u0644\u0629."));
       else audio.pause();
     }, [track, play]);
+    const stop = (0, import_react37.useCallback)(() => {
+      const audio = audioRef.current;
+      if (!audio) return;
+      const at3 = audio.currentTime || 0;
+      if (track && at3 > 0) resumeRef.current = { key: `${track.reciterId}/${track.surah}`, at: at3 };
+      audio.pause();
+      audio.removeAttribute("src");
+      audio.load();
+      setBuffering(false);
+      setPlaying(false);
+      setTime(at3);
+    }, [track]);
     const seek = (0, import_react37.useCallback)((seconds) => {
       const audio = audioRef.current;
       if (!audio) return;
@@ -16155,8 +16133,8 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     const api = {
       track,
       playing,
-      loading,
-      loadingMb,
+      buffering,
+      stop,
       time,
       duration,
       error,
@@ -16198,6 +16176,12 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
         {
           ref: audioRef,
           preload: "auto",
+          onWaiting: () => setBuffering(true),
+          onPlaying: () => {
+            setBuffering(false);
+            setPlaying(true);
+          },
+          onCanPlay: () => setBuffering(false),
           onPlay: () => setPlaying(true),
           onPause: () => setPlaying(false),
           onTimeUpdate: (event) => {
@@ -16207,10 +16191,18 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
               setPreviewing(false);
             }
           },
-          onLoadedMetadata: (event) => setDuration(event.currentTarget.duration || 0),
+          onLoadedMetadata: (event) => {
+            const el2 = event.currentTarget;
+            setDuration(el2.duration || 0);
+            const resume = resumeRef.current;
+            if (resume && el2.currentTime < resume.at) {
+              el2.currentTime = resume.at;
+              setTime(resume.at);
+            }
+            resumeRef.current = null;
+          },
           onError: () => {
-            setLoading(null);
-            setLoadingMb(null);
+            setBuffering(false);
             setPlaying(false);
             setError("\u062A\u0639\u0630\u0651\u0631 \u062A\u0634\u063A\u064A\u0644 \u0627\u0644\u0645\u0644\u0641 \u0627\u0644\u0635\u0648\u062A\u064A. \u062C\u0631\u0651\u0628 \u0642\u0627\u0631\u0626\u064B\u0627 \u0622\u062E\u0631 \u0623\u0648 \u0623\u0639\u062F \u0627\u0644\u0645\u062D\u0627\u0648\u0644\u0629 \u0628\u0639\u062F \u0642\u0644\u064A\u0644.");
           }
@@ -16275,9 +16267,18 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     const surah = surahByNumber(player.track.surah);
     const reciter = reciterById(player.track.reciterId);
     return /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "qg-now", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("button", { type: "button", className: "qg-now-btn", onClick: player.toggle, "aria-label": player.playing ? "\u0625\u064A\u0642\u0627\u0641 \u0645\u0624\u0642\u062A" : "\u062A\u0634\u063A\u064A\u0644", children: player.playing ? /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(IconPause, {}) : /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(IconPlay, {}) }),
+      /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(
+        "button",
+        {
+          type: "button",
+          className: "qg-now-btn",
+          onClick: player.buffering ? player.stop : player.toggle,
+          "aria-label": player.buffering ? "\u0625\u0644\u063A\u0627\u0621 \u0627\u0644\u0627\u062A\u0635\u0627\u0644" : player.playing ? "\u0625\u064A\u0642\u0627\u0641 \u0645\u0624\u0642\u062A" : "\u062A\u0634\u063A\u064A\u0644",
+          children: player.playing ? /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(IconPause, {}) : /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(IconPlay, {})
+        }
+      ),
       /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "qg-now-text", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { className: "qg-now-title", children: player.loading !== null ? `\u062C\u0627\u0631\u064D \u062A\u062D\u0645\u064A\u0644 \u0633\u0648\u0631\u0629 ${surah?.name ?? ""}\u2026` : `\u064A\u062A\u0644\u0648 \u0633\u0648\u0631\u0629 ${surah?.name ?? ""}` }),
+        /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { className: "qg-now-title", children: player.buffering ? `\u062C\u0627\u0631\u064D \u0627\u0644\u0627\u062A\u0635\u0627\u0644 \u0628\u0633\u0648\u0631\u0629 ${surah?.name ?? ""}\u2026` : `\u064A\u062A\u0644\u0648 \u0633\u0648\u0631\u0629 ${surah?.name ?? ""}` }),
         /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { className: "qg-now-sub", children: reciter.name })
       ] }),
       /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(Link, { className: "qg-now-open", to: `/surah/${player.track.surah}`, children: "\u0627\u0641\u062A\u062D" })
@@ -17218,14 +17219,16 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     const surah = surahByNumber(surahNumber);
     const reciter = reciterById(player.track?.reciterId ?? reciterId ?? DEFAULT_RECITER);
     const isCurrent = !player.track || player.track.surah === currentSurah;
-    const [ask, setAsk] = (0, import_react37.useState)(null);
     const onPlay = () => {
+      if (player.buffering) {
+        player.stop();
+        return;
+      }
       if (isCurrent && player.track) {
         player.toggle();
         return;
       }
-      setAsk({ surah: currentSurah, bytes: null });
-      void surahBytes(audioUrl(reciter, currentSurah)).then((bytes) => setAsk({ surah: currentSurah, bytes }));
+      player.play(currentSurah);
     };
     const percent = player.duration ? Math.min(100, player.time / player.duration * 100) : 0;
     return /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "qg-player", children: [
@@ -17247,10 +17250,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
             className: "qg-play",
             onClick: onPlay,
             "aria-label": player.playing ? "\u0625\u064A\u0642\u0627\u0641 \u0645\u0624\u0642\u062A" : "\u062A\u0634\u063A\u064A\u0644",
-            children: player.loading !== null ? /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("span", { className: "qg-play-pct", children: [
-              arNum(player.loading),
-              "\u066A"
-            ] }) : player.playing ? /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(IconPause, {}) : /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(IconPlay, {})
+            children: player.buffering ? /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { className: "qg-play-pct", children: "\u0625\u0644\u063A\u0627\u0621" }) : player.playing ? /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(IconPause, {}) : /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(IconPlay, {})
           }
         )
       ] }),
@@ -17330,39 +17330,13 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
           "\u066A"
         ] })
       ] }) : null,
-      ask ? /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "qg-ask", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { className: "qg-ask-text", children: ask.bytes === null ? "\u062C\u0627\u0631\u064D \u062C\u0644\u0628 \u062D\u062C\u0645 \u0627\u0644\u0633\u0648\u0631\u0629\u2026" : `\u0633\u0648\u0631\u0629 ${surah?.name} \u062D\u062C\u0645\u0647\u0627 ${arNum(megabytes(ask.bytes))} \u0645\u064A\u062C\u0627. \u0627\u0644\u062A\u0646\u0632\u064A\u0644 \u064A\u0633\u062A\u0647\u0644\u0643 \u0625\u0646\u062A\u0631\u0646\u062A \u0628\u0647\u0630\u0627 \u0627\u0644\u062D\u062C\u0645.` }),
-        /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "qg-ask-row", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(
-            "button",
-            {
-              type: "button",
-              className: "qg-pill is-on",
-              disabled: ask.bytes === null,
-              onClick: () => {
-                const target = ask.surah;
-                setAsk(null);
-                player.play(target);
-              },
-              children: "\u0627\u0628\u062F\u0623 \u0627\u0644\u062A\u0646\u0632\u064A\u0644"
-            }
-          ),
-          /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("button", { type: "button", className: "qg-pill", onClick: () => setAsk(null), children: "\u0625\u0644\u063A\u0627\u0621" })
-        ] })
-      ] }) : null,
       player.error ? /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("p", { className: "qg-player-error", children: player.error }) : null,
       player.previewBytes !== null ? /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("p", { className: "qg-player-hint", children: [
         "\u0645\u0639\u0627\u064A\u0646\u0629 \u0663\u0660 \u062B\u0627\u0646\u064A\u0629 \xB7 \u0646\u0632\u0651\u0644\u062A ",
         arNum(Math.round(player.previewBytes / 1024)),
         " \u0643\u064A\u0644\u0648\u0628\u0627\u064A\u062A \u0645\u0646 \u0623\u0648\u0644 \u0627\u0644\u0633\u0648\u0631\u0629"
       ] }) : null,
-      player.loading !== null ? /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("p", { className: "qg-player-hint", children: [
-        "\u0628\u064A\u0646\u0632\u0651\u0644 \u0627\u0644\u0633\u0648\u0631\u0629",
-        player.loadingMb ? `\u060C \u062D\u0648\u0627\u0644\u064A ${arNum(Math.round(player.loadingMb))} \u0645\u064A\u062C\u0627\u0628\u0627\u064A\u062A\u060C` : "",
-        " \u0642\u0628\u0644 \u0645\u0627 \u062A\u0628\u062F\u0623\u2026 ",
-        arNum(player.loading),
-        "\u066A"
-      ] }) : null
+      player.buffering ? /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("p", { className: "qg-player-hint", children: "\u0628\u0646\u0648\u0635\u0644 \u0628\u0627\u0644\u0642\u0627\u0631\u0626 \u0648\u0646\u0628\u062F\u0623 \u0627\u0644\u0633\u0645\u0627\u0639 \u0623\u0648\u0644 \u0645\u0627 \u064A\u0648\u0635\u0644 \u0627\u0644\u0635\u0648\u062A. \u0627\u0636\u063A\u0637 \xAB\u0625\u0644\u063A\u0627\u0621\xBB \u0644\u0642\u0637\u0639 \u0627\u0644\u0645\u062D\u0627\u0648\u0644\u0629." }) : null
     ] });
   }
   function Reading() {
