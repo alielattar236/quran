@@ -15905,18 +15905,13 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     if (hour >= 17 && hour < 22) return "\u0645\u0633\u0627\u0621 \u0627\u0644\u062E\u064A\u0631\u060C \u0637\u0627\u0628 \u0633\u0645\u0639\u0643 \u0644\u062A\u0644\u0627\u0648\u0629 \u0647\u0627\u062F\u0626\u0629.";
     return "\u0637\u0627\u0628 \u0644\u064A\u0644\u0643\u060C \u0648\u0642\u0631\u0627\u0621\u0629\u064C \u0647\u0627\u062F\u0626\u0629 \u062A\u064F\u0637\u0645\u0626\u0646 \u0627\u0644\u0642\u0644\u0628.";
   }
-  var IconSpeaker = () => /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)("svg", { viewBox: "0 0 24 24", width: "15", height: "15", "aria-hidden": "true", children: [
-    /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("path", { d: "M5 10v4h3l4 3.4V6.6L8 10z", fill: "currentColor" }),
-    /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("path", { d: "M15.4 9.2a3.6 3.6 0 0 1 0 5.6", fill: "none", stroke: "currentColor", strokeWidth: "1.5", strokeLinecap: "round" })
-  ] });
   var IconStar4 = () => /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("svg", { viewBox: "0 0 24 24", width: "15", height: "15", "aria-hidden": "true", children: /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("path", { d: "M12 3.4l1.9 5.7 5.7 1.9-5.7 1.9L12 18.6l-1.9-5.7L4.4 11l5.7-1.9z", fill: "none", stroke: "currentColor", strokeWidth: "1.1", strokeLinejoin: "round" }) });
   var WELCOME_CLIP = "welcome-ar-v3.mp3";
   var WELCOME_CLIP_READY = true;
   function Greeting() {
-    const [enabled, setEnabled, enabledSaved] = useDeviceState("qg.greet.v1", true);
     const player = usePlayer();
     const text = (0, import_react36.useMemo)(greetingText, []);
-    const on2 = enabledSaved.ready ? enabled : true;
+    const on2 = true;
     const [mode, setMode] = (0, import_react36.useState)("clip");
     const [voice2, setVoice] = (0, import_react36.useState)(null);
     const clipRef = (0, import_react36.useRef)(null);
@@ -16003,7 +15998,27 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     (0, import_react36.useEffect)(() => {
       if (!on2 || autoRef.current) return;
       autoRef.current = true;
-      play();
+      const boot = async () => {
+        if (WELCOME_CLIP_READY && typeof Audio !== "undefined") {
+          const audio = clipRef.current ?? new Audio(WELCOME_CLIP);
+          clipRef.current = audio;
+          audio.preload = "auto";
+          audio.muted = true;
+          audio.volume = 1;
+          try {
+            await audio.play();
+          } catch {
+          }
+          audio.muted = false;
+          if (!audio.paused) {
+            playedRef.current = true;
+            setMode("clip");
+            return;
+          }
+        }
+        play();
+      };
+      void boot();
       const once = () => play();
       window.addEventListener("pointerdown", once, { once: true });
       window.addEventListener("keydown", once, { once: true });
@@ -16020,32 +16035,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)("span", { className: "qg-greet-text", children: [
         "\u062A\u0631\u062D\u064A\u0628 \u0635\u0648\u062A\u064A",
         mode === "text" ? /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("span", { className: "qg-greet-sub", children: text }) : null
-      ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)(
-        "button",
-        {
-          type: "button",
-          className: "qg-greet-say",
-          onClick: () => play(true),
-          disabled: !on2,
-          "aria-label": "\u0627\u0633\u062A\u0645\u0639 \u0644\u0644\u062A\u0631\u062D\u064A\u0628",
-          children: [
-            /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(IconSpeaker, {}),
-            "\u0627\u0633\u062A\u0645\u0639"
-          ]
-        }
-      ),
-      /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(
-        "button",
-        {
-          type: "button",
-          className: `qg-greet-switch${on2 ? " is-on" : ""}`,
-          onClick: () => enabledSaved.ready && setEnabled(!on2),
-          "aria-pressed": on2,
-          "aria-label": "\u062A\u0634\u063A\u064A\u0644 \u0623\u0648 \u0625\u064A\u0642\u0627\u0641 \u0627\u0644\u062A\u0631\u062D\u064A\u0628 \u0627\u0644\u0635\u0648\u062A\u064A",
-          children: /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("span", { className: "qg-greet-knob" })
-        }
-      )
+      ] })
     ] });
   }
   function Browse({ marked }) {
