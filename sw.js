@@ -1,4 +1,4 @@
-const SHELL_CACHE = 'qg-shell-v77';
+const SHELL_CACHE = 'qg-shell-v78';
 const AUDIO_CACHE = 'qg-audio-v1';
 const SHELL = ['./', 'index.html', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png', 'apple-touch-180.png', 'favicon.ico', 'wordmark-gold.png', 'wordmark-wine.png', 'welcome-ar-v4.mp3'];
 self.addEventListener('install', (event) => {
@@ -62,8 +62,11 @@ self.addEventListener('fetch', (event) => {
         if (hit) return hit;
         return fetch(request)
           .then((response) => {
-            const copy = response.clone();
-            caches.open(SHELL_CACHE).then((cache) => cache.put(request, copy));
+            /* Never keep a failed response: a cached 404 for an engine asset outlived its fix. */
+            if (response.ok) {
+              const copy = response.clone();
+              caches.open(SHELL_CACHE).then((cache) => cache.put(request, copy));
+            }
             return response;
           })
           .catch(() => caches.match('index.html'));
