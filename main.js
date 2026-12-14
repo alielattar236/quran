@@ -15132,7 +15132,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     }, [needed]);
     return text;
   }
-  var STORIES_VERSION = "77";
+  var STORIES_VERSION = "79";
   var storiesCache = null;
   var storiesPromise = null;
   function loadStories() {
