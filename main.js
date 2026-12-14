@@ -13417,7 +13417,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
   // src/Qibla.tsx
   var import_jsx_runtime27 = __toESM(require_jsx_runtime());
   var ALIGN_DEG = 5;
-  var ASSET_VERSION = "104";
+  var ASSET_VERSION = "105";
   var ALIGN_HOLD_MS = 700;
   var REARM_DEG = 14;
   var SMOOTH = 0.18;
@@ -14885,7 +14885,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     }, [needed]);
     return text;
   }
-  var STORIES_VERSION = "104";
+  var STORIES_VERSION = "105";
   var storiesCache = null;
   var storiesPromise = null;
   function loadStories() {
@@ -15274,22 +15274,22 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
           " \u0645\u0646 ",
           arNum(tracks.length)
         ] }) : null,
-        audioFailed ? /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("span", { className: "qg-qs-listen-err", children: "\u0627\u0644\u0635\u0648\u062A \u063A\u064A\u0631 \u0645\u062A\u0627\u062D \u0627\u0644\u0622\u0646" }) : null,
-        /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(
-          "audio",
-          {
-            ref: audioRef,
-            preload: "none",
-            onEnded: audioEnded,
-            onTimeUpdate: audioTicking,
-            onLoadedMetadata: audioLoaded,
-            onError: () => {
-              setAudioOn(false);
-              setAudioFailed(true);
-            }
-          }
-        )
+        audioFailed ? /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("span", { className: "qg-qs-listen-err", children: "\u0627\u0644\u0635\u0648\u062A \u063A\u064A\u0631 \u0645\u062A\u0627\u062D \u0627\u0644\u0622\u0646" }) : null
       ] }) : null,
+      /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(
+        "audio",
+        {
+          ref: audioRef,
+          preload: "none",
+          onEnded: audioEnded,
+          onTimeUpdate: audioTicking,
+          onLoadedMetadata: audioLoaded,
+          onError: () => {
+            setAudioOn(false);
+            setAudioFailed(true);
+          }
+        }
+      ),
       story.scenes.map((scene, i) => {
         const words = sceneWords(scene.body, timingAt(i));
         let base = 0;
