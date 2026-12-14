@@ -1,4 +1,4 @@
-const SHELL_CACHE = 'qg-shell-v100';
+const SHELL_CACHE = 'qg-shell-v101';
 const AUDIO_CACHE = 'qg-audio-v1';
 const SHELL = ['./', 'index.html', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png', 'apple-touch-180.png', 'favicon.ico', 'wordmark-gold.png', 'wordmark-wine.png', 'welcome-ar-v4.mp3'];
 self.addEventListener('install', (event) => {
@@ -42,6 +42,9 @@ self.addEventListener('fetch', (event) => {
     );
     return;
   }
+
+  /* صوت القصص يُجلب عند الطلب فقط: لا يُحفظ في عامل الخدمة، فالمكتبة كلها تقارب ٢٠٠ م. */
+  if (url.origin === self.location.origin && url.pathname.includes('/qisas-audio/')) return;
 
   if (url.origin === self.location.origin && request.mode === 'navigate') {
     event.respondWith(

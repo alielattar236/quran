@@ -13417,7 +13417,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
   // src/Qibla.tsx
   var import_jsx_runtime27 = __toESM(require_jsx_runtime());
   var ALIGN_DEG = 5;
-  var ASSET_VERSION = "100";
+  var ASSET_VERSION = "101";
   var ALIGN_HOLD_MS = 700;
   var REARM_DEG = 14;
   var SMOOTH = 0.18;
@@ -14749,6 +14749,26 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     "y-16"
   ]);
 
+  // src/qisas-audio.ts
+  var STORY_AUDIO = {
+    yunus: [
+      { file: "qisas-audio/yunus/yunus-01.mp3", seconds: 123 },
+      { file: "qisas-audio/yunus/yunus-02.mp3", seconds: 270 },
+      { file: "qisas-audio/yunus/yunus-03.mp3", seconds: 131 },
+      { file: "qisas-audio/yunus/yunus-04.mp3", seconds: 108 },
+      { file: "qisas-audio/yunus/yunus-05.mp3", seconds: 105 },
+      { file: "qisas-audio/yunus/yunus-06.mp3", seconds: 113 },
+      { file: "qisas-audio/yunus/yunus-07.mp3", seconds: 267 },
+      { file: "qisas-audio/yunus/yunus-08.mp3", seconds: 95 },
+      { file: "qisas-audio/yunus/yunus-09.mp3", seconds: 112 },
+      { file: "qisas-audio/yunus/yunus-10.mp3", seconds: 104 },
+      { file: "qisas-audio/yunus/yunus-11.mp3", seconds: 118 },
+      { file: "qisas-audio/yunus/yunus-12.mp3", seconds: 240 },
+      { file: "qisas-audio/yunus/yunus-13.mp3", seconds: 240 },
+      { file: "qisas-audio/yunus/yunus-14.mp3", seconds: 294 }
+    ]
+  };
+
   // src/Qisas.tsx
   var import_jsx_runtime31 = __toESM(require_jsx_runtime());
   function Ornament4() {
@@ -14782,7 +14802,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     }, [needed]);
     return text;
   }
-  var STORIES_VERSION = "100";
+  var STORIES_VERSION = "101";
   var storiesCache = null;
   var storiesPromise = null;
   function loadStories() {
@@ -14927,6 +14947,57 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     const story = stories[index] ?? stories[0];
     const text = useAyahText(story);
     const next = stories[index + 1];
+    const tracks = STORY_AUDIO[story.id] ?? [];
+    const audioRef = (0, import_react35.useRef)(null);
+    const [audioAt, setAudioAt] = (0, import_react35.useState)(null);
+    const [audioOn, setAudioOn] = (0, import_react35.useState)(false);
+    const [audioFailed, setAudioFailed] = (0, import_react35.useState)(false);
+    const audioMode = (0, import_react35.useRef)("one");
+    const stopAudio = () => {
+      const el2 = audioRef.current;
+      if (el2) {
+        el2.pause();
+        el2.removeAttribute("src");
+        el2.load();
+      }
+      setAudioOn(false);
+      setAudioAt(null);
+      setAudioFailed(false);
+    };
+    (0, import_react35.useEffect)(() => {
+      stopAudio();
+    }, [story.id]);
+    const startAudio = (at3, how) => {
+      const el2 = audioRef.current;
+      const track = tracks[at3];
+      if (!el2 || !track) return;
+      audioMode.current = how;
+      setAudioFailed(false);
+      setAudioAt(at3);
+      setAudioOn(true);
+      el2.src = track.file;
+      void el2.play().catch(() => {
+        setAudioOn(false);
+        setAudioFailed(true);
+      });
+    };
+    const toggleAudio = (at3, how) => {
+      if (audioOn && audioAt === at3) {
+        stopAudio();
+        return;
+      }
+      startAudio(at3, how);
+    };
+    const audioEnded = () => {
+      if (audioAt === null) return;
+      if (audioMode.current === "all" && audioAt + 1 < tracks.length) {
+        startAudio(audioAt + 1, "all");
+        return;
+      }
+      setAudioOn(false);
+      setAudioAt(null);
+    };
+    const audioMinutes = Math.max(1, Math.round(tracks.reduce((total, track) => total + track.seconds, 0) / 60));
     return /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)("div", { className: "qg-view qg-qs-story", children: [
       /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(Link, { className: "qg-back", to: "/qisas", children: "\u2190 \u0643\u0644 \u0627\u0644\u0642\u0635\u0635" }),
       /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)("div", { className: "qg-hero qg-qs-hero", children: [
@@ -14934,10 +15005,49 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
         /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("p", { className: "qg-hero-sub", children: story.tag }),
         /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(Ornament4, {})
       ] }),
+      tracks.length ? /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)("div", { className: "qg-qs-listen", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(
+          "button",
+          {
+            type: "button",
+            className: "qg-qs-listen-btn",
+            onClick: () => audioOn ? stopAudio() : startAudio(0, "all"),
+            children: audioOn ? "\u0625\u064A\u0642\u0627\u0641 \u0627\u0644\u0633\u0645\u0627\u0639" : `\u0627\u0633\u062A\u0645\u0639 \u0644\u0644\u0642\u0635\u0629 \xB7 ${arNum(audioMinutes)} \u062F`
+          }
+        ),
+        audioOn && audioAt !== null ? /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)("span", { className: "qg-qs-listen-now", children: [
+          "\u0627\u0644\u0645\u0634\u0647\u062F ",
+          arNum(audioAt + 1),
+          " \u0645\u0646 ",
+          arNum(tracks.length)
+        ] }) : null,
+        audioFailed ? /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("span", { className: "qg-qs-listen-err", children: "\u0627\u0644\u0635\u0648\u062A \u063A\u064A\u0631 \u0645\u062A\u0627\u062D \u0627\u0644\u0622\u0646" }) : null,
+        /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(
+          "audio",
+          {
+            ref: audioRef,
+            preload: "none",
+            onEnded: audioEnded,
+            onError: () => {
+              setAudioOn(false);
+              setAudioFailed(true);
+            }
+          }
+        )
+      ] }) : null,
       story.scenes.map((scene, i) => /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)("section", { className: "qg-qs-scene", children: [
         /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(SceneFigure, { scene, i }),
         /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("h2", { className: "qg-qs-h", children: scene.t }),
         scene.body.map((para, j) => /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("p", { className: "qg-qs-p", children: para }, j)),
+        tracks[i] ? /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(
+          "button",
+          {
+            type: "button",
+            className: `qg-qs-audio${audioOn && audioAt === i ? " is-on" : ""}`,
+            onClick: () => toggleAudio(i, "one"),
+            children: audioOn && audioAt === i ? "\u0625\u064A\u0642\u0627\u0641" : "\u0627\u0633\u062A\u0645\u0639 \u0644\u0644\u0645\u0634\u0647\u062F"
+          }
+        ) : null,
         /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(AyahBlock, { scene, text: scene.ayah ? text[scene.ayah.s] : void 0 }),
         scene.note ? /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("p", { className: "qg-qs-note", children: scene.note }) : null,
         /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)("p", { className: "qg-qs-src", children: [
