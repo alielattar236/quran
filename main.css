@@ -5468,6 +5468,12 @@ body {
   white-space: nowrap;
   transition: background-color 320ms ease, color 320ms ease;
 }
+@media (max-width: 400px) {
+  .qg-tab {
+    padding: 8px 9px;
+    font-size: 12.5px;
+  }
+}
 .qg-tab[aria-current=page] {
   background: var(--qg-card);
   color: var(--qg-ink);
@@ -7088,6 +7094,7 @@ body {
 }
 .qg-qibla-cta {
   width: 100%;
+  margin-top: 14px;
   padding: 12px 14px;
   border: 0;
   border-radius: 12px;
@@ -7097,6 +7104,14 @@ body {
   font-size: 15px;
   font-weight: 600;
   cursor: pointer;
+}
+.qg-qibla-cta-link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  margin-top: 14px;
+  text-decoration: none;
 }
 .qg-qibla-cta[disabled] {
   opacity: 0.7;
@@ -7517,8 +7532,42 @@ body {
   line-height: 1.8;
   color: var(--qg-ink3);
 }
+.qg-install {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 14px 0 4px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  border: 1px solid var(--qg-hair);
+  background: var(--qg-card);
+}
+.qg-install-copy {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.qg-install-title {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--qg-ink);
+}
+.qg-install-sub {
+  margin: 2px 0 0;
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--qg-ink2);
+}
+.qg-install-btn {
+  flex: 0 0 auto;
+  padding: 9px 16px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--qg-accent);
+  color: var(--qg-accent-ink);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
 /*! tailwindcss v3.4.19 | MIT License | https://tailwindcss.com*/
-
-a.qg-qibla-cta{margin-top:14px;display:flex;align-items:center;justify-content:center;box-sizing:border-box;margin-top:14px;text-decoration:none}
-
-@media (max-width: 400px){.qg-tab{padding:8px 9px;font-size:12.5px}}

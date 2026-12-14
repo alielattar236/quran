@@ -12439,7 +12439,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
   }
 
   // src/App.tsx
-  var import_react35 = __toESM(require_react());
+  var import_react36 = __toESM(require_react());
 
   // src/audio-net.ts
   var sizeCache = /* @__PURE__ */ new Map();
@@ -12523,8 +12523,45 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     return [value, set, { ready }];
   }
 
-  // src/Qibla.tsx
+  // src/install.ts
   var import_react31 = __toESM(require_react());
+  var deferred = null;
+  var listeners = /* @__PURE__ */ new Set();
+  var announce = () => listeners.forEach((listener) => listener());
+  if (typeof window !== "undefined") {
+    window.addEventListener("beforeinstallprompt", (event) => {
+      event.preventDefault();
+      deferred = event;
+      announce();
+    });
+    window.addEventListener("appinstalled", () => {
+      deferred = null;
+      announce();
+    });
+  }
+  var standalone = () => typeof window !== "undefined" && window.matchMedia("(display-mode: standalone)").matches;
+  function useInstallPrompt() {
+    const [available, setAvailable] = (0, import_react31.useState)(() => !!deferred && !standalone());
+    (0, import_react31.useEffect)(() => {
+      const update = () => setAvailable(!!deferred && !standalone());
+      listeners.add(update);
+      update();
+      return () => {
+        listeners.delete(update);
+      };
+    }, []);
+    const install = (0, import_react31.useCallback)(async () => {
+      const event = deferred;
+      if (!event) return;
+      deferred = null;
+      setAvailable(false);
+      await event.prompt();
+    }, []);
+    return { available, install };
+  }
+
+  // src/Qibla.tsx
+  var import_react32 = __toESM(require_react());
 
   // src/data/surahs.json
   var surahs_default = [{ n: 1, name: "\u0627\u0644\u0641\u0627\u062A\u062D\u0629", type: "\u0645\u0643\u064A\u0629", ayahCount: 7 }, { n: 2, name: "\u0627\u0644\u0628\u0642\u0631\u0629", type: "\u0645\u062F\u0646\u064A\u0629", ayahCount: 286 }, { n: 3, name: "\u0622\u0644 \u0639\u0645\u0631\u0627\u0646", type: "\u0645\u062F\u0646\u064A\u0629", ayahCount: 200 }, { n: 4, name: "\u0627\u0644\u0646\u0633\u0627\u0621", type: "\u0645\u062F\u0646\u064A\u0629", ayahCount: 176 }, { n: 5, name: "\u0627\u0644\u0645\u0627\u0626\u062F\u0629", type: "\u0645\u062F\u0646\u064A\u0629", ayahCount: 120 }, { n: 6, name: "\u0627\u0644\u0623\u0646\u0639\u0627\u0645", type: "\u0645\u0643\u064A\u0629", ayahCount: 165 }, { n: 7, name: "\u0627\u0644\u0623\u0639\u0631\u0627\u0641", type: "\u0645\u0643\u064A\u0629", ayahCount: 206 }, { n: 8, name: "\u0627\u0644\u0623\u0646\u0641\u0627\u0644", type: "\u0645\u062F\u0646\u064A\u0629", ayahCount: 75 }, { n: 9, name: "\u0627\u0644\u062A\u0648\u0628\u0629", type: "\u0645\u062F\u0646\u064A\u0629", ayahCount: 129 }, { n: 10, name: "\u064A\u0648\u0646\u0633", type: "\u0645\u0643\u064A\u0629", ayahCount: 109 }, { n: 11, name: "\u0647\u0648\u062F", type: "\u0645\u0643\u064A\u0629", ayahCount: 123 }, { n: 12, name: "\u064A\u0648\u0633\u0641", type: "\u0645\u0643\u064A\u0629", ayahCount: 111 }, { n: 13, name: "\u0627\u0644\u0631\u0639\u062F", type: "\u0645\u062F\u0646\u064A\u0629", ayahCount: 43 }, { n: 14, name: "\u0625\u0628\u0631\u0627\u0647\u064A\u0645", type: "\u0645\u0643\u064A\u0629", ayahCount: 52 }, { n: 15, name: "\u0627\u0644\u062D\u062C\u0631", type: "\u0645\u0643\u064A\u0629", ayahCount: 99 }, { n: 16, name: "\u0627\u0644\u0646\u062D\u0644", type: "\u0645\u0643\u064A\u0629", ayahCount: 128 }, { n: 17, name: "\u0627\u0644\u0625\u0633\u0631\u0627\u0621", type: "\u0645\u0643\u064A\u0629", ayahCount: 111 }, { n: 18, name: "\u0627\u0644\u0643\u0647\u0641", type: "\u0645\u0643\u064A\u0629", ayahCount: 110 }, { n: 19, name: "\u0645\u0631\u064A\u0645", type: "\u0645\u0643\u064A\u0629", ayahCount: 98 }, { n: 20, name: "\u0637\u0647", type: "\u0645\u0643\u064A\u0629", ayahCount: 135 }, { n: 21, name: "\u0627\u0644\u0623\u0646\u0628\u064A\u0627\u0621", type: "\u0645\u0643\u064A\u0629", ayahCount: 112 }, { n: 22, name: "\u0627\u0644\u062D\u062C", type: "\u0645\u062F\u0646\u064A\u0629", ayahCount: 78 }, { n: 23, name: "\u0627\u0644\u0645\u0624\u0645\u0646\u0648\u0646", type: "\u0645\u0643\u064A\u0629", ayahCount: 118 }, { n: 24, name: "\u0627\u0644\u0646\u0648\u0631", type: "\u0645\u062F\u0646\u064A\u0629", ayahCount: 64 }, { n: 25, name: "\u0627\u0644\u0641\u0631\u0642\u0627\u0646", type: "\u0645\u0643\u064A\u0629", ayahCount: 77 }, { n: 26, name: "\u0627\u0644\u0634\u0639\u0631\u0627\u0621", type: "\u0645\u0643\u064A\u0629", ayahCount: 227 }, { n: 27, name: "\u0627\u0644\u0646\u0645\u0644", type: "\u0645\u0643\u064A\u0629", ayahCount: 93 }, { n: 28, name: "\u0627\u0644\u0642\u0635\u0635", type: "\u0645\u0643\u064A\u0629", ayahCount: 88 }, { n: 29, name: "\u0627\u0644\u0639\u0646\u0643\u0628\u0648\u062A", type: "\u0645\u0643\u064A\u0629", ayahCount: 69 }, { n: 30, name: "\u0627\u0644\u0631\u0648\u0645", type: "\u0645\u0643\u064A\u0629", ayahCount: 60 }, { n: 31, name: "\u0644\u0642\u0645\u0627\u0646", type: "\u0645\u0643\u064A\u0629", ayahCount: 34 }, { n: 32, name: "\u0627\u0644\u0633\u062C\u062F\u0629", type: "\u0645\u0643\u064A\u0629", ayahCount: 30 }, { n: 33, name: "\u0627\u0644\u0623\u062D\u0632\u0627\u0628", type: "\u0645\u062F\u0646\u064A\u0629", ayahCount: 73 }, { n: 34, name: "\u0633\u0628\u0623", type: "\u0645\u0643\u064A\u0629", ayahCount: 54 }, { n: 35, name: "\u0641\u0627\u0637\u0631", type: "\u0645\u0643\u064A\u0629", ayahCount: 45 }, { n: 36, name: "\u064A\u0633", type: "\u0645\u0643\u064A\u0629", ayahCount: 83 }, { n: 37, name: "\u0627\u0644\u0635\u0627\u0641\u0627\u062A", type: "\u0645\u0643\u064A\u0629", ayahCount: 182 }, { n: 38, name: "\u0635", type: "\u0645\u0643\u064A\u0629", ayahCount: 88 }, { n: 39, name: "\u0627\u0644\u0632\u0645\u0631", type: "\u0645\u0643\u064A\u0629", ayahCount: 75 }, { n: 40, name: "\u063A\u0627\u0641\u0631", type: "\u0645\u0643\u064A\u0629", ayahCount: 85 }, { n: 41, name: "\u0641\u0635\u0644\u062A", type: "\u0645\u0643\u064A\u0629", ayahCount: 54 }, { n: 42, name: "\u0627\u0644\u0634\u0648\u0631\u0649", type: "\u0645\u0643\u064A\u0629", ayahCount: 53 }, { n: 43, name: "\u0627\u0644\u0632\u062E\u0631\u0641", type: "\u0645\u0643\u064A\u0629", ayahCount: 89 }, { n: 44, name: "\u0627\u0644\u062F\u062E\u0627\u0646", type: "\u0645\u0643\u064A\u0629", ayahCount: 59 }, { n: 45, name: "\u0627\u0644\u062C\u0627\u062B\u064A\u0629", type: "\u0645\u0643\u064A\u0629", ayahCount: 37 }, { n: 46, name: "\u0627\u0644\u0623\u062D\u0642\u0627\u0641", type: "\u0645\u0643\u064A\u0629", ayahCount: 35 }, { n: 47, name: "\u0645\u062D\u0645\u062F", type: "\u0645\u062F\u0646\u064A\u0629", ayahCount: 38 }, { n: 48, name: "\u0627\u0644\u0641\u062A\u062D", type: "\u0645\u062F\u0646\u064A\u0629", ayahCount: 29 }, { n: 49, name: "\u0627\u0644\u062D\u062C\u0631\u0627\u062A", type: "\u0645\u062F\u0646\u064A\u0629", ayahCount: 18 }, { n: 50, name: "\u0642", type: "\u0645\u0643\u064A\u0629", ayahCount: 45 }, { n: 51, name: "\u0627\u0644\u0630\u0627\u0631\u064A\u0627\u062A", type: "\u0645\u0643\u064A\u0629", ayahCount: 60 }, { n: 52, name: "\u0627\u0644\u0637\u0648\u0631", type: "\u0645\u0643\u064A\u0629", ayahCount: 49 }, { n: 53, name: "\u0627\u0644\u0646\u062C\u0645", type: "\u0645\u0643\u064A\u0629", ayahCount: 62 }, { n: 54, name: "\u0627\u0644\u0642\u0645\u0631", type: "\u0645\u0643\u064A\u0629", ayahCount: 55 }, { n: 55, name: "\u0627\u0644\u0631\u062D\u0645\u0646", type: "\u0645\u062F\u0646\u064A\u0629", ayahCount: 78 }, { n: 56, name: "\u0627\u0644\u0648\u0627\u0642\u0639\u0629", type: "\u0645\u0643\u064A\u0629", ayahCount: 96 }, { n: 57, name: "\u0627\u0644\u062D\u062F\u064A\u062F", type: "\u0645\u062F\u0646\u064A\u0629", ayahCount: 29 }, { n: 58, name: "\u0627\u0644\u0645\u062C\u0627\u062F\u0644\u0629", type: "\u0645\u062F\u0646\u064A\u0629", ayahCount: 22 }, { n: 59, name: "\u0627\u0644\u062D\u0634\u0631", type: "\u0645\u062F\u0646\u064A\u0629", ayahCount: 24 }, { n: 60, name: "\u0627\u0644\u0645\u0645\u062A\u062D\u0646\u0629", type: "\u0645\u062F\u0646\u064A\u0629", ayahCount: 13 }, { n: 61, name: "\u0627\u0644\u0635\u0641", type: "\u0645\u062F\u0646\u064A\u0629", ayahCount: 14 }, { n: 62, name: "\u0627\u0644\u062C\u0645\u0639\u0629", type: "\u0645\u062F\u0646\u064A\u0629", ayahCount: 11 }, { n: 63, name: "\u0627\u0644\u0645\u0646\u0627\u0641\u0642\u0648\u0646", type: "\u0645\u062F\u0646\u064A\u0629", ayahCount: 11 }, { n: 64, name: "\u0627\u0644\u062A\u063A\u0627\u0628\u0646", type: "\u0645\u062F\u0646\u064A\u0629", ayahCount: 18 }, { n: 65, name: "\u0627\u0644\u0637\u0644\u0627\u0642", type: "\u0645\u062F\u0646\u064A\u0629", ayahCount: 12 }, { n: 66, name: "\u0627\u0644\u062A\u062D\u0631\u064A\u0645", type: "\u0645\u062F\u0646\u064A\u0629", ayahCount: 12 }, { n: 67, name: "\u0627\u0644\u0645\u0644\u0643", type: "\u0645\u0643\u064A\u0629", ayahCount: 30 }, { n: 68, name: "\u0627\u0644\u0642\u0644\u0645", type: "\u0645\u0643\u064A\u0629", ayahCount: 52 }, { n: 69, name: "\u0627\u0644\u062D\u0627\u0642\u0629", type: "\u0645\u0643\u064A\u0629", ayahCount: 52 }, { n: 70, name: "\u0627\u0644\u0645\u0639\u0627\u0631\u062C", type: "\u0645\u0643\u064A\u0629", ayahCount: 44 }, { n: 71, name: "\u0646\u0648\u062D", type: "\u0645\u0643\u064A\u0629", ayahCount: 28 }, { n: 72, name: "\u0627\u0644\u062C\u0646", type: "\u0645\u0643\u064A\u0629", ayahCount: 28 }, { n: 73, name: "\u0627\u0644\u0645\u0632\u0645\u0644", type: "\u0645\u0643\u064A\u0629", ayahCount: 20 }, { n: 74, name: "\u0627\u0644\u0645\u062F\u062B\u0631", type: "\u0645\u0643\u064A\u0629", ayahCount: 56 }, { n: 75, name: "\u0627\u0644\u0642\u064A\u0627\u0645\u0629", type: "\u0645\u0643\u064A\u0629", ayahCount: 40 }, { n: 76, name: "\u0627\u0644\u0625\u0646\u0633\u0627\u0646", type: "\u0645\u062F\u0646\u064A\u0629", ayahCount: 31 }, { n: 77, name: "\u0627\u0644\u0645\u0631\u0633\u0644\u0627\u062A", type: "\u0645\u0643\u064A\u0629", ayahCount: 50 }, { n: 78, name: "\u0627\u0644\u0646\u0628\u0623", type: "\u0645\u0643\u064A\u0629", ayahCount: 40 }, { n: 79, name: "\u0627\u0644\u0646\u0627\u0632\u0639\u0627\u062A", type: "\u0645\u0643\u064A\u0629", ayahCount: 46 }, { n: 80, name: "\u0639\u0628\u0633", type: "\u0645\u0643\u064A\u0629", ayahCount: 42 }, { n: 81, name: "\u0627\u0644\u062A\u0643\u0648\u064A\u0631", type: "\u0645\u0643\u064A\u0629", ayahCount: 29 }, { n: 82, name: "\u0627\u0644\u0627\u0646\u0641\u0637\u0627\u0631", type: "\u0645\u0643\u064A\u0629", ayahCount: 19 }, { n: 83, name: "\u0627\u0644\u0645\u0637\u0641\u0641\u064A\u0646", type: "\u0645\u0643\u064A\u0629", ayahCount: 36 }, { n: 84, name: "\u0627\u0644\u0627\u0646\u0634\u0642\u0627\u0642", type: "\u0645\u0643\u064A\u0629", ayahCount: 25 }, { n: 85, name: "\u0627\u0644\u0628\u0631\u0648\u062C", type: "\u0645\u0643\u064A\u0629", ayahCount: 22 }, { n: 86, name: "\u0627\u0644\u0637\u0627\u0631\u0642", type: "\u0645\u0643\u064A\u0629", ayahCount: 17 }, { n: 87, name: "\u0627\u0644\u0623\u0639\u0644\u0649", type: "\u0645\u0643\u064A\u0629", ayahCount: 19 }, { n: 88, name: "\u0627\u0644\u063A\u0627\u0634\u064A\u0629", type: "\u0645\u0643\u064A\u0629", ayahCount: 26 }, { n: 89, name: "\u0627\u0644\u0641\u062C\u0631", type: "\u0645\u0643\u064A\u0629", ayahCount: 30 }, { n: 90, name: "\u0627\u0644\u0628\u0644\u062F", type: "\u0645\u0643\u064A\u0629", ayahCount: 20 }, { n: 91, name: "\u0627\u0644\u0634\u0645\u0633", type: "\u0645\u0643\u064A\u0629", ayahCount: 15 }, { n: 92, name: "\u0627\u0644\u0644\u064A\u0644", type: "\u0645\u0643\u064A\u0629", ayahCount: 21 }, { n: 93, name: "\u0627\u0644\u0636\u062D\u0649", type: "\u0645\u0643\u064A\u0629", ayahCount: 11 }, { n: 94, name: "\u0627\u0644\u0634\u0631\u062D", type: "\u0645\u0643\u064A\u0629", ayahCount: 8 }, { n: 95, name: "\u0627\u0644\u062A\u064A\u0646", type: "\u0645\u0643\u064A\u0629", ayahCount: 8 }, { n: 96, name: "\u0627\u0644\u0639\u0644\u0642", type: "\u0645\u0643\u064A\u0629", ayahCount: 19 }, { n: 97, name: "\u0627\u0644\u0642\u062F\u0631", type: "\u0645\u0643\u064A\u0629", ayahCount: 5 }, { n: 98, name: "\u0627\u0644\u0628\u064A\u0646\u0629", type: "\u0645\u062F\u0646\u064A\u0629", ayahCount: 8 }, { n: 99, name: "\u0627\u0644\u0632\u0644\u0632\u0644\u0629", type: "\u0645\u062F\u0646\u064A\u0629", ayahCount: 8 }, { n: 100, name: "\u0627\u0644\u0639\u0627\u062F\u064A\u0627\u062A", type: "\u0645\u0643\u064A\u0629", ayahCount: 11 }, { n: 101, name: "\u0627\u0644\u0642\u0627\u0631\u0639\u0629", type: "\u0645\u0643\u064A\u0629", ayahCount: 11 }, { n: 102, name: "\u0627\u0644\u062A\u0643\u0627\u062B\u0631", type: "\u0645\u0643\u064A\u0629", ayahCount: 8 }, { n: 103, name: "\u0627\u0644\u0639\u0635\u0631", type: "\u0645\u0643\u064A\u0629", ayahCount: 3 }, { n: 104, name: "\u0627\u0644\u0647\u0645\u0632\u0629", type: "\u0645\u0643\u064A\u0629", ayahCount: 9 }, { n: 105, name: "\u0627\u0644\u0641\u064A\u0644", type: "\u0645\u0643\u064A\u0629", ayahCount: 5 }, { n: 106, name: "\u0642\u0631\u064A\u0634", type: "\u0645\u0643\u064A\u0629", ayahCount: 4 }, { n: 107, name: "\u0627\u0644\u0645\u0627\u0639\u0648\u0646", type: "\u0645\u0643\u064A\u0629", ayahCount: 7 }, { n: 108, name: "\u0627\u0644\u0643\u0648\u062B\u0631", type: "\u0645\u0643\u064A\u0629", ayahCount: 3 }, { n: 109, name: "\u0627\u0644\u0643\u0627\u0641\u0631\u0648\u0646", type: "\u0645\u0643\u064A\u0629", ayahCount: 6 }, { n: 110, name: "\u0627\u0644\u0646\u0635\u0631", type: "\u0645\u062F\u0646\u064A\u0629", ayahCount: 3 }, { n: 111, name: "\u0627\u0644\u0645\u0633\u062F", type: "\u0645\u0643\u064A\u0629", ayahCount: 5 }, { n: 112, name: "\u0627\u0644\u0625\u062E\u0644\u0627\u0635", type: "\u0645\u0643\u064A\u0629", ayahCount: 4 }, { n: 113, name: "\u0627\u0644\u0641\u0644\u0642", type: "\u0645\u0643\u064A\u0629", ayahCount: 5 }, { n: 114, name: "\u0627\u0644\u0646\u0627\u0633", type: "\u0645\u0643\u064A\u0629", ayahCount: 6 }];
@@ -13075,12 +13112,12 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
   ];
   var formatKm = (km) => arNum(Math.round(km).toLocaleString("en-US"));
   function Qibla() {
-    const [geo, setGeo] = (0, import_react31.useState)(null);
-    const [geoState, setGeoState] = (0, import_react31.useState)("idle");
-    const [heading, setHeading] = (0, import_react31.useState)(null);
-    const [accuracy, setAccuracy] = (0, import_react31.useState)(null);
-    const [compass, setCompass] = (0, import_react31.useState)("off");
-    const handlerRef = (0, import_react31.useRef)(null);
+    const [geo, setGeo] = (0, import_react32.useState)(null);
+    const [geoState, setGeoState] = (0, import_react32.useState)("idle");
+    const [heading, setHeading] = (0, import_react32.useState)(null);
+    const [accuracy, setAccuracy] = (0, import_react32.useState)(null);
+    const [compass, setCompass] = (0, import_react32.useState)("off");
+    const handlerRef = (0, import_react32.useRef)(null);
     const askLocation = () => {
       if (typeof navigator === "undefined" || !navigator.geolocation) {
         setGeoState("error");
@@ -13137,7 +13174,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       window.addEventListener("deviceorientation", handler, true);
       setCompass("on");
     };
-    (0, import_react31.useEffect)(() => {
+    (0, import_react32.useEffect)(() => {
       return () => {
         const handler = handlerRef.current;
         if (!handler) return;
@@ -13248,7 +13285,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
   }
 
   // src/Prayer.tsx
-  var import_react32 = __toESM(require_react());
+  var import_react33 = __toESM(require_react());
 
   // src/prayer-math.ts
   var METHODS = [
@@ -13412,9 +13449,9 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     const [cityId, setCityId] = useDeviceState("qg.prayer.city.v1", DEFAULT_CITY.id);
     const [methodId, setMethodId] = useDeviceState("qg.prayer.method.v1", DEFAULT_METHOD.id);
     const [place, setPlace] = useDeviceState("qg.prayer.place.v1", null);
-    const [now, setNow] = (0, import_react32.useState)(() => /* @__PURE__ */ new Date());
-    const [askState, setAskState] = (0, import_react32.useState)("idle");
-    (0, import_react32.useEffect)(() => {
+    const [now, setNow] = (0, import_react33.useState)(() => /* @__PURE__ */ new Date());
+    const [askState, setAskState] = (0, import_react33.useState)("idle");
+    (0, import_react33.useEffect)(() => {
       const timer = window.setInterval(() => setNow(/* @__PURE__ */ new Date()), 15e3);
       const onVisible = () => setNow(/* @__PURE__ */ new Date());
       document.addEventListener("visibilitychange", onVisible);
@@ -13719,7 +13756,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
   };
 
   // src/Collection.tsx
-  var import_react33 = __toESM(require_react());
+  var import_react34 = __toESM(require_react());
 
   // src/collection-data.ts
   var cache = /* @__PURE__ */ new Map();
@@ -13757,14 +13794,14 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
   var megabytes2 = (bytes) => `${arNum((bytes / 1048576).toFixed(1))} \u0645\u064A\u062C\u0627`;
   var PAGE = 40;
   function CollectionScreen({ collection }) {
-    const [size, setSize] = (0, import_react33.useState)(null);
-    const [checked, setChecked] = (0, import_react33.useState)(false);
-    const [state, setState] = (0, import_react33.useState)("idle");
-    const [data2, setData] = (0, import_react33.useState)(null);
-    const [query, setQuery] = (0, import_react33.useState)("");
-    const [section, setSection] = (0, import_react33.useState)(0);
-    const [shown, setShown] = (0, import_react33.useState)(PAGE);
-    (0, import_react33.useEffect)(() => {
+    const [size, setSize] = (0, import_react34.useState)(null);
+    const [checked, setChecked] = (0, import_react34.useState)(false);
+    const [state, setState] = (0, import_react34.useState)("idle");
+    const [data2, setData] = (0, import_react34.useState)(null);
+    const [query, setQuery] = (0, import_react34.useState)("");
+    const [section, setSection] = (0, import_react34.useState)(0);
+    const [shown, setShown] = (0, import_react34.useState)(PAGE);
+    (0, import_react34.useEffect)(() => {
       let alive = true;
       collectionSize(collection.file).then((bytes) => {
         if (!alive) return;
@@ -13785,13 +13822,13 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
         setState("error");
       }
     };
-    const index = (0, import_react33.useMemo)(() => data2 ? data2.hadiths.map((item) => ({ item, hay: plain(item.text) })) : [], [data2]);
-    const results = (0, import_react33.useMemo)(() => {
+    const index = (0, import_react34.useMemo)(() => data2 ? data2.hadiths.map((item) => ({ item, hay: plain(item.text) })) : [], [data2]);
+    const results = (0, import_react34.useMemo)(() => {
       if (!index.length) return [];
       const needle = plain(query.trim());
       return index.filter((row) => section ? row.item.sec === section : true).filter((row) => needle ? row.hay.includes(needle) : true).slice(0, shown).map((row) => row.item);
     }, [index, query, section, shown]);
-    (0, import_react33.useEffect)(() => setShown(PAGE), [query, section]);
+    (0, import_react34.useEffect)(() => setShown(PAGE), [query, section]);
     if (state !== "ready" || !data2) {
       return /* @__PURE__ */ (0, import_jsx_runtime30.jsxs)("div", { className: "qg-view", children: [
         /* @__PURE__ */ (0, import_jsx_runtime30.jsxs)("div", { className: "qg-hero", children: [
@@ -13809,7 +13846,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
           size ? /* @__PURE__ */ (0, import_jsx_runtime30.jsx)("p", { className: "qg-note qg-note-center", children: `\u062D\u062C\u0645 \u0627\u0644\u062A\u0646\u0632\u064A\u0644 ${megabytes2(size)}\u060C \u0648\u0628\u0639\u062F\u0647\u0627 \u064A\u0642\u0631\u0623 \u0645\u0646 \u063A\u064A\u0631 \u0646\u062A.` }) : null,
           checked && size === null ? /* @__PURE__ */ (0, import_jsx_runtime30.jsxs)(import_jsx_runtime30.Fragment, { children: [
             /* @__PURE__ */ (0, import_jsx_runtime30.jsx)("p", { className: "qg-note qg-note-center", children: "\u0627\u0644\u0645\u062C\u0645\u0648\u0639\u0629 \u062F\u064A \u0628\u062A\u062A\u0641\u062A\u062D \u0645\u0646 \u0646\u0633\u062E\u0629 GitHub\u060C \u0644\u0623\u0646 \u0627\u0644\u0635\u0641\u062D\u0629 \u0627\u0644\u0645\u0633\u062A\u0636\u0627\u0641\u0629 \u0645\u0634 \u0628\u062A\u0642\u062F\u0651\u0645 \u0645\u0644\u0641 \u0627\u0644\u062A\u0646\u0632\u064A\u0644." }),
-            /* @__PURE__ */ (0, import_jsx_runtime30.jsx)("a", { className: "qg-qibla-cta", href: "https://alielattar236.github.io/quran/", target: "_blank", rel: "noreferrer", children: "\u0627\u0641\u062A\u062D \u0645\u0646 \u0644\u064A\u0646\u0643 GitHub" })
+            /* @__PURE__ */ (0, import_jsx_runtime30.jsx)("a", { className: "qg-qibla-cta qg-qibla-cta-link", href: "https://alielattar236.github.io/quran/", target: "_blank", rel: "noreferrer", children: "\u0627\u0641\u062A\u062D \u0645\u0646 \u0644\u064A\u0646\u0643 GitHub" })
           ] }) : /* @__PURE__ */ (0, import_jsx_runtime30.jsx)("button", { type: "button", className: "qg-qibla-cta", onClick: start, disabled: state === "loading" || !size, children: state === "loading" ? "\u0628\u064A\u0646\u0632\u0644\u2026" : "\u0646\u0632\u0651\u0644 \u0648\u0627\u0641\u062A\u062D" }),
           state === "error" ? /* @__PURE__ */ (0, import_jsx_runtime30.jsx)("p", { className: "qg-note qg-note-center", children: "\u0627\u0644\u062A\u0646\u0632\u064A\u0644 \u0645\u0634 \u0631\u0627\u0636\u064A \u064A\u0634\u062A\u063A\u0644. \u062C\u0631\u0651\u0628 \u062A\u0627\u0646\u064A \u0644\u0645\u0627 \u0627\u0644\u0627\u062A\u0635\u0627\u0644 \u064A\u0631\u062C\u0639." }) : null,
           /* @__PURE__ */ (0, import_jsx_runtime30.jsxs)("p", { className: "qg-note qg-note-center", children: [
@@ -13996,7 +14033,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
   }
 
   // src/wird.ts
-  var import_react34 = __toESM(require_react());
+  var import_react35 = __toESM(require_react());
   var WIRD_KEY = "qg.wird.v1";
   var DEFAULT_WIRD = { mode: "pages", pages: 2, ayahs: 10, cursor: { s: 1, a: 1 }, done: [] };
   var LAST_PAGE = MUSHAF_PAGES.length;
@@ -14120,12 +14157,12 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     }
   }
   function useWird() {
-    const [wird, setWird] = (0, import_react34.useState)(() => readWird() ?? DEFAULT_WIRD);
-    (0, import_react34.useEffect)(() => {
+    const [wird, setWird] = (0, import_react35.useState)(() => readWird() ?? DEFAULT_WIRD);
+    (0, import_react35.useEffect)(() => {
       const stored = readWird();
       if (stored) setWird(stored);
     }, []);
-    const save = (0, import_react34.useCallback)((next) => {
+    const save = (0, import_react35.useCallback)((next) => {
       setWird(next);
       writeWird(next);
     }, []);
@@ -14209,9 +14246,9 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       strokeLinejoin: "round"
     }
   ) });
-  var PlayerContext = (0, import_react35.createContext)(null);
+  var PlayerContext = (0, import_react36.createContext)(null);
   var usePlayer = () => {
-    const value = (0, import_react35.useContext)(PlayerContext);
+    const value = (0, import_react36.useContext)(PlayerContext);
     if (!value) throw new Error("player missing");
     return value;
   };
@@ -14262,22 +14299,22 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     autoplay,
     setAutoplay
   }) {
-    const audioRef = (0, import_react35.useRef)(null);
-    const cacheRef = (0, import_react35.useRef)(null);
-    const graphRef = (0, import_react35.useRef)(null);
-    const [track, setTrack] = (0, import_react35.useState)(null);
-    const [playing, setPlaying] = (0, import_react35.useState)(false);
-    const [loading, setLoading] = (0, import_react35.useState)(null);
-    const [loadingMb, setLoadingMb] = (0, import_react35.useState)(null);
-    const [time, setTime] = (0, import_react35.useState)(0);
-    const [duration, setDuration] = (0, import_react35.useState)(0);
-    const [error, setError] = (0, import_react35.useState)(null);
-    const [previewing, setPreviewing] = (0, import_react35.useState)(false);
-    const [previewBytes, setPreviewBytes] = (0, import_react35.useState)(null);
+    const audioRef = (0, import_react36.useRef)(null);
+    const cacheRef = (0, import_react36.useRef)(null);
+    const graphRef = (0, import_react36.useRef)(null);
+    const [track, setTrack] = (0, import_react36.useState)(null);
+    const [playing, setPlaying] = (0, import_react36.useState)(false);
+    const [loading, setLoading] = (0, import_react36.useState)(null);
+    const [loadingMb, setLoadingMb] = (0, import_react36.useState)(null);
+    const [time, setTime] = (0, import_react36.useState)(0);
+    const [duration, setDuration] = (0, import_react36.useState)(0);
+    const [error, setError] = (0, import_react36.useState)(null);
+    const [previewing, setPreviewing] = (0, import_react36.useState)(false);
+    const [previewBytes, setPreviewBytes] = (0, import_react36.useState)(null);
     const [echoOn, setEchoOn, echoSaved] = useDeviceState("qg.echo.v1", false);
     const [echoAmount, setEchoAmount, echoAmountSaved] = useDeviceState("qg.echo.amount.v1", 0.42);
     const echo = { on: echoSaved.ready ? echoOn : false, amount: echoAmountSaved.ready ? echoAmount : 0.42 };
-    const ensureGraph = (0, import_react35.useCallback)(() => {
+    const ensureGraph = (0, import_react36.useCallback)(() => {
       if (graphRef.current) return graphRef.current;
       const audio = audioRef.current;
       if (!audio) return null;
@@ -14303,7 +14340,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       graphRef.current = { ctx, dry, wet };
       return graphRef.current;
     }, []);
-    const applyEcho = (0, import_react35.useCallback)(
+    const applyEcho = (0, import_react36.useCallback)(
       (on2, amount) => {
         const graph = ensureGraph();
         if (!graph) return;
@@ -14315,7 +14352,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       },
       [ensureGraph]
     );
-    const preview = (0, import_react35.useCallback)(
+    const preview = (0, import_react36.useCallback)(
       async (surah) => {
         const reciter = reciterById(reciterId);
         if (!reciter.surahs.includes(surah)) {
@@ -14348,7 +14385,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       },
       [reciterId, applyEcho, echo.on, echo.amount]
     );
-    const play = (0, import_react35.useCallback)(
+    const play = (0, import_react36.useCallback)(
       async (surah, requestedReciter) => {
         setPreviewing(false);
         setPreviewBytes(null);
@@ -14390,16 +14427,16 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       },
       [reciterId, applyEcho, echo.on, echo.amount]
     );
-    const nextSurah = (0, import_react35.useMemo)(() => {
+    const nextSurah = (0, import_react36.useMemo)(() => {
       if (!track) return null;
       const reciter = reciterById(track.reciterId);
       const later = reciter.surahs.filter((n) => n > track.surah);
       return later.length ? later[0] : null;
     }, [track]);
-    const goNext = (0, import_react35.useCallback)(() => {
+    const goNext = (0, import_react36.useCallback)(() => {
       if (nextSurah) void play(nextSurah);
     }, [nextSurah, play]);
-    const toggle = (0, import_react35.useCallback)(() => {
+    const toggle = (0, import_react36.useCallback)(() => {
       const audio = audioRef.current;
       if (!audio) return;
       if (!track) {
@@ -14409,13 +14446,13 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       if (audio.paused) void audio.play().catch(() => setError("\u0645\u0634 \u0642\u0627\u062F\u0631 \u0623\u0634\u063A\u0651\u0644 \u0627\u0644\u0635\u0648\u062A. \u062C\u0631\u0651\u0628 \u062A\u0627\u0646\u064A."));
       else audio.pause();
     }, [track, play]);
-    const seek = (0, import_react35.useCallback)((seconds) => {
+    const seek = (0, import_react36.useCallback)((seconds) => {
       const audio = audioRef.current;
       if (!audio) return;
       audio.currentTime = seconds;
       setTime(seconds);
     }, []);
-    (0, import_react35.useEffect)(() => {
+    (0, import_react36.useEffect)(() => {
       const audio = audioRef.current;
       if (!audio) return;
       const onEnded = () => {
@@ -14575,7 +14612,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
   }
   function WirdCard() {
     const [state, setWird] = useWird();
-    const [editing, setEditing] = (0, import_react35.useState)(false);
+    const [editing, setEditing] = (0, import_react36.useState)(false);
     const today = cairoDate();
     const portion = portionFor(state);
     const doneToday = state.done.includes(today);
@@ -14680,12 +14717,36 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     const minutes = Math.floor(total % 3600 / 60);
     return hours > 0 ? `${arNum(hours)} \u0633 ${arNum(minutes)} \u062F` : `${arNum(minutes)} \u062F`;
   }
+  function InstallChip() {
+    const { available, install } = useInstallPrompt();
+    const [installed, setInstalled] = (0, import_react36.useState)(
+      () => typeof window !== "undefined" && window.matchMedia("(display-mode: standalone)").matches
+    );
+    (0, import_react36.useEffect)(() => {
+      const mode = window.matchMedia("(display-mode: standalone)");
+      const update = () => setInstalled(mode.matches);
+      mode.addEventListener("change", update);
+      window.addEventListener("appinstalled", update);
+      return () => {
+        mode.removeEventListener("change", update);
+        window.removeEventListener("appinstalled", update);
+      };
+    }, []);
+    if (installed) return null;
+    return /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)("div", { className: "qg-install", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)("div", { className: "qg-install-copy", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("p", { className: "qg-install-title", children: "\u062E\u0644\u0651\u064A\u0647 \u062A\u0637\u0628\u064A\u0642" }),
+        /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("p", { className: "qg-install-sub", children: available ? "\u0623\u064A\u0642\u0648\u0646\u0629 \u0639\u0644\u0649 \u0627\u0644\u0634\u0627\u0634\u0629\u060C \u0648\u064A\u0641\u062A\u062D \u0645\u0646 \u063A\u064A\u0631 \u0634\u0631\u064A\u0637 \u0627\u0644\u0639\u0646\u0648\u0627\u0646\u060C \u0648\u064A\u0642\u0631\u0623 \u0645\u0646 \u063A\u064A\u0631 \u0646\u062A." : "\u0645\u0646 \u0642\u0627\u0626\u0645\u0629 \u0627\u0644\u0645\u062A\u0635\u0641\u062D \u22EE \u0627\u062E\u062A\u0627\u0631 \xAB\u062A\u062B\u0628\u064A\u062A \u0627\u0644\u062A\u0637\u0628\u064A\u0642\xBB\u060C \u0648\u0628\u0639\u062F\u0647\u0627 \u0628\u064A\u0641\u062A\u062D \u0645\u0646 \u063A\u064A\u0631 \u0634\u0631\u064A\u0637 \u0627\u0644\u0639\u0646\u0648\u0627\u0646." })
+      ] }),
+      available ? /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("button", { type: "button", className: "qg-install-btn", onClick: () => void install(), children: "\u062A\u062B\u0628\u064A\u062A" }) : null
+    ] });
+  }
   function HomeHead() {
     const [cityId] = useDeviceState("qg.prayer.city.v1", DEFAULT_CITY.id);
     const [methodId] = useDeviceState("qg.prayer.method.v1", DEFAULT_METHOD.id);
     const [place] = useDeviceState("qg.prayer.place.v1", null);
-    const [now, setNow] = (0, import_react35.useState)(() => /* @__PURE__ */ new Date());
-    (0, import_react35.useEffect)(() => {
+    const [now, setNow] = (0, import_react36.useState)(() => /* @__PURE__ */ new Date());
+    (0, import_react36.useEffect)(() => {
       const timer = window.setInterval(() => setNow(/* @__PURE__ */ new Date()), 3e4);
       return () => window.clearInterval(timer);
     }, []);
@@ -14711,7 +14772,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
   }
   function TileGrid() {
     return /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("div", { className: "qg-tiles", children: HOME_TILES.map((tile) => /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)(Link, { className: "qg-tile", to: tile.to, children: [
-      /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("span", { className: "qg-tile-art", children: TILE_ART[tile.icon] ? import_react35.default.createElement(TILE_ART[tile.icon], { id: `t-${tile.icon}` }) : null }),
+      /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("span", { className: "qg-tile-art", children: TILE_ART[tile.icon] ? import_react36.default.createElement(TILE_ART[tile.icon], { id: `t-${tile.icon}` }) : null }),
       /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("span", { className: "qg-tile-label", children: tile.label })
     ] }, tile.to + tile.label)) });
   }
@@ -14724,14 +14785,14 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     const doneToday = state.done.includes(today);
     const folder = AYAH_FOLDERS[reciterId ?? DEFAULT_RECITER];
     const reciter = reciterById(reciterId ?? DEFAULT_RECITER);
-    const ayahs = (0, import_react35.useMemo)(() => portionAyahs(portion.from, portion.to), [portion.from.s, portion.from.a, portion.to.s, portion.to.a]);
-    const [bytes, setBytes] = (0, import_react35.useState)(null);
-    const [measuring, setMeasuring] = (0, import_react35.useState)(false);
-    const [playing, setPlaying] = (0, import_react35.useState)(false);
-    const [atIndex, setAtIndex] = (0, import_react35.useState)(0);
-    const [audioError, setAudioError] = (0, import_react35.useState)(false);
-    const audioRef = (0, import_react35.useRef)(null);
-    const finish = (0, import_react35.useCallback)(() => {
+    const ayahs = (0, import_react36.useMemo)(() => portionAyahs(portion.from, portion.to), [portion.from.s, portion.from.a, portion.to.s, portion.to.a]);
+    const [bytes, setBytes] = (0, import_react36.useState)(null);
+    const [measuring, setMeasuring] = (0, import_react36.useState)(false);
+    const [playing, setPlaying] = (0, import_react36.useState)(false);
+    const [atIndex, setAtIndex] = (0, import_react36.useState)(0);
+    const [audioError, setAudioError] = (0, import_react36.useState)(false);
+    const audioRef = (0, import_react36.useRef)(null);
+    const finish = (0, import_react36.useCallback)(() => {
       setPlaying(false);
       setAtIndex(0);
       if (doneToday) return;
@@ -14744,7 +14805,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       setBytes(total);
       setMeasuring(false);
     };
-    const stop = (0, import_react35.useCallback)(() => {
+    const stop = (0, import_react36.useCallback)(() => {
       setPlaying(false);
       const audio = audioRef.current;
       if (audio) {
@@ -14752,7 +14813,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
         audio.src = "";
       }
     }, []);
-    const playFrom = (0, import_react35.useCallback)(
+    const playFrom = (0, import_react36.useCallback)(
       (index) => {
         if (!folder) return;
         const audio = audioRef.current ?? new Audio();
@@ -14781,7 +14842,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       },
       [ayahs, finish, folder]
     );
-    (0, import_react35.useEffect)(() => () => stop(), [stop]);
+    (0, import_react36.useEffect)(() => () => stop(), [stop]);
     const startListening = () => {
       setAudioError(false);
       setPlaying(true);
@@ -14841,17 +14902,17 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     ] });
   }
   function Home() {
-    const [query, setQuery] = (0, import_react35.useState)("");
+    const [query, setQuery] = (0, import_react36.useState)("");
     const [bookmarks] = useDeviceState("qg.bookmarks.v1", []);
     const [lastRead] = useDeviceState("qg.last.v1", null);
     const trimmed = query.trim();
-    const surahMatches = (0, import_react35.useMemo)(() => trimmed ? matchSurahs(trimmed) : [], [trimmed]);
-    const [verses, setVerses] = (0, import_react35.useState)({
+    const surahMatches = (0, import_react36.useMemo)(() => trimmed ? matchSurahs(trimmed) : [], [trimmed]);
+    const [verses, setVerses] = (0, import_react36.useState)({
       status: "idle",
       hits: [],
       total: 0
     });
-    (0, import_react35.useEffect)(() => {
+    (0, import_react36.useEffect)(() => {
       setVerses({ status: "idle", hits: [], total: 0 });
     }, [trimmed]);
     const runSearch = async () => {
@@ -14863,10 +14924,11 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
         setVerses({ status: "error", hits: [], total: 0 });
       }
     };
-    const markedSurahs = (0, import_react35.useMemo)(() => new Set((bookmarks ?? []).map((b) => b.n)), [bookmarks]);
+    const markedSurahs = (0, import_react36.useMemo)(() => new Set((bookmarks ?? []).map((b) => b.n)), [bookmarks]);
     const lastSurah = lastRead ? surahByNumber(lastRead.n) : void 0;
     return /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)("div", { className: "qg-view", children: [
       /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(HomeHead, {}),
+      /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(InstallChip, {}),
       /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(TileGrid, {}),
       /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(Greeting, {}),
       /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(NowPlaying, {}),
@@ -14948,7 +15010,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     const surah = surahByNumber(surahNumber);
     const reciter = reciterById(player.track?.reciterId ?? reciterId ?? DEFAULT_RECITER);
     const isCurrent = !player.track || player.track.surah === currentSurah;
-    const [ask, setAsk] = (0, import_react35.useState)(null);
+    const [ask, setAsk] = (0, import_react36.useState)(null);
     const onPlay = () => {
       if (isCurrent && player.track) {
         player.toggle();
@@ -15105,10 +15167,10 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     const [lastRead, setLastRead, lastSaved] = useDeviceState("qg.last.v1", null);
     const [wird] = useWird();
     const [reciterId] = useDeviceState("qg.reciter.v1", DEFAULT_RECITER);
-    const [ayahs, setAyahs] = (0, import_react35.useState)(() => cachedSurahText(surah.n));
-    const [textError, setTextError] = (0, import_react35.useState)(false);
-    const [attempt, setAttempt] = (0, import_react35.useState)(0);
-    (0, import_react35.useEffect)(() => {
+    const [ayahs, setAyahs] = (0, import_react36.useState)(() => cachedSurahText(surah.n));
+    const [textError, setTextError] = (0, import_react36.useState)(false);
+    const [attempt, setAttempt] = (0, import_react36.useState)(0);
+    (0, import_react36.useEffect)(() => {
       let cancelled = false;
       const ready = cachedSurahText(surah.n);
       if (ready) {
@@ -15127,12 +15189,12 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
         cancelled = true;
       };
     }, [surah.n, attempt]);
-    (0, import_react35.useEffect)(() => {
+    (0, import_react36.useEffect)(() => {
       if (lastSaved.ready && lastRead?.n !== surah.n) setLastRead({ n: surah.n, a: 1 });
     }, [surah.n, lastSaved.ready, lastRead?.n, setLastRead]);
     const wirdSurah = wird?.cursor.s;
     const wirdAyah = wird?.cursor.a;
-    (0, import_react35.useEffect)(() => {
+    (0, import_react36.useEffect)(() => {
       if (!ayahs || wirdSurah !== surah.n || !wirdAyah) return;
       const target = document.getElementById(`ay-${wirdAyah}`);
       if (target) target.scrollIntoView({ block: "center" });
@@ -15263,7 +15325,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     ] });
   }
   function DhikrCard({ text, repeat }) {
-    const [count, setCount] = (0, import_react35.useState)(0);
+    const [count, setCount] = (0, import_react36.useState)(0);
     const done = count >= repeat;
     return /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)("article", { className: `qg-dhikr${done ? " is-done" : ""}`, children: [
       /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("p", { className: "qg-dhikr-text", children: text }),
@@ -15463,8 +15525,8 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     const [bg, setBg, bgSaved] = useDeviceState("qg.bg.v1", "navy");
     const [accentId, setAccentId, accentSaved] = useDeviceState("qg.accent.v1", "blue");
     const { pathname } = useLocation();
-    const [mounted, setMounted] = (0, import_react35.useState)(false);
-    (0, import_react35.useEffect)(() => {
+    const [mounted, setMounted] = (0, import_react36.useState)(false);
+    (0, import_react36.useEffect)(() => {
       setMounted(true);
     }, []);
     const activeBg = bgSaved.ready && isBg(bg) ? bg : "navy";
@@ -15513,10 +15575,10 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     const [reciterId] = useDeviceState("qg.reciter.v1", DEFAULT_RECITER);
     const reciter = reciterById(reciterId ?? DEFAULT_RECITER);
     const player = usePlayer();
-    const [sizes, setSizes] = (0, import_react35.useState)({});
-    const [pending, setPending] = (0, import_react35.useState)(false);
-    const [started, setStarted] = (0, import_react35.useState)(false);
-    (0, import_react35.useEffect)(() => {
+    const [sizes, setSizes] = (0, import_react36.useState)({});
+    const [pending, setPending] = (0, import_react36.useState)(false);
+    const [started, setStarted] = (0, import_react36.useState)(false);
+    (0, import_react36.useEffect)(() => {
       if (!started) return;
       let cancelled = false;
       const list2 = [...reciter.surahs].sort((a, b) => a - b);
@@ -15610,11 +15672,11 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
   function Greeting() {
     const [enabled, setEnabled, enabledSaved] = useDeviceState("qg.greet.v1", true);
     const player = usePlayer();
-    const text = (0, import_react35.useMemo)(greetingText, []);
+    const text = (0, import_react36.useMemo)(greetingText, []);
     const on2 = enabledSaved.ready ? enabled : true;
-    const [voice, setVoice] = (0, import_react35.useState)(null);
-    const [voiceChecked, setVoiceChecked] = (0, import_react35.useState)(false);
-    (0, import_react35.useEffect)(() => {
+    const [voice, setVoice] = (0, import_react36.useState)(null);
+    const [voiceChecked, setVoiceChecked] = (0, import_react36.useState)(false);
+    (0, import_react36.useEffect)(() => {
       if (typeof window === "undefined" || !("speechSynthesis" in window)) {
         setVoiceChecked(true);
         return;
@@ -15629,7 +15691,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       synth.addEventListener("voiceschanged", pick);
       return () => synth.removeEventListener("voiceschanged", pick);
     }, []);
-    const speak = (0, import_react35.useCallback)(() => {
+    const speak = (0, import_react36.useCallback)(() => {
       if (!on2 || !voice || typeof window === "undefined") return;
       if (player.playing) return;
       const synth = window.speechSynthesis;
@@ -15642,7 +15704,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       utterance.volume = 0.9;
       synth.speak(utterance);
     }, [on2, voice, text, player.playing]);
-    (0, import_react35.useEffect)(() => {
+    (0, import_react36.useEffect)(() => {
       if (!on2 || !voice || typeof window === "undefined") return;
       const once = () => speak();
       window.addEventListener("pointerdown", once, { once: true });
@@ -15676,7 +15738,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     ] });
   }
   function Browse({ marked }) {
-    const [filter, setFilter] = (0, import_react35.useState)("all");
+    const [filter, setFilter] = (0, import_react36.useState)("all");
     const filters = [
       { id: "all", label: "\u0627\u0644\u0643\u0644" },
       { id: "\u0645\u0643\u064A\u0629", label: "\u0645\u0643\u064A\u0629" },
@@ -15715,8 +15777,8 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     ] });
   }
   function ReadingProgress() {
-    const [percent, setPercent] = (0, import_react35.useState)(0);
-    (0, import_react35.useEffect)(() => {
+    const [percent, setPercent] = (0, import_react36.useState)(0);
+    (0, import_react36.useEffect)(() => {
       const read = () => {
         const doc = document.documentElement;
         const max = doc.scrollHeight - window.innerHeight;
