@@ -15262,14 +15262,16 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     const total = lesson.b - lesson.a + 1;
     const rows = text ?? [];
     const shown = Math.min(lesson.shown, total);
-    const pos = Math.min(shown, total - 1);
     const [mode, setMode] = (0, import_react36.useState)(() => getAsr() ? "listen" : "reveal");
     const [listening, setListening] = (0, import_react36.useState)(false);
     const [states, setStates] = (0, import_react36.useState)([]);
     const [note, setNote] = (0, import_react36.useState)("");
+    const [halt, setHalt] = (0, import_react36.useState)(null);
     const alignerRef = (0, import_react36.useRef)(null);
     const cursorRef = (0, import_react36.useRef)(0);
+    const offsetRef = (0, import_react36.useRef)(0);
     const asrRef = (0, import_react36.useRef)(null);
+    const wordRefs = (0, import_react36.useRef)([]);
     (0, import_react36.useEffect)(() => {
       const cached = cachedSurahText(surahNumber);
       if (cached) {
@@ -15284,14 +15286,25 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
         alive = false;
       };
     }, [surahNumber]);
-    const body = rows[lesson.a + pos - 1] ?? "";
-    const words = (0, import_react36.useMemo)(() => body.split(/\s+/).filter(Boolean), [body]);
-    const wordKey = words.join(" ");
-    (0, import_react36.useEffect)(() => {
-      alignerRef.current = new Aligner(words);
+    const passage = (0, import_react36.useMemo)(() => {
+      const out = [];
+      for (let i = 0; i < total; i += 1) {
+        const num = lesson.a + i;
+        (rows[num - 1] ?? "").split(/\s+/).filter(Boolean).forEach((word) => out.push({ ayah: num, text: word }));
+      }
+      return out;
+    }, [rows, lesson.a, total]);
+    const passageKey = passage.map((word) => word.text).join(" ");
+    const buildAligner = (from) => {
+      offsetRef.current = from;
       cursorRef.current = 0;
-      setStates(words.map(() => "pending"));
-    }, [wordKey]);
+      alignerRef.current = new Aligner(passage.slice(from).map((word) => word.text));
+    };
+    (0, import_react36.useEffect)(() => {
+      buildAligner(0);
+      setStates(passage.map(() => "pending"));
+      setHalt(null);
+    }, [passageKey]);
     (0, import_react36.useEffect)(() => () => asrRef.current?.stop(), []);
     const setShown = (n) => {
       if (!ready) return;
@@ -15301,6 +15314,31 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
         )
       );
     };
+    const stateAt = (index) => {
+      if (index < offsetRef.current) return "hit";
+      return states[index - offsetRef.current] ?? "pending";
+    };
+    const lastHit = (() => {
+      for (let i = states.length - 1; i >= 0; i -= 1) if (states[i] === "hit") return offsetRef.current + i;
+      return -1;
+    })();
+    (0, import_react36.useEffect)(() => {
+      const el2 = wordRefs.current[lastHit];
+      if (el2 && el2.scrollIntoView) el2.scrollIntoView({ block: "center", behavior: "smooth" });
+    }, [lastHit]);
+    const doneAyahs = (0, import_react36.useMemo)(() => {
+      let done = 0;
+      for (let i = 0; i < total; i += 1) {
+        const num = lesson.a + i;
+        const indexes = passage.map((word, index) => ({ word, index })).filter((row) => row.word.ayah === num);
+        if (indexes.length && indexes.every((row) => stateAt(row.index) === "hit")) done += 1;
+        else break;
+      }
+      return done;
+    }, [states, passage, total, lesson.a]);
+    (0, import_react36.useEffect)(() => {
+      if (doneAyahs > shown) setShown(doneAyahs);
+    }, [doneAyahs]);
     const feed = (heard) => {
       const aligner = alignerRef.current;
       if (!aligner) return;
@@ -15309,9 +15347,19 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
         if (aligner.feed(heard[i])) changed = true;
       }
       cursorRef.current = heard.length;
-      if (changed) setStates(aligner.result.states);
+      if (!changed) return;
+      const result = aligner.result;
+      setStates(result.states);
+      const missed = result.states.findIndex((state) => state === "missed");
+      if (missed >= 0) {
+        const absolute = offsetRef.current + missed;
+        asrRef.current?.stop();
+        setListening(false);
+        setHalt(absolute);
+        setNote(`\u062A\u0648\u0642\u0651\u0641 \u2014 \u0627\u0644\u0635\u0648\u0627\u0628 \xAB${passage[absolute]?.text ?? ""}\xBB`);
+      }
     };
-    const startListening = async () => {
+    const startListening = async (from) => {
       const asr = getAsr();
       if (!asr) {
         setMode("reveal");
@@ -15319,10 +15367,10 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
         return;
       }
       asrRef.current = asr;
-      alignerRef.current = new Aligner(words);
-      cursorRef.current = 0;
-      setStates(words.map(() => "pending"));
+      buildAligner(from);
+      setStates(passage.slice(from).map(() => "pending"));
       setNote("");
+      setHalt(null);
       setListening(true);
       try {
         await asr.start(
@@ -15332,9 +15380,9 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
             onError: (code) => {
               setListening(false);
               if (code === "not-allowed" || code === "service-not-allowed") setNote("\u0644\u0645 \u064A\u064F\u0633\u0645\u062D \u0628\u0627\u0633\u062A\u062E\u062F\u0627\u0645 \u0627\u0644\u0645\u064A\u0643\u0631\u0648\u0641\u0648\u0646.");
-              else if (code === "network") setNote("\u0627\u0644\u062A\u0639\u0631\u0651\u0641 \u0627\u0644\u0635\u0648\u062A\u064A \u064A\u062D\u062A\u0627\u062C \u0625\u0646\u062A\u0631\u0646\u062A. \u0627\u0633\u062A\u062E\u062F\u0645 \u0627\u0644\u0643\u0634\u0641 \u0627\u0644\u064A\u062F\u0648\u064A.");
+              else if (code === "network") setNote("\u0627\u0644\u062A\u0639\u0631\u0651\u0641 \u0627\u0644\u0635\u0648\u062A\u064A \u064A\u062D\u062A\u0627\u062C \u0625\u0646\u062A\u0631\u0646\u062A.");
               else if (code === "no-speech") setNote("\u0644\u0645 \u0623\u0633\u0645\u0639 \u0635\u0648\u062A\u064B\u0627. \u0623\u0639\u062F \u0627\u0644\u0645\u062D\u0627\u0648\u0644\u0629.");
-              else setNote("\u062A\u0639\u0630\u0651\u0631 \u0627\u0644\u062A\u0639\u0631\u0651\u0641 \u0639\u0644\u0649 \u0627\u0644\u0635\u0648\u062A. \u0627\u0633\u062A\u062E\u062F\u0645 \u0627\u0644\u0643\u0634\u0641 \u0627\u0644\u064A\u062F\u0648\u064A.");
+              else setNote("\u062A\u0639\u0630\u0651\u0631 \u0627\u0644\u062A\u0639\u0631\u0651\u0641 \u0639\u0644\u0649 \u0627\u0644\u0635\u0648\u062A.");
             },
             onEnd: () => setListening(false)
           },
@@ -15349,13 +15397,6 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       asrRef.current?.stop();
       setListening(false);
     };
-    const advance2 = () => {
-      stopListening();
-      setShown(shown + 1);
-    };
-    const hits = states.filter((state) => state === "hit").length;
-    const missed = states.filter((state) => state === "missed").length;
-    const complete = states.length > 0 && hits === states.length;
     return /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)("div", { className: "qg-view", children: [
       /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("button", { type: "button", className: "qg-back", onClick: onExit, children: "\u2039 \u0627\u0644\u062D\u0641\u0638" }),
       /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)("div", { className: "qg-hero", children: [
@@ -15371,28 +15412,52 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
           " \xB7 \u062A\u0645 ",
           arNum(shown),
           " \u0645\u0646 ",
-          arNum(total),
-          mode === "listen" && words.length ? ` \xB7 \u0623\u0635\u0628\u062A ${arNum(hits)} \u0645\u0646 ${arNum(words.length)}` : ""
+          arNum(total)
         ] }),
         /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(Ornament4, {})
       ] }),
       mode === "listen" ? /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)(import_jsx_runtime31.Fragment, { children: [
-        /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("div", { className: "qg-hifz-ayahs", children: /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)("div", { className: "qg-hifz-ayah is-open", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("span", { className: "qg-hifz-num is-static", children: arNum(lesson.a + pos) }),
-          /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("p", { className: "qg-ayah", children: /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("span", { className: "qg-ayah-text", children: words.map((word, index) => /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)("span", { className: `qg-word is-${states[index] ?? "pending"}`, children: [
-            word,
-            " "
-          ] }, `${index}-${word}`)) }) })
-        ] }) }),
+        /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("div", { className: "qg-hifz-ayahs qg-hifz-passage", children: Array.from({ length: total }, (_2, i) => {
+          const num = lesson.a + i;
+          const body = rows[num - 1] ?? "";
+          const words = body.split(/\s+/).filter(Boolean);
+          const firstIndex = passage.findIndex((word) => word.ayah === num);
+          return /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)("div", { className: `qg-hifz-ayah is-open${halt !== null && passage[halt]?.ayah === num ? " is-halt" : ""}`, children: [
+            /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("span", { className: "qg-hifz-num is-static", children: arNum(num) }),
+            /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("p", { className: "qg-ayah", children: /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("span", { className: "qg-ayah-text", children: words.map((word, index) => {
+              const absolute = firstIndex + index;
+              const state = stateAt(absolute);
+              return /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)(
+                "span",
+                {
+                  ref: (el2) => {
+                    wordRefs.current[absolute] = el2;
+                  },
+                  className: `qg-word is-${state}`,
+                  children: [
+                    word,
+                    " "
+                  ]
+                },
+                `${num}-${index}`
+              );
+            }) }) })
+          ] }, num);
+        }) }),
         /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)("div", { className: `qg-hifz-live${listening ? " is-on" : ""}`, children: [
           /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("span", { className: "qg-hifz-dot" }),
-          /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("span", { children: listening ? "\u064A\u0633\u0645\u0639 \u0627\u0644\u0622\u0646\u2026 \u0627\u0642\u0631\u0623 \u0628\u0627\u0644\u0635\u0648\u062A" : complete ? "\u0623\u062A\u0645\u0645\u062A \u0627\u0644\u0622\u064A\u0629" : "\u0627\u0644\u062A\u0633\u0645\u064A\u0639 \u0628\u0627\u0644\u0635\u0648\u062A" })
+          /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("span", { children: listening ? "\u064A\u0633\u0645\u0639 \u0627\u0644\u0622\u0646\u2026 \u0627\u0642\u0631\u0623 \u0628\u0627\u0644\u0635\u0648\u062A" : halt !== null ? "\u062A\u0648\u0642\u0651\u0641 \u0639\u0646\u062F \u0643\u0644\u0645\u0629" : "\u0627\u0644\u062A\u0633\u0645\u064A\u0639 \u0628\u0627\u0644\u0635\u0648\u062A" })
         ] }),
         note ? /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("p", { className: "qg-hifz-note", children: note }) : null,
-        /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)("div", { className: "qg-hifz-actions", children: [
-          listening ? /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("button", { type: "button", className: "qg-hifz-start is-live", onClick: stopListening, children: "\u0623\u0648\u0642\u0641 \u0627\u0644\u062A\u0633\u0645\u064A\u0639" }) : /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("button", { type: "button", className: "qg-hifz-start", onClick: startListening, children: hits || missed ? "\u0623\u0639\u062F \u0627\u0644\u062A\u0633\u0645\u064A\u0639" : "\u0627\u0628\u062F\u0623 \u0627\u0644\u062A\u0633\u0645\u064A\u0639" }),
-          /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("button", { type: "button", className: "qg-hifz-ghost", onClick: advance2, disabled: pos + 1 >= total && complete, children: "\u0627\u0644\u0622\u064A\u0629 \u0627\u0644\u062A\u0627\u0644\u064A\u0629" })
-        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("div", { className: "qg-hifz-actions", children: listening ? /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("button", { type: "button", className: "qg-hifz-start is-live", onClick: stopListening, children: "\u0623\u0648\u0642\u0641 \u0627\u0644\u062A\u0633\u0645\u064A\u0639" }) : /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(
+          "button",
+          {
+            type: "button",
+            className: "qg-hifz-start",
+            onClick: () => startListening(halt !== null ? halt : lastHit >= 0 ? lastHit : 0),
+            children: halt !== null ? "\u0623\u0643\u0645\u0644 \u0645\u0646 \u0647\u0646\u0627" : lastHit >= 0 ? "\u0623\u0639\u062F \u0627\u0644\u062A\u0633\u0645\u064A\u0639" : "\u0627\u0628\u062F\u0623 \u0627\u0644\u062A\u0633\u0645\u064A\u0639"
+          }
+        ) }),
         /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("button", { type: "button", className: "qg-hifz-switch", onClick: () => {
           stopListening();
           setMode("reveal");
