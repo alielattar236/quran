@@ -12509,22 +12509,43 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     } catch {
     }
   }
+  var listeners = /* @__PURE__ */ new Map();
+  function emit(key, value) {
+    const set = listeners.get(key);
+    if (!set) return;
+    set.forEach((listener) => listener(value));
+  }
   function useDeviceState(key, initial) {
     const [value, setValue] = (0, import_react30.useState)(() => readDevice(key, initial));
     const [ready, setReady] = (0, import_react30.useState)(false);
     (0, import_react30.useEffect)(() => {
       setValue(readDevice(key, initial));
       setReady(true);
+      const listener = (next) => setValue(next);
+      let set2 = listeners.get(key);
+      if (!set2) {
+        set2 = /* @__PURE__ */ new Set();
+        listeners.set(key, set2);
+      }
+      set2.add(listener);
+      const onStorage = (event) => {
+        if (event.key === key) setValue(readDevice(key, initial));
+      };
+      window.addEventListener("storage", onStorage);
+      return () => {
+        set2?.delete(listener);
+        window.removeEventListener("storage", onStorage);
+      };
     }, [key]);
     const set = (0, import_react30.useCallback)(
       (next) => {
-        setValue((prev) => {
-          const resolved = typeof next === "function" ? next(prev) : next;
-          writeDevice(key, resolved);
-          return resolved;
-        });
+        const current = readDevice(key, initial);
+        const resolved = typeof next === "function" ? next(current) : next;
+        writeDevice(key, resolved);
+        emit(key, resolved);
+        setValue(resolved);
       },
-      [key]
+      [key, initial]
     );
     return [value, set, { ready }];
   }
@@ -12792,8 +12813,8 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
   // src/install.ts
   var import_react31 = __toESM(require_react());
   var deferred = null;
-  var listeners = /* @__PURE__ */ new Set();
-  var announce = () => listeners.forEach((listener) => listener());
+  var listeners2 = /* @__PURE__ */ new Set();
+  var announce = () => listeners2.forEach((listener) => listener());
   if (typeof window !== "undefined") {
     window.addEventListener("beforeinstallprompt", (event) => {
       event.preventDefault();
@@ -12810,10 +12831,10 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     const [available, setAvailable] = (0, import_react31.useState)(() => !!deferred && !standalone());
     (0, import_react31.useEffect)(() => {
       const update = () => setAvailable(!!deferred && !standalone());
-      listeners.add(update);
+      listeners2.add(update);
       update();
       return () => {
-        listeners.delete(update);
+        listeners2.delete(update);
       };
     }, []);
     const install = (0, import_react31.useCallback)(async () => {
@@ -15140,51 +15161,6 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     }, []);
     return hosted;
   }
-  var timingCache = /* @__PURE__ */ new Map();
-  function parseTiming(raw) {
-    const holder = raw;
-    const list = Array.isArray(holder) ? holder : holder && Array.isArray(holder.scenes) ? holder.scenes : null;
-    if (!list) return null;
-    const out = [];
-    list.forEach((entry, i) => {
-      const item = entry;
-      const words = Array.isArray(item.words) ? item.words.map((word) => {
-        const w2 = word;
-        return { w: String(w2.w ?? w2.word ?? ""), start: Number(w2.start ?? 0), end: Number(w2.end ?? 0) };
-      }) : [];
-      out.push({
-        scene: Number(item.scene ?? item.index ?? i + 1),
-        duration: Number(item.duration ?? 0) || void 0,
-        words
-      });
-    });
-    return out;
-  }
-  function useStoryTiming(storyId, enabled) {
-    const [timing, setTiming] = (0, import_react35.useState)(() => timingCache.get(storyId) ?? null);
-    (0, import_react35.useEffect)(() => {
-      if (!enabled) {
-        setTiming(null);
-        return;
-      }
-      if (timingCache.has(storyId)) {
-        setTiming(timingCache.get(storyId) ?? null);
-        return;
-      }
-      let alive = true;
-      void fetchZippedText(`qisas-timing/${storyId}.zip`).then((text) => parseTiming(JSON.parse(text))).then((parsed) => {
-        timingCache.set(storyId, parsed);
-        if (alive) setTiming(parsed);
-      }).catch(() => {
-        timingCache.set(storyId, null);
-        if (alive) setTiming(null);
-      });
-      return () => {
-        alive = false;
-      };
-    }, [storyId, enabled]);
-    return timing;
-  }
   var POSITION_PREFIX = "qg-qisas-pos-";
   function readPosition(storyId) {
     try {
@@ -15210,11 +15186,11 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     } catch {
     }
   }
-  function sceneWords(paragraphs, timing) {
-    if (!timing || !timing.words.length) return null;
+  function sceneWords(paragraphs, timing2) {
+    if (!timing2 || !timing2.words.length) return null;
     const rows = paragraphs.map((para) => para.trim().split(/\s+/).filter(Boolean));
     const total = rows.reduce((sum, row) => sum + row.length, 0);
-    if (total !== timing.words.length) return null;
+    if (total !== timing2.words.length) return null;
     return rows;
   }
   function wordIndexAt(words, ms2) {
@@ -15240,18 +15216,6 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     const next = stories[index + 1];
     const narrationHosted2 = useNarrationHosted();
     const tracks = narrationHosted2 ? STORY_AUDIO[story.id] ?? [] : [];
-    const timing = useStoryTiming(story.id, tracks.length > 0);
-    const audioRef = (0, import_react35.useRef)(null);
-    const sceneRefs = (0, import_react35.useRef)([]);
-    const activeWord = (0, import_react35.useRef)(-1);
-    const lastSaved = (0, import_react35.useRef)(0);
-    const pendingSeek = (0, import_react35.useRef)(null);
-    const audioMode = (0, import_react35.useRef)("one");
-    const audioAtRef = (0, import_react35.useRef)(null);
-    const [audioAt, setAudioAt] = (0, import_react35.useState)(null);
-    const [audioOn, setAudioOn] = (0, import_react35.useState)(false);
-    const [audioFailed, setAudioFailed] = (0, import_react35.useState)(false);
-    const [resume, setResume] = (0, import_react35.useState)(null);
     const timingAt = (at3) => (timing ?? []).find((entry) => entry.scene === at3 + 1);
     const markWord = (at3, word) => {
       const host = sceneRefs.current[at3];
@@ -15934,7 +15898,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     autoplay,
     setAutoplay
   }) {
-    const audioRef = (0, import_react37.useRef)(null);
+    const audioRef2 = (0, import_react37.useRef)(null);
     const cacheRef = (0, import_react37.useRef)(null);
     const graphRef = (0, import_react37.useRef)(null);
     const [track, setTrack] = (0, import_react37.useState)(null);
@@ -15951,7 +15915,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     const echo = { on: echoSaved.ready ? echoOn : false, amount: echoAmountSaved.ready ? echoAmount : 0.42 };
     const ensureGraph = (0, import_react37.useCallback)(() => {
       if (graphRef.current) return graphRef.current;
-      const audio = audioRef.current;
+      const audio = audioRef2.current;
       if (!audio) return null;
       const Ctor = typeof window !== "undefined" ? window.AudioContext ?? window.webkitAudioContext : void 0;
       if (!Ctor) return null;
@@ -16007,7 +15971,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
           setPreviewBytes(clip.bytes);
           if (cacheRef.current) URL.revokeObjectURL(cacheRef.current.url);
           cacheRef.current = { key: `preview/${reciterId}/${surah}`, url: clip.url };
-          const audio = audioRef.current;
+          const audio = audioRef2.current;
           if (!audio) return;
           audio.src = clip.url;
           applyEcho(echo.on, echo.amount);
@@ -16048,7 +16012,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
             if (cacheRef.current) URL.revokeObjectURL(cacheRef.current.url);
             cacheRef.current = { key, url };
           }
-          const audio = audioRef.current;
+          const audio = audioRef2.current;
           if (!audio) return;
           audio.src = url;
           applyEcho(echo.on, echo.amount);
@@ -16072,7 +16036,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       if (nextSurah) void play(nextSurah);
     }, [nextSurah, play]);
     const toggle = (0, import_react37.useCallback)(() => {
-      const audio = audioRef.current;
+      const audio = audioRef2.current;
       if (!audio) return;
       if (!track) {
         void play(1);
@@ -16082,13 +16046,13 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       else audio.pause();
     }, [track, play]);
     const seek = (0, import_react37.useCallback)((seconds) => {
-      const audio = audioRef.current;
+      const audio = audioRef2.current;
       if (!audio) return;
       audio.currentTime = seconds;
       setTime(seconds);
     }, []);
     (0, import_react37.useEffect)(() => {
-      const audio = audioRef.current;
+      const audio = audioRef2.current;
       if (!audio) return;
       const onEnded = () => {
         setPlaying(false);
@@ -16141,7 +16105,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(
         "audio",
         {
-          ref: audioRef,
+          ref: audioRef2,
           preload: "auto",
           onPlay: () => setPlaying(true),
           onPause: () => setPlaying(false),
@@ -16797,15 +16761,15 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     const [progress, setProgress] = (0, import_react37.useState)(0);
     const [duration, setDuration] = (0, import_react37.useState)(0);
     const [error, setError] = (0, import_react37.useState)("");
-    const audioRef = (0, import_react37.useRef)(null);
+    const audioRef2 = (0, import_react37.useRef)(null);
     (0, import_react37.useEffect)(() => {
-      const el2 = audioRef.current;
+      const el2 = audioRef2.current;
       return () => {
         el2?.pause();
       };
     }, []);
     const toggle = (item) => {
-      const el2 = audioRef.current;
+      const el2 = audioRef2.current;
       if (!el2) return;
       if (current?.id === item.id) {
         if (playing) {
@@ -16876,7 +16840,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(
         "audio",
         {
-          ref: audioRef,
+          ref: audioRef2,
           preload: "none",
           onLoadedMetadata: (event) => setDuration(event.currentTarget.duration || 0),
           onTimeUpdate: (event) => setProgress(event.currentTarget.currentTime),
@@ -16911,7 +16875,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     const [audioError, setAudioError] = (0, import_react37.useState)(false);
     const [stored, setStored] = (0, import_react37.useState)(0);
     const [saving, setSaving] = (0, import_react37.useState)(null);
-    const audioRef = (0, import_react37.useRef)(null);
+    const audioRef2 = (0, import_react37.useRef)(null);
     const refreshStored = (0, import_react37.useCallback)(() => {
       if (!folder) return;
       void storedCount(folder, ayahs).then(setStored);
@@ -16947,7 +16911,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     };
     const stop = (0, import_react37.useCallback)(() => {
       setPlaying(false);
-      const audio = audioRef.current;
+      const audio = audioRef2.current;
       if (audio) {
         audio.pause();
         audio.src = "";
@@ -16956,8 +16920,8 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     const playFrom = (0, import_react37.useCallback)(
       (index) => {
         if (!folder) return;
-        const audio = audioRef.current ?? new Audio();
-        audioRef.current = audio;
+        const audio = audioRef2.current ?? new Audio();
+        audioRef2.current = audio;
         const item = ayahs[index];
         if (!item) {
           finish();
@@ -17317,7 +17281,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     const player = usePlayer();
     const [fontSize, setFontSize, fontSaved] = useDeviceState("qg.font.v1", 26);
     const [bookmarks, setBookmarks, bookmarksSaved] = useDeviceState("qg.bookmarks.v1", []);
-    const [lastRead, setLastRead, lastSaved] = useDeviceState("qg.last.v1", null);
+    const [lastRead, setLastRead, lastSaved2] = useDeviceState("qg.last.v1", null);
     const [wird] = useWird();
     const [reciterId] = useDeviceState("qg.reciter.v1", DEFAULT_RECITER);
     const [ayahs, setAyahs] = (0, import_react37.useState)(() => cachedSurahText(surah.n));
@@ -17348,8 +17312,8 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       };
     }, [surah.n, attempt]);
     (0, import_react37.useEffect)(() => {
-      if (lastSaved.ready && lastRead?.n !== surah.n) setLastRead({ n: surah.n, a: 1 });
-    }, [surah.n, lastSaved.ready, lastRead?.n, setLastRead]);
+      if (lastSaved2.ready && lastRead?.n !== surah.n) setLastRead({ n: surah.n, a: 1 });
+    }, [surah.n, lastSaved2.ready, lastRead?.n, setLastRead]);
     const wirdSurah = wird?.cursor.s;
     const wirdAyah = wird?.cursor.a;
     (0, import_react37.useEffect)(() => {
