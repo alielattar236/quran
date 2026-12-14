@@ -15132,12 +15132,13 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     }, [needed]);
     return text;
   }
+  var STORIES_VERSION = "76";
   var storiesCache = null;
   var storiesPromise = null;
   function loadStories() {
     if (storiesCache) return Promise.resolve(storiesCache);
     if (!storiesPromise) {
-      storiesPromise = fetch("qisas/stories.json").then((response) => response.json()).then((data2) => {
+      storiesPromise = fetch(`qisas/stories.json?v=${STORIES_VERSION}`).then((response) => response.json()).then((data2) => {
         storiesCache = data2;
         return data2;
       }).catch((error) => {
