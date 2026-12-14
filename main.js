@@ -12494,16 +12494,21 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
 
   // src/store.ts
   var import_react30 = __toESM(require_react());
+  var memory = /* @__PURE__ */ new Map();
   function readDevice(key, fallback) {
+    if (memory.has(key)) return memory.get(key);
     try {
       const raw = localStorage.getItem(key);
       if (raw === null) return fallback;
-      return JSON.parse(raw);
+      const parsed = JSON.parse(raw);
+      memory.set(key, parsed);
+      return parsed;
     } catch {
       return fallback;
     }
   }
   function writeDevice(key, value) {
+    memory.set(key, value);
     try {
       localStorage.setItem(key, JSON.stringify(value));
     } catch {
@@ -12529,7 +12534,9 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       }
       set2.add(listener);
       const onStorage = (event) => {
-        if (event.key === key) setValue(readDevice(key, initial));
+        if (event.key !== key) return;
+        memory.delete(key);
+        setValue(readDevice(key, initial));
       };
       window.addEventListener("storage", onStorage);
       return () => {
