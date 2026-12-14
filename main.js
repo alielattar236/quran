@@ -15096,22 +15096,30 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
   }
   function useStories() {
     const [stories, setStories] = (0, import_react36.useState)(storiesCache);
+    const [failed, setFailed] = (0, import_react36.useState)(false);
+    const [attempt, setAttempt] = (0, import_react36.useState)(0);
     (0, import_react36.useEffect)(() => {
       let alive = true;
+      setFailed(false);
       void loadStories().then(
         (data2) => {
           if (alive) setStories(data2);
         },
-        () => void 0
+        () => {
+          if (alive) setFailed(true);
+        }
       );
       return () => {
         alive = false;
       };
-    }, []);
-    return stories;
+    }, [attempt]);
+    return { stories, failed, retry: () => setAttempt((n) => n + 1) };
   }
-  function QisasLoading() {
-    return /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("div", { className: "qg-view", children: /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("p", { className: "qg-note qg-note-center", children: "\u062C\u0627\u0631\u064D \u0641\u062A\u062D \u0627\u0644\u0642\u0635\u0635\u2026" }) });
+  function QisasLoading({ failed, onRetry }) {
+    return /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "qg-view", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("p", { className: "qg-note qg-note-center", children: failed ? "\u062A\u0639\u0630\u0651\u0631 \u0641\u062A\u062D \u0627\u0644\u0642\u0635\u0635. \u062A\u0623\u0643\u0651\u062F \u0645\u0646 \u0627\u0644\u0627\u062A\u0635\u0627\u0644 \u062B\u0645 \u0623\u0639\u062F \u0627\u0644\u0645\u062D\u0627\u0648\u0644\u0629." : "\u062C\u0627\u0631\u064D \u0641\u062A\u062D \u0627\u0644\u0642\u0635\u0635\u2026" }),
+      failed ? /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("div", { className: "qg-qibla-actions", children: /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("button", { type: "button", className: "qg-qibla-cta", onClick: onRetry, children: "\u0623\u0639\u062F \u0627\u0644\u0645\u062D\u0627\u0648\u0644\u0629" }) }) : null
+    ] });
   }
   function storyTitle(story) {
     if (story.id === "muhammad") return "\u0645\u062D\u0645\u062F \u0635\u0644\u0649 \u0627\u0644\u0644\u0647 \u0639\u0644\u064A\u0647 \u0648\u0633\u0644\u0645";
@@ -15120,8 +15128,8 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     return `${story.name} \u0639\u0644\u064A\u0647 \u0627\u0644\u0633\u0644\u0627\u0645`;
   }
   function QisasIndex() {
-    const stories = useStories();
-    if (!stories) return /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(QisasLoading, {});
+    const { stories, failed, retry } = useStories();
+    if (!stories) return /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(QisasLoading, { failed, onRetry: retry });
     return /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "qg-view", children: [
       /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "qg-hero", children: [
         /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("h1", { className: "qg-h1", children: "\u0642\u0635\u0635 \u0627\u0644\u0623\u0646\u0628\u064A\u0627\u0621" }),
@@ -15170,8 +15178,8 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     ] });
   }
   function QisasStory() {
-    const stories = useStories();
-    if (!stories) return /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(QisasLoading, {});
+    const { stories, failed, retry } = useStories();
+    if (!stories) return /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(QisasLoading, { failed, onRetry: retry });
     return /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(QisasStoryBody, { stories });
   }
   function QisasStoryBody({ stories }) {
