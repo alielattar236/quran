@@ -7570,4 +7570,44 @@ body {
   font-weight: 700;
   cursor: pointer;
 }
+.qg-qibla-sound {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin: 12px 0 2px;
+}
+.qg-qibla-sound-label {
+  font-size: 13px;
+  color: var(--qg-ink2);
+}
+.qg-switch {
+  position: relative;
+  width: 46px;
+  height: 26px;
+  padding: 0;
+  border-radius: 999px;
+  border: 1px solid var(--qg-line);
+  background: var(--qg-panel);
+  cursor: pointer;
+  transition: background-color 240ms ease, border-color 240ms ease;
+}
+.qg-switch.is-on {
+  background: var(--qg-accent);
+  border-color: var(--qg-accent);
+}
+.qg-switch-knob {
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--qg-ink);
+  transition: transform 240ms ease, background-color 240ms ease;
+}
+.qg-switch.is-on .qg-switch-knob {
+  transform: translateX(-20px);
+  background: var(--qg-accent-ink);
+}
 /*! tailwindcss v3.4.19 | MIT License | https://tailwindcss.com*/

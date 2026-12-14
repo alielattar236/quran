@@ -11550,30 +11550,30 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     }, []);
   }
   function useDataRouterContext2() {
-    let context = React8.useContext(DataRouterContext);
+    let context2 = React8.useContext(DataRouterContext);
     invariant2(
-      context,
+      context2,
       "You must render this element inside a <DataRouterContext.Provider> element"
     );
-    return context;
+    return context2;
   }
   function useDataRouterStateContext() {
-    let context = React8.useContext(DataRouterStateContext);
+    let context2 = React8.useContext(DataRouterStateContext);
     invariant2(
-      context,
+      context2,
       "You must render this element inside a <DataRouterStateContext.Provider> element"
     );
-    return context;
+    return context2;
   }
   var FrameworkContext = React8.createContext(void 0);
   FrameworkContext.displayName = "FrameworkContext";
   function useFrameworkContext() {
-    let context = React8.useContext(FrameworkContext);
+    let context2 = React8.useContext(FrameworkContext);
     invariant2(
-      context,
+      context2,
       "You must render this element inside a <HydratedRouter> element"
     );
-    return context;
+    return context2;
   }
   function usePrefetchBehavior(prefetch, theirElementProps) {
     let frameworkContext = React8.useContext(FrameworkContext);
@@ -13080,6 +13080,42 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     return surahs.filter((s) => normalize(s.name).includes(q2) || arNum(s.n) === query.trim() || String(s.n) === query.trim());
   }
 
+  // src/chime.ts
+  var context = null;
+  var makeContext = () => {
+    if (typeof window === "undefined") return null;
+    const Ctor = window.AudioContext || window.webkitAudioContext;
+    if (!Ctor) return null;
+    if (!context) context = new Ctor();
+    return context;
+  };
+  function unlockChime() {
+    const ctx = makeContext();
+    if (!ctx) return;
+    if (ctx.state === "suspended") void ctx.resume();
+  }
+  var note = (ctx, at3, frequency, length, level) => {
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.type = "sine";
+    osc.frequency.setValueAtTime(frequency, at3);
+    gain.gain.setValueAtTime(1e-4, at3);
+    gain.gain.exponentialRampToValueAtTime(level, at3 + 0.04);
+    gain.gain.exponentialRampToValueAtTime(1e-4, at3 + length);
+    osc.connect(gain).connect(ctx.destination);
+    osc.start(at3);
+    osc.stop(at3 + length + 0.05);
+  };
+  function playChime() {
+    const ctx = makeContext();
+    if (!ctx) return;
+    if (ctx.state === "suspended") {
+      void ctx.resume().then(() => playChime());
+      return;
+    }
+    note(ctx, ctx.currentTime + 0.01, 880, 0.16, 0.12);
+  }
+
   // src/qibla-math.ts
   var KAABA = { lat: 21.4225, lon: 39.8262 };
   var EARTH_KM = 6371.0088;
@@ -13104,6 +13140,9 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
 
   // src/Qibla.tsx
   var import_jsx_runtime27 = __toESM(require_jsx_runtime());
+  var ALIGN_DEG = 5;
+  var ALIGN_HOLD_MS = 700;
+  var REARM_DEG = 14;
   var CARDINALS = [
     { deg: 0, label: "\u0634" },
     { deg: 90, label: "\u0642" },
@@ -13117,7 +13156,10 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     const [heading, setHeading] = (0, import_react32.useState)(null);
     const [accuracy, setAccuracy] = (0, import_react32.useState)(null);
     const [compass, setCompass] = (0, import_react32.useState)("off");
+    const [soundOn, setSoundOn] = useDeviceState("qg.qibla.sound.v1", true);
     const handlerRef = (0, import_react32.useRef)(null);
+    const headingRef = (0, import_react32.useRef)(null);
+    const alignRef = (0, import_react32.useRef)({ heldMs: 0, armed: true, last: 0 });
     const askLocation = () => {
       if (typeof navigator === "undefined" || !navigator.geolocation) {
         setGeoState("error");
@@ -13138,6 +13180,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       );
     };
     const startCompass = async () => {
+      unlockChime();
       const win = window;
       const ctor = win.DeviceOrientationEvent;
       if (!ctor) {
@@ -13160,12 +13203,16 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       const handler = (event) => {
         const detail = event;
         if (typeof detail.webkitCompassHeading === "number" && Number.isFinite(detail.webkitCompassHeading)) {
-          setHeading((detail.webkitCompassHeading % 360 + 360) % 360);
+          const value = (detail.webkitCompassHeading % 360 + 360) % 360;
+          headingRef.current = { value, at: performance.now() };
+          setHeading(value);
           setAccuracy(typeof detail.webkitCompassAccuracy === "number" ? detail.webkitCompassAccuracy : null);
           return;
         }
         if (detail.absolute && typeof detail.alpha === "number" && Number.isFinite(detail.alpha)) {
-          setHeading((360 - detail.alpha) % 360);
+          const value = (360 - detail.alpha) % 360;
+          headingRef.current = { value, at: performance.now() };
+          setHeading(value);
           setAccuracy(null);
         }
       };
@@ -13188,6 +13235,38 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     const unreliable = accuracy !== null && accuracy < 0;
     const rough = accuracy !== null && accuracy >= 15 && accuracy >= 0;
     const weakFix = geo?.acc != null && geo.acc > 2e3;
+    (0, import_react32.useEffect)(() => {
+      if (heading === null || bearing === null) {
+        alignRef.current = { heldMs: 0, armed: true, last: 0 };
+        return;
+      }
+      const tick = () => {
+        const now = performance.now();
+        const sample = headingRef.current;
+        const state = alignRef.current;
+        const elapsed = state.last ? now - state.last : 0;
+        state.last = now;
+        if (!sample || now - sample.at > 2500) {
+          state.heldMs = 0;
+          return;
+        }
+        const delta = Math.abs((sample.value - bearing + 540) % 360 - 180);
+        if (delta <= ALIGN_DEG) {
+          state.heldMs += elapsed;
+          const trustworthy = soundOn && !unreliable && !rough;
+          if (state.armed && trustworthy && state.heldMs >= ALIGN_HOLD_MS) {
+            state.armed = false;
+            state.heldMs = 0;
+            playChime();
+          }
+        } else {
+          state.heldMs = 0;
+          if (delta > REARM_DEG) state.armed = true;
+        }
+      };
+      const timer = window.setInterval(tick, 250);
+      return () => window.clearInterval(timer);
+    }, [heading === null, bearing, soundOn, unreliable, rough]);
     return /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("div", { className: "qg-view", children: [
       /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("div", { className: "qg-hero", children: [
         /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("h1", { className: "qg-h1", children: "\u0627\u062A\u062C\u0627\u0647 \u0627\u0644\u0642\u0628\u0644\u0629" }),
@@ -13238,6 +13317,24 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
           ] }),
           /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("circle", { cx: "150", cy: "150", r: "7", className: "qg-dial-hub" })
         ] }) }),
+        /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("div", { className: "qg-qibla-sound", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("span", { className: "qg-qibla-sound-label", children: "\u0631\u0646\u0651\u0629 \u0644\u0645\u0627 \u062A\u0638\u0628\u0637 \u0639\u0644\u0649 \u0627\u0644\u0642\u0628\u0644\u0629" }),
+          /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(
+            "button",
+            {
+              type: "button",
+              role: "switch",
+              "aria-checked": soundOn,
+              "aria-label": "\u0631\u0646\u0651\u0629 \u0639\u0646\u062F \u0636\u0628\u0637 \u0627\u0644\u0642\u0628\u0644\u0629",
+              className: `qg-switch${soundOn ? " is-on" : ""}`,
+              onClick: () => {
+                setSoundOn(!soundOn);
+                unlockChime();
+              },
+              children: /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("span", { className: "qg-switch-knob" })
+            }
+          )
+        ] }),
         /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("div", { className: "qg-qibla-read", children: [
           /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("div", { className: "qg-qibla-fig", children: [
             /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("span", { className: "qg-qibla-num", children: [
@@ -13260,6 +13357,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
           " \u0645\u0646 \u0627\u0644\u0634\u0645\u0627\u0644."
         ] }) : unreliable || rough ? /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("p", { className: "qg-qibla-status", children: "\u0642\u0631\u0627\u0621\u0629 \u0627\u0644\u0628\u0648\u0635\u0644\u0629 \u0645\u0634 \u062F\u0642\u064A\u0642\u0629 \u062F\u0644\u0648\u0642\u062A\u064A. \u062D\u0631\u0651\u0643 \u0627\u0644\u0647\u0627\u062A\u0641 \u0639\u0644\u0649 \u0634\u0643\u0644 \u0668 \u0641\u064A \u0627\u0644\u0647\u0648\u0627 \u0643\u0630\u0627 \u0645\u0631\u0629\u060C \u0648\u0627\u0628\u0639\u062F \u0639\u0646 \u0627\u0644\u0645\u0639\u0627\u062F\u0646 \u0648\u0627\u0644\u0623\u062C\u0647\u0632\u0629." }) : /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("p", { className: "qg-qibla-status", children: [
           "\u0627\u0644\u0628\u0648\u0635\u0644\u0629 \u0634\u063A\u0627\u0644\u0629. \u0644\u0641 \u0628\u0627\u0644\u0647\u0627\u062A\u0641 \u0644\u062D\u062F \u0645\u0627 \u0627\u0644\u0625\u0628\u0631\u0629 \u062A\u0628\u0642\u0649 \u0646\u0627\u062D\u064A\u0629 \u0627\u0644\u0639\u0644\u0627\u0645\u0629.",
+          soundOn ? " \u0648\u0647\u062A\u0644\u0627\u0642\u064A \u0631\u0646\u0651\u0629 \u0642\u0635\u064A\u0631\u0629 \u0644\u0645\u0627 \u062A\u0638\u0628\u0637 \u0639\u0644\u064A\u0647\u0627." : "",
           accuracy !== null ? ` \u062F\u0642\u0629 \u0627\u0644\u0628\u0648\u0635\u0644\u0629 ${arNum(Math.round(accuracy))}\xB0` : ""
         ] }),
         /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("div", { className: "qg-qibla-actions", children: [
