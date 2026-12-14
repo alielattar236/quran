@@ -13417,7 +13417,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
   // src/Qibla.tsx
   var import_jsx_runtime27 = __toESM(require_jsx_runtime());
   var ALIGN_DEG = 5;
-  var ASSET_VERSION = "91";
+  var ASSET_VERSION = "92";
   var ALIGN_HOLD_MS = 700;
   var REARM_DEG = 14;
   var SMOOTH = 0.18;
@@ -15105,6 +15105,168 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     return /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("span", { className: "qg-plate-frame", children: make(id2, seed) });
   }
 
+  // src/qisas-frames.ts
+  var HAVE_FRAMES = /* @__PURE__ */ new Set([
+    "a-01",
+    "a-02",
+    "a-03",
+    "a-04",
+    "a-05",
+    "a-06",
+    "a-07",
+    "a-08",
+    "a-09",
+    "a-10",
+    "a-11",
+    "a-12",
+    "a-13",
+    "a-14",
+    "a-15",
+    "a-16",
+    "b-01",
+    "b-02",
+    "b-03",
+    "b-04",
+    "b-05",
+    "b-06",
+    "b-07",
+    "b-08",
+    "b-09",
+    "b-10",
+    "b-11",
+    "c-01",
+    "c-02",
+    "c-03",
+    "c-04",
+    "c-05",
+    "c-06",
+    "c-07",
+    "c-08",
+    "c-09",
+    "c-10",
+    "c-11",
+    "c-12",
+    "c-13",
+    "c-14",
+    "c-15",
+    "c-16",
+    "c-17",
+    "c-18",
+    "h-01",
+    "h-02",
+    "h-03",
+    "h-04",
+    "h-05",
+    "h-06",
+    "h-07",
+    "h-08",
+    "h-09",
+    "h-10",
+    "h-11",
+    "i-01",
+    "i-02",
+    "i-03",
+    "i-04",
+    "i-05",
+    "i-06",
+    "i-07",
+    "i-08",
+    "i-09",
+    "i-10",
+    "i-11",
+    "i-12",
+    "i-13",
+    "i-14",
+    "i-15",
+    "i-16",
+    "l-01",
+    "l-02",
+    "l-03",
+    "l-04",
+    "l-05",
+    "l-06",
+    "l-07",
+    "l-08",
+    "l-09",
+    "l-10",
+    "l-11",
+    "l-12",
+    "l-13",
+    "l-14",
+    "m-01",
+    "m-02",
+    "m-03",
+    "m-04",
+    "m-05",
+    "m-06",
+    "m-07",
+    "m-08",
+    "m-09",
+    "m-10",
+    "m-11",
+    "m-12",
+    "m-13",
+    "m-14",
+    "m-15",
+    "m-16",
+    "n-01",
+    "n-02",
+    "n-03",
+    "n-04",
+    "n-05",
+    "n-06",
+    "n-07",
+    "n-08",
+    "n-09",
+    "n-10",
+    "n-11",
+    "n-12",
+    "n-13",
+    "n-14",
+    "n-15",
+    "n-16",
+    "s-01",
+    "s-02",
+    "s-03",
+    "s-04",
+    "s-05",
+    "s-06",
+    "s-07",
+    "s-08",
+    "s-09",
+    "s-10",
+    "s-11",
+    "s-12",
+    "un-01",
+    "un-02",
+    "un-03",
+    "un-04",
+    "un-05",
+    "un-06",
+    "un-07",
+    "un-08",
+    "un-09",
+    "un-10",
+    "un-11",
+    "un-12",
+    "y-01",
+    "y-02",
+    "y-03",
+    "y-04",
+    "y-05",
+    "y-06",
+    "y-07",
+    "y-08",
+    "y-09",
+    "y-10",
+    "y-11",
+    "y-12",
+    "y-13",
+    "y-14",
+    "y-15",
+    "y-16"
+  ]);
+
   // src/Qisas.tsx
   var import_jsx_runtime32 = __toESM(require_jsx_runtime());
   function Ornament4() {
@@ -15138,7 +15300,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     }, [needed]);
     return text;
   }
-  var STORIES_VERSION = "91";
+  var STORIES_VERSION = "92";
   var storiesCache = null;
   var storiesPromise = null;
   function loadStories() {
@@ -15242,10 +15404,10 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     if (!stories) return /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(QisasLoading, { failed, onRetry: retry });
     return /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(QisasStoryBody, { stories });
   }
-  var MISSING_FRAMES = /* @__PURE__ */ new Set(["un-13", "un-14", "a-17", "a-18", "a-19", "a-20"]);
+  var ART_ALIAS = { sky: "stars" };
   function SceneFrame({ scene, i, seed }) {
-    const [broken, setBroken] = (0, import_react36.useState)(!scene.img || MISSING_FRAMES.has(scene.img));
-    if (broken) return /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(SceneArt, { kind: scene.art, seed });
+    const [broken, setBroken] = (0, import_react36.useState)(!scene.img || !HAVE_FRAMES.has(scene.img));
+    if (broken) return /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(SceneArt, { kind: ART_ALIAS[scene.art] ?? scene.art, seed });
     return /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { className: "qg-qs-photo", children: /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(
       "img",
       {
