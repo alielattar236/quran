@@ -14966,7 +14966,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
         /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("span", { className: "qg-hh-hijri", children: hijri }),
         /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("span", { className: "qg-hh-city", children: city.name })
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("h1", { className: "qg-hh-greet", children: "\u0627\u0644\u0633\u0644\u0627\u0645 \u0639\u0644\u064A\u0643\u0645 \u064A\u0627 \u0639\u0644\u064A" }),
+      /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("h1", { className: "qg-hh-greet", children: "\u0627\u0644\u0633\u0644\u0627\u0645 \u0639\u0644\u064A\u0643\u0645" }),
       next ? /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)(Link, { className: "qg-hh-next", to: "/prayer", children: [
         /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("span", { className: "qg-hh-next-name", children: next.tomorrow ? "\u0641\u062C\u0631 \u063A\u062F\u064D" : next.prayer.label }),
         /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("span", { className: "qg-hh-next-time", children: clockShort(next.at, city.tz) }),
@@ -15866,10 +15866,10 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
   }
   function greetingText() {
     const hour = (/* @__PURE__ */ new Date()).getHours();
-    if (hour >= 4 && hour < 12) return "\u0635\u0628\u0627\u062D \u0627\u0644\u062E\u064A\u0631 \u064A\u0627 \u0639\u0644\u064A\u060C \u0637\u0627\u0628 \u0648\u0642\u062A\u0643 \u0645\u0639 \u0643\u062A\u0627\u0628 \u0627\u0644\u0644\u0647.";
-    if (hour >= 12 && hour < 17) return "\u0637\u0627\u0628 \u0646\u0647\u0627\u0631\u0643 \u064A\u0627 \u0639\u0644\u064A\u060C \u0648\u0642\u062A\u064C \u0645\u0628\u0627\u0631\u0643 \u0645\u0639 \u0627\u0644\u0642\u0631\u0622\u0646.";
-    if (hour >= 17 && hour < 22) return "\u0645\u0633\u0627\u0621 \u0627\u0644\u062E\u064A\u0631 \u064A\u0627 \u0639\u0644\u064A\u060C \u0637\u0627\u0628 \u0633\u0645\u0639\u0643 \u0644\u062A\u0644\u0627\u0648\u0629 \u0647\u0627\u062F\u0626\u0629.";
-    return "\u0637\u0627\u0628 \u0644\u064A\u0644\u0643 \u064A\u0627 \u0639\u0644\u064A\u060C \u0648\u0642\u0631\u0627\u0621\u0629\u064C \u0647\u0627\u062F\u0626\u0629 \u062A\u064F\u0637\u0645\u0626\u0646 \u0627\u0644\u0642\u0644\u0628.";
+    if (hour >= 4 && hour < 12) return "\u0635\u0628\u0627\u062D \u0627\u0644\u062E\u064A\u0631\u060C \u0637\u0627\u0628 \u0648\u0642\u062A\u0643 \u0645\u0639 \u0643\u062A\u0627\u0628 \u0627\u0644\u0644\u0647.";
+    if (hour >= 12 && hour < 17) return "\u0637\u0627\u0628 \u0646\u0647\u0627\u0631\u0643\u060C \u0648\u0642\u062A\u064C \u0645\u0628\u0627\u0631\u0643 \u0645\u0639 \u0627\u0644\u0642\u0631\u0622\u0646.";
+    if (hour >= 17 && hour < 22) return "\u0645\u0633\u0627\u0621 \u0627\u0644\u062E\u064A\u0631\u060C \u0637\u0627\u0628 \u0633\u0645\u0639\u0643 \u0644\u062A\u0644\u0627\u0648\u0629 \u0647\u0627\u062F\u0626\u0629.";
+    return "\u0637\u0627\u0628 \u0644\u064A\u0644\u0643\u060C \u0648\u0642\u0631\u0627\u0621\u0629\u064C \u0647\u0627\u062F\u0626\u0629 \u062A\u064F\u0637\u0645\u0626\u0646 \u0627\u0644\u0642\u0644\u0628.";
   }
   var IconSpeaker = () => /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)("svg", { viewBox: "0 0 24 24", width: "15", height: "15", "aria-hidden": "true", children: [
     /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("path", { d: "M5 10v4h3l4 3.4V6.6L8 10z", fill: "currentColor" }),
@@ -15877,6 +15877,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
   ] });
   var IconStar4 = () => /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("svg", { viewBox: "0 0 24 24", width: "15", height: "15", "aria-hidden": "true", children: /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("path", { d: "M12 3.4l1.9 5.7 5.7 1.9-5.7 1.9L12 18.6l-1.9-5.7L4.4 11l5.7-1.9z", fill: "none", stroke: "currentColor", strokeWidth: "1.1", strokeLinejoin: "round" }) });
   var WELCOME_CLIP = "welcome-ar.mp3";
+  var WELCOME_CLIP_READY = true;
   function Greeting() {
     const [enabled, setEnabled, enabledSaved] = useDeviceState("qg.greet.v1", true);
     const player = usePlayer();
@@ -15902,6 +15903,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       return () => synth.removeEventListener("voiceschanged", pick);
     }, []);
     const playClip = (0, import_react36.useCallback)(() => {
+      if (!WELCOME_CLIP_READY) return Promise.resolve("fail");
       if (typeof window === "undefined" || typeof Audio === "undefined") {
         return Promise.resolve("fail");
       }

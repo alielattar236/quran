@@ -7699,3 +7699,4 @@ body {
   opacity: 0.5;
 }
 /*! tailwindcss v3.4.19 | MIT License | https://tailwindcss.com*/
+@media (max-width:400px){.qg-tab{padding:8px 9px;font-size:12.5px}}
