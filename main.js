@@ -15876,31 +15876,49 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("path", { d: "M15.4 9.2a3.6 3.6 0 0 1 0 5.6", fill: "none", stroke: "currentColor", strokeWidth: "1.5", strokeLinecap: "round" })
   ] });
   var IconStar4 = () => /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("svg", { viewBox: "0 0 24 24", width: "15", height: "15", "aria-hidden": "true", children: /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("path", { d: "M12 3.4l1.9 5.7 5.7 1.9-5.7 1.9L12 18.6l-1.9-5.7L4.4 11l5.7-1.9z", fill: "none", stroke: "currentColor", strokeWidth: "1.1", strokeLinejoin: "round" }) });
+  var WELCOME_CLIP = "welcome-ar.mp3";
   function Greeting() {
     const [enabled, setEnabled, enabledSaved] = useDeviceState("qg.greet.v1", true);
     const player = usePlayer();
     const text = (0, import_react36.useMemo)(greetingText, []);
     const on2 = enabledSaved.ready ? enabled : true;
+    const [mode, setMode] = (0, import_react36.useState)("clip");
     const [voice2, setVoice] = (0, import_react36.useState)(null);
-    const [voiceChecked, setVoiceChecked] = (0, import_react36.useState)(false);
+    const clipRef = (0, import_react36.useRef)(null);
+    const playedRef = (0, import_react36.useRef)(false);
+    const autoRef = (0, import_react36.useRef)(false);
+    const playingRef = (0, import_react36.useRef)(player.playing);
+    playingRef.current = player.playing;
     (0, import_react36.useEffect)(() => {
-      if (typeof window === "undefined" || !("speechSynthesis" in window)) {
-        setVoiceChecked(true);
-        return;
-      }
+      if (typeof window === "undefined" || !("speechSynthesis" in window)) return;
       const synth = window.speechSynthesis;
       const pick = () => {
         const arabic = synth.getVoices().find((item) => (item.lang || "").toLowerCase().startsWith("ar"));
         if (arabic) setVoice(arabic);
       };
       pick();
-      setVoiceChecked(true);
       synth.addEventListener("voiceschanged", pick);
       return () => synth.removeEventListener("voiceschanged", pick);
     }, []);
-    const speak = (0, import_react36.useCallback)(() => {
-      if (!on2 || !voice2 || typeof window === "undefined") return;
-      if (player.playing) return;
+    const playClip = (0, import_react36.useCallback)(() => {
+      if (typeof window === "undefined" || typeof Audio === "undefined") {
+        return Promise.resolve("fail");
+      }
+      const audio = clipRef.current ?? new Audio(WELCOME_CLIP);
+      clipRef.current = audio;
+      audio.preload = "auto";
+      audio.volume = 1;
+      try {
+        audio.currentTime = 0;
+      } catch {
+      }
+      return audio.play().then(
+        () => "ok",
+        (err) => err instanceof Error && err.name === "NotAllowedError" ? "blocked" : "fail"
+      );
+    }, []);
+    const playDevice = (0, import_react36.useCallback)(() => {
+      if (!voice2 || typeof window === "undefined") return false;
       const synth = window.speechSynthesis;
       synth.cancel();
       const utterance = new SpeechSynthesisUtterance(text);
@@ -15910,27 +15928,73 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       utterance.pitch = 1;
       utterance.volume = 0.9;
       synth.speak(utterance);
-    }, [on2, voice2, text, player.playing]);
+      return true;
+    }, [voice2, text]);
+    const play = (0, import_react36.useCallback)(
+      (force = false) => {
+        if (!on2 || playingRef.current) return;
+        if (!force && playedRef.current) return;
+        const audio = clipRef.current;
+        if (audio) {
+          try {
+            audio.pause();
+          } catch {
+          }
+        }
+        void playClip().then((result) => {
+          if (result === "ok") {
+            playedRef.current = true;
+            setMode("clip");
+            return;
+          }
+          if (result === "blocked") {
+            setMode("clip");
+            return;
+          }
+          if (playDevice()) {
+            setMode("device");
+            return;
+          }
+          setMode("text");
+        });
+      },
+      [on2, playClip, playDevice]
+    );
     (0, import_react36.useEffect)(() => {
-      if (!on2 || !voice2 || typeof window === "undefined") return;
-      const once = () => speak();
+      if (!on2 || autoRef.current) return;
+      autoRef.current = true;
+      play();
+      const once = () => play();
       window.addEventListener("pointerdown", once, { once: true });
       window.addEventListener("keydown", once, { once: true });
       return () => {
         window.removeEventListener("pointerdown", once);
         window.removeEventListener("keydown", once);
       };
-    }, [on2, voice2, speak]);
+    }, [on2, play]);
+    (0, import_react36.useEffect)(() => {
+      if (mode === "text" && voice2) setMode("device");
+    }, [mode, voice2]);
     return /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)("section", { className: "qg-greet", children: [
       /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("span", { className: "qg-greet-mark", "aria-hidden": "true", children: /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(IconStar4, {}) }),
       /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)("span", { className: "qg-greet-text", children: [
         "\u062A\u0631\u062D\u064A\u0628 \u0635\u0648\u062A\u064A",
-        voiceChecked && !voice2 ? /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("span", { className: "qg-greet-sub", children: "\u0627\u0644\u062C\u0647\u0627\u0632 \u0645\u0627\u0644\u0648\u0634 \u0635\u0648\u062A \u0639\u0631\u0628\u064A\u060C \u0641\u0627\u0644\u062A\u0631\u062D\u064A\u0628 \u0645\u0643\u062A\u0648\u0628." }) : null
+        mode === "text" ? /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("span", { className: "qg-greet-sub", children: text }) : null
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)("button", { type: "button", className: "qg-greet-say", onClick: speak, disabled: !on2, "aria-label": "\u0627\u0633\u062A\u0645\u0639 \u0644\u0644\u062A\u0631\u062D\u064A\u0628", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(IconSpeaker, {}),
-        "\u0627\u0633\u062A\u0645\u0639"
-      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)(
+        "button",
+        {
+          type: "button",
+          className: "qg-greet-say",
+          onClick: () => play(true),
+          disabled: !on2,
+          "aria-label": "\u0627\u0633\u062A\u0645\u0639 \u0644\u0644\u062A\u0631\u062D\u064A\u0628",
+          children: [
+            /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(IconSpeaker, {}),
+            "\u0627\u0633\u062A\u0645\u0639"
+          ]
+        }
+      ),
       /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(
         "button",
         {
