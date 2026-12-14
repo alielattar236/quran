@@ -10159,7 +10159,7 @@
     let pathnameBase = removeTrailingSlash(matchedPathname, 1);
     let captureGroups = match.slice(1);
     let params = compiledParams.reduce(
-      (memo2, { paramName, isOptional }, index) => {
+      (memo22, { paramName, isOptional }, index) => {
         if (paramName === "*") {
           let splatValue = captureGroups[index] || "";
           pathnameBase = removeTrailingSlash(
@@ -10169,11 +10169,11 @@
         }
         const value = captureGroups[index];
         if (isOptional && !value) {
-          memo2[paramName] = void 0;
+          memo22[paramName] = void 0;
         } else {
-          memo2[paramName] = (value || "").replace(/%2F/g, "/");
+          memo22[paramName] = (value || "").replace(/%2F/g, "/");
         }
-        return memo2;
+        return memo22;
       },
       {}
     );
@@ -12523,6 +12523,47 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     return [value, set, { ready }];
   }
 
+  // src/tafsir.ts
+  var TAFSIR_INFO = {
+    muyassar: {
+      label: "\u0627\u0644\u0645\u064A\u0633\u0631",
+      dir: "tafsir/16",
+      attribution: "\u0627\u0644\u062A\u0641\u0633\u064A\u0631 \u0627\u0644\u0645\u064A\u0633\u0631 \u2014 \u0645\u062C\u0645\u0639 \u0627\u0644\u0645\u0644\u0643 \u0641\u0647\u062F \u0644\u0637\u0628\u0627\u0639\u0629 \u0627\u0644\u0645\u0635\u062D\u0641 \u0627\u0644\u0634\u0631\u064A\u0641",
+      offline: true
+    },
+    ibnkathir: {
+      label: "\u0627\u0628\u0646 \u0643\u062B\u064A\u0631",
+      dir: "tafsir/14",
+      attribution: "\u062A\u0641\u0633\u064A\u0631 \u0627\u0628\u0646 \u0643\u062B\u064A\u0631 \u2014 \u0644\u0644\u0625\u0645\u0627\u0645 \u0627\u0628\u0646 \u0643\u062B\u064A\u0631 \u0627\u0644\u062F\u0645\u0634\u0642\u064A",
+      offline: false
+    }
+  };
+  var memo2 = /* @__PURE__ */ new Map();
+  var file = (id2, surah) => new URL(`${TAFSIR_INFO[id2].dir}/${String(surah).padStart(3, "0")}.json`, document.baseURI).href;
+  async function loadTafsir(id2, surah) {
+    const key = `${id2}:${surah}`;
+    const hit = memo2.get(key);
+    if (hit) return hit;
+    if (TAFSIR_INFO[id2].offline) {
+      const saved = readDevice(`qg.tafsir.${id2}.${surah}`, null);
+      if (saved && Array.isArray(saved)) {
+        memo2.set(key, saved);
+        return saved;
+      }
+    }
+    const response = await fetch(file(id2, surah), { credentials: "omit" });
+    if (!response.ok) throw new Error(`tafsir ${id2} ${surah} ${response.status}`);
+    const rows = await response.json();
+    memo2.set(key, rows);
+    if (TAFSIR_INFO[id2].offline) {
+      try {
+        writeDevice(`qg.tafsir.${id2}.${surah}`, rows);
+      } catch {
+      }
+    }
+    return rows;
+  }
+
   // src/hifz-asr.ts
   var split = (transcript) => transcript.split(/\s+/).filter(Boolean);
   function webAsr() {
@@ -12648,14 +12689,14 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
 
   // src/ibtihalat.ts
   var ARCHIVE = "https://archive.org/download";
-  var file = (item, name) => `${ARCHIVE}/${item}/${encodeURIComponent(name)}`;
+  var file2 = (item, name) => `${ARCHIVE}/${item}/${encodeURIComponent(name)}`;
   var IBTIHALAT = [
     {
       id: "naqshbandi-wisal",
       title: "\u0639\u064A\u062F\u0648\u0627 \u0639\u0644\u064A\u0627 \u0627\u0644\u0648\u0635\u0627\u0644",
       reciter: "\u0633\u064A\u062F \u0627\u0644\u0646\u0642\u0634\u0628\u0646\u062F\u064A",
       seconds: 369,
-      url: file(
+      url: file2(
         "Sheikh-Sayed-Al-Naqshbandi-Ibtihalat",
         "\u0627\u0644\u0634\u064A\u062E \u0633\u064A\u062F \u0627\u0644\u0646\u0642\u0634\u0628\u0646\u062F\u0649    \u0639\u064A\u062F\u0648\u0627 \u0639\u0644\u064A\u0627 \u0627\u0644\u0648\u0635\u0627\u0644 _ \u0627\u0628\u062A\u0647\u0627\u0644 \u0646\u0627\u062F\u0631 \u0645\u0646 \u0633\u0648\u0631\u064A\u0627 1958 \u0645.mp3"
       )
@@ -12665,7 +12706,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       title: "\u0627\u0644\u0644\u0647\u0645 \u0635\u0644\u0650\u0651 \u0639\u0644\u0649 \u0633\u064A\u062F\u0646\u0627 \u0645\u062D\u0645\u062F",
       reciter: "\u0633\u064A\u062F \u0627\u0644\u0646\u0642\u0634\u0628\u0646\u062F\u064A",
       seconds: 1158,
-      url: file(
+      url: file2(
         "Sheikh-Sayed-Al-Naqshbandi-Ibtihalat",
         "\u0627\u0644\u0644\u0647\u0645 \u0635\u0644\u0650 \u0639\u0644\u0649 \u0633\u064A\u062F\u0646\u0627 \u0645\u062D\u0645\u062F + \u0646\u0633\u0628 \u0634\u0631\u064A\u0641  \u0627\u0644\u0634\u064A\u062E \u0633\u064A\u062F \u0627\u0644\u0646\u0642\u0634\u0628\u0646\u062F\u064A  \u0627\u0644\u0645\u0633\u062C\u062F \u0627\u0644\u0627\u062D\u0645\u062F\u0649 \u0628\u0640 \u0637\u0646\u0637\u0627.mp3"
       )
@@ -12675,35 +12716,35 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       title: "\u062F\u0639\u0627\u0621 \u0627\u0644\u0641\u062C\u0631",
       reciter: "\u0646\u0635\u0631 \u0627\u0644\u062F\u064A\u0646 \u0637\u0648\u0628\u0627\u0631",
       seconds: 2700,
-      url: file("doaaelfajr", "\u062F\u0639\u0627\u0621 \u0627\u0644\u0641\u062C\u0631.mp3")
+      url: file2("doaaelfajr", "\u062F\u0639\u0627\u0621 \u0627\u0644\u0641\u062C\u0631.mp3")
     },
     {
       id: "tobar-ibtihalat-fajr",
       title: "\u0627\u0628\u062A\u0647\u0627\u0644\u0627\u062A \u0627\u0644\u0641\u062C\u0631",
       reciter: "\u0646\u0635\u0631 \u0627\u0644\u062F\u064A\u0646 \u0637\u0648\u0628\u0627\u0631",
       seconds: 1380,
-      url: file("tubar", "tubar.mp3")
+      url: file2("tubar", "tubar.mp3")
     },
     {
       id: "omran-baraya",
       title: "\u0625\u0644\u0647\u064A \u062A\u0628\u0627\u0631\u0643\u062A \u0631\u0628 \u0627\u0644\u0628\u0631\u0627\u064A\u0627",
       reciter: "\u0645\u062D\u0645\u062F \u0639\u0645\u0631\u0627\u0646 \u0648\u0633\u0639\u064A\u062F \u062D\u0627\u0641\u0638",
       seconds: 178,
-      url: file("Mohamed-Omran-and-Said-Hafez-Ibtihalat", "\u0625\u0644\u0647\u064A \u062A\u0628\u0627\u0631\u0643\u062A \u0631\u0628 \u0627\u0644\u0628\u0631\u0627\u064A\u0627   \u0645\u062D\u0645\u062F \u0639\u0645\u0631\u0627\u0646 \u0648 \u0633\u0639\u064A\u062F \u062D\u0627\u0641\u0638.mp3")
+      url: file2("Mohamed-Omran-and-Said-Hafez-Ibtihalat", "\u0625\u0644\u0647\u064A \u062A\u0628\u0627\u0631\u0643\u062A \u0631\u0628 \u0627\u0644\u0628\u0631\u0627\u064A\u0627   \u0645\u062D\u0645\u062F \u0639\u0645\u0631\u0627\u0646 \u0648 \u0633\u0639\u064A\u062F \u062D\u0627\u0641\u0638.mp3")
     },
     {
       id: "omran-afwak",
       title: "\u0631\u0628\u0627\u0647 \u0639\u0641\u0648\u0643 \u0625\u0646\u064A \u0648\u062C\u0647\u062A \u0648\u062C\u0647\u064A \u0625\u0644\u064A\u0643",
       reciter: "\u0645\u062D\u0645\u062F \u0639\u0645\u0631\u0627\u0646 \u0648\u0633\u0639\u064A\u062F \u062D\u0627\u0641\u0638",
       seconds: 85,
-      url: file("Mohamed-Omran-and-Said-Hafez-Ibtihalat", "\u0631\u0628\u0627\u0647 \u0639\u0641\u0648\u0643 \u0625\u0646\u064A \u0648\u062C\u0647\u062A \u0648\u062C\u0647\u064A \u0625\u0644\u064A\u0643   \u0645\u062D\u0645\u062F \u0639\u0645\u0631\u0627\u0646 \u0648 \u0633\u0639\u064A\u062F \u062D\u0627\u0641\u0638.mp3")
+      url: file2("Mohamed-Omran-and-Said-Hafez-Ibtihalat", "\u0631\u0628\u0627\u0647 \u0639\u0641\u0648\u0643 \u0625\u0646\u064A \u0648\u062C\u0647\u062A \u0648\u062C\u0647\u064A \u0625\u0644\u064A\u0643   \u0645\u062D\u0645\u062F \u0639\u0645\u0631\u0627\u0646 \u0648 \u0633\u0639\u064A\u062F \u062D\u0627\u0641\u0638.mp3")
     },
     {
       id: "omran-khaliqi",
       title: "\u064A\u0627 \u062E\u0627\u0644\u0642\u064A \u0648\u0631\u0627\u0632\u0642\u064A",
       reciter: "\u0645\u062D\u0645\u062F \u0639\u0645\u0631\u0627\u0646 \u0648\u0633\u0639\u064A\u062F \u062D\u0627\u0641\u0638",
       seconds: 102,
-      url: file("Mohamed-Omran-and-Said-Hafez-Ibtihalat", "\u064A\u0627 \u062E\u0627\u0644\u0642\u064A \u0648 \u0631\u0627\u0632\u0642\u064A \u0648 \u0639\u0627\u0644\u0645\u0627 \u0628\u062E\u0627\u0641\u0642\u064A   \u0645\u062D\u0645\u062F \u0639\u0645\u0631\u0627\u0646 \u0648 \u0633\u0639\u064A\u062F \u062D\u0627\u0641\u0638.mp3")
+      url: file2("Mohamed-Omran-and-Said-Hafez-Ibtihalat", "\u064A\u0627 \u062E\u0627\u0644\u0642\u064A \u0648 \u0631\u0627\u0632\u0642\u064A \u0648 \u0639\u0627\u0644\u0645\u0627 \u0628\u062E\u0627\u0641\u0642\u064A   \u0645\u062D\u0645\u062F \u0639\u0645\u0631\u0627\u0646 \u0648 \u0633\u0639\u064A\u062F \u062D\u0627\u0641\u0638.mp3")
     }
   ];
   var ibtihalReciters = () => Array.from(new Set(IBTIHALAT.map((item) => item.reciter)));
@@ -14185,9 +14226,9 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
 
   // src/collection-data.ts
   var cache = /* @__PURE__ */ new Map();
-  async function collectionSize(file2) {
+  async function collectionSize(file3) {
     try {
-      const response = await fetch(file2, { method: "HEAD" });
+      const response = await fetch(file3, { method: "HEAD" });
       if (!response.ok) return null;
       const length = response.headers.get("content-length");
       return length ? Number(length) : null;
@@ -19524,6 +19565,11 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     const [ayahs, setAyahs] = (0, import_react38.useState)(() => cachedSurahText(surah.n));
     const [textError, setTextError] = (0, import_react38.useState)(false);
     const [attempt, setAttempt] = (0, import_react38.useState)(0);
+    const [tafsirId, setTafsirId] = (0, import_react38.useState)("muyassar");
+    const [tafsirOpen, setTafsirOpen] = (0, import_react38.useState)(null);
+    const [tafsirRows, setTafsirRows] = (0, import_react38.useState)(null);
+    const [tafsirBusy, setTafsirBusy] = (0, import_react38.useState)(false);
+    const [tafsirError, setTafsirError] = (0, import_react38.useState)(false);
     (0, import_react38.useEffect)(() => {
       let cancelled = false;
       const ready = cachedSurahText(surah.n);
@@ -19565,6 +19611,21 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       setBookmarks(
         exists ? current.filter((b) => !(b.n === surah.n && b.a === ayah)) : [...current, { n: surah.n, a: ayah, t: text.slice(0, 180) }]
       );
+    };
+    const openTafsir = (ayah, id2 = tafsirId) => {
+      if (tafsirOpen === ayah && tafsirId === id2) {
+        setTafsirOpen(null);
+        return;
+      }
+      setTafsirOpen(ayah);
+      setTafsirId(id2);
+      if (tafsirRows && tafsirId === id2) return;
+      setTafsirBusy(true);
+      setTafsirError(false);
+      loadTafsir(id2, surah.n).then((rows) => setTafsirRows(rows)).catch(() => {
+        setTafsirRows(null);
+        setTafsirError(true);
+      }).finally(() => setTafsirBusy(false));
     };
     return /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)("div", { className: "qg-view", children: [
       /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(ReadingProgress, {}),
@@ -19632,19 +19693,48 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
         ] }) : ayahs.map((ayah, index) => {
           const ayahNumber = index + 1;
           const marked = saved.has(ayahNumber);
-          return /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)("p", { id: `ay-${ayahNumber}`, className: `qg-ayah${marked ? " is-saved" : ""}`, children: [
-            /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("span", { className: "qg-ayah-text", children: ayah }),
+          return /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)("div", { id: `ay-${ayahNumber}`, className: "qg-ayah-block", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)("p", { className: `qg-ayah${marked ? " is-saved" : ""}`, children: [
+              /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("span", { className: "qg-ayah-text", children: ayah }),
+              /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(
+                "button",
+                {
+                  type: "button",
+                  className: "qg-ayah-num",
+                  onClick: () => toggleBookmark(ayahNumber, ayah),
+                  "aria-pressed": marked,
+                  "aria-label": `${marked ? "\u0625\u0632\u0627\u0644\u0629" : "\u062D\u0641\u0638"} \u0627\u0644\u0622\u064A\u0629 ${ayahNumber}`,
+                  children: arNum(ayahNumber)
+                }
+              )
+            ] }),
             /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(
               "button",
               {
                 type: "button",
-                className: "qg-ayah-num",
-                onClick: () => toggleBookmark(ayahNumber, ayah),
-                "aria-pressed": marked,
-                "aria-label": `${marked ? "\u0625\u0632\u0627\u0644\u0629" : "\u062D\u0641\u0638"} \u0627\u0644\u0622\u064A\u0629 ${ayahNumber}`,
-                children: arNum(ayahNumber)
+                className: `qg-tafsir-open${tafsirOpen === ayahNumber ? " is-on" : ""}`,
+                onClick: () => openTafsir(ayahNumber),
+                "aria-expanded": tafsirOpen === ayahNumber,
+                children: "\u0627\u0644\u062A\u0641\u0633\u064A\u0631"
               }
-            )
+            ),
+            tafsirOpen === ayahNumber ? /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)("div", { className: "qg-tafsir", children: [
+              /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("div", { className: "qg-tafsir-tabs", children: ["muyassar", "ibnkathir"].map((id2) => /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(
+                "button",
+                {
+                  type: "button",
+                  className: `qg-tafsir-tab${tafsirId === id2 ? " is-on" : ""}`,
+                  onClick: () => openTafsir(ayahNumber, id2),
+                  children: TAFSIR_INFO[id2].label
+                },
+                id2
+              )) }),
+              tafsirBusy ? /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("p", { className: "qg-tafsir-text qg-tafsir-muted", children: "\u0628\u0646\u062D\u0645\u0651\u0644 \u0627\u0644\u062A\u0641\u0633\u064A\u0631\u2026" }) : tafsirError ? /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("p", { className: "qg-tafsir-text qg-tafsir-muted", children: TAFSIR_INFO[tafsirId].offline ? "\u062A\u0639\u0630\u0651\u0631 \u062A\u062D\u0645\u064A\u0644 \u0627\u0644\u062A\u0641\u0633\u064A\u0631. \u062A\u062D\u0642\u0651\u0642 \u0645\u0646 \u0627\u0644\u0627\u062A\u0635\u0627\u0644." : "\u062A\u0641\u0633\u064A\u0631 \u0627\u0628\u0646 \u0643\u062B\u064A\u0631 \u064A\u062D\u062A\u0627\u062C \u0627\u062A\u0635\u0627\u0644\u064B\u0627 \u0628\u0627\u0644\u0625\u0646\u062A\u0631\u0646\u062A." }) : /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("p", { className: "qg-tafsir-text", children: tafsirRows?.[ayahNumber - 1] ?? "\u0644\u0627 \u064A\u0648\u062C\u062F \u062A\u0641\u0633\u064A\u0631 \u0645\u0633\u062A\u0642\u0644 \u0644\u0647\u0630\u0647 \u0627\u0644\u0622\u064A\u0629 \u0641\u064A \u0647\u0630\u0647 \u0627\u0644\u062D\u0627\u0634\u064A\u0629." }),
+              /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)("p", { className: "qg-tafsir-source", children: [
+                TAFSIR_INFO[tafsirId].attribution,
+                TAFSIR_INFO[tafsirId].offline ? " \xB7 \u064A\u0639\u0645\u0644 \u0628\u062F\u0648\u0646 \u0625\u0646\u062A\u0631\u0646\u062A" : " \xB7 \u064A\u062D\u062A\u0627\u062C \u0627\u062A\u0635\u0627\u0644\u064B\u0627"
+              ] })
+            ] }) : null
           ] }, ayahNumber);
         })
       ] }),
