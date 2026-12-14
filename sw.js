@@ -1,4 +1,4 @@
-const SHELL_CACHE = 'qg-shell-v54';
+const SHELL_CACHE = 'qg-shell-v55';
 const AUDIO_CACHE = 'qg-audio-v1';
 const SHELL = ['./', 'index.html', 'main.js?v=51', 'main.css?v=53', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png', 'apple-touch-180.png', 'favicon.ico', 'wordmark-gold.png', 'wordmark-wine.png', 'welcome-ar-v4.mp3'];
 const ASSETS = ['assets/2L3TNOC4.woff2','assets/6HBTCF3E.woff2','assets/7UAGB34N.woff2','assets/DCUCO6EG.woff2','assets/E34RMFMI.woff2','assets/EDUFJISK.woff2','assets/ESVYJHOG.woff2','assets/GWBPHQBQ.woff2','assets/KZYIEKM3.woff2','assets/PWNICP73.woff2','assets/RK4X2PXO.woff2','assets/Z55ER44I.woff2','assets/ZITNQAWX.woff2'];
