@@ -13417,7 +13417,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
   // src/Qibla.tsx
   var import_jsx_runtime27 = __toESM(require_jsx_runtime());
   var ALIGN_DEG = 5;
-  var ASSET_VERSION = "105";
+  var ASSET_VERSION = "106";
   var ALIGN_HOLD_MS = 700;
   var REARM_DEG = 14;
   var SMOOTH = 0.18;
@@ -14834,6 +14834,54 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       { file: "qisas-audio/hud/hud-15.mp3", seconds: 177 },
       { file: "qisas-audio/hud/hud-16.mp3", seconds: 174 }
     ],
+    ibrahim: [
+      { file: "qisas-audio/ibrahim/ibrahim-01.mp3", seconds: 186 },
+      { file: "qisas-audio/ibrahim/ibrahim-02.mp3", seconds: 154 },
+      { file: "qisas-audio/ibrahim/ibrahim-03.mp3", seconds: 153 },
+      { file: "qisas-audio/ibrahim/ibrahim-04.mp3", seconds: 197 },
+      { file: "qisas-audio/ibrahim/ibrahim-05.mp3", seconds: 166 },
+      { file: "qisas-audio/ibrahim/ibrahim-06.mp3", seconds: 177 },
+      { file: "qisas-audio/ibrahim/ibrahim-07.mp3", seconds: 180 },
+      { file: "qisas-audio/ibrahim/ibrahim-08.mp3", seconds: 153 },
+      { file: "qisas-audio/ibrahim/ibrahim-09.mp3", seconds: 174 },
+      { file: "qisas-audio/ibrahim/ibrahim-10.mp3", seconds: 183 },
+      { file: "qisas-audio/ibrahim/ibrahim-11.mp3", seconds: 164 },
+      { file: "qisas-audio/ibrahim/ibrahim-12.mp3", seconds: 170 },
+      { file: "qisas-audio/ibrahim/ibrahim-13.mp3", seconds: 157 },
+      { file: "qisas-audio/ibrahim/ibrahim-14.mp3", seconds: 157 },
+      { file: "qisas-audio/ibrahim/ibrahim-15.mp3", seconds: 173 },
+      { file: "qisas-audio/ibrahim/ibrahim-16.mp3", seconds: 161 },
+      { file: "qisas-audio/ibrahim/ibrahim-17.mp3", seconds: 194 },
+      { file: "qisas-audio/ibrahim/ibrahim-18.mp3", seconds: 157 },
+      { file: "qisas-audio/ibrahim/ibrahim-19.mp3", seconds: 148 },
+      { file: "qisas-audio/ibrahim/ibrahim-20.mp3", seconds: 154 },
+      { file: "qisas-audio/ibrahim/ibrahim-21.mp3", seconds: 172 },
+      { file: "qisas-audio/ibrahim/ibrahim-22.mp3", seconds: 186 },
+      { file: "qisas-audio/ibrahim/ibrahim-23.mp3", seconds: 175 },
+      { file: "qisas-audio/ibrahim/ibrahim-24.mp3", seconds: 162 }
+    ],
+    isa: [
+      { file: "qisas-audio/isa/isa-01.mp3", seconds: 157 },
+      { file: "qisas-audio/isa/isa-02.mp3", seconds: 169 },
+      { file: "qisas-audio/isa/isa-03.mp3", seconds: 153 },
+      { file: "qisas-audio/isa/isa-04.mp3", seconds: 152 },
+      { file: "qisas-audio/isa/isa-05.mp3", seconds: 153 },
+      { file: "qisas-audio/isa/isa-06.mp3", seconds: 162 },
+      { file: "qisas-audio/isa/isa-07.mp3", seconds: 149 },
+      { file: "qisas-audio/isa/isa-08.mp3", seconds: 188 },
+      { file: "qisas-audio/isa/isa-09.mp3", seconds: 155 },
+      { file: "qisas-audio/isa/isa-10.mp3", seconds: 149 },
+      { file: "qisas-audio/isa/isa-11.mp3", seconds: 147 },
+      { file: "qisas-audio/isa/isa-12.mp3", seconds: 140 },
+      { file: "qisas-audio/isa/isa-13.mp3", seconds: 156 },
+      { file: "qisas-audio/isa/isa-14.mp3", seconds: 138 },
+      { file: "qisas-audio/isa/isa-15.mp3", seconds: 139 },
+      { file: "qisas-audio/isa/isa-16.mp3", seconds: 141 },
+      { file: "qisas-audio/isa/isa-17.mp3", seconds: 144 },
+      { file: "qisas-audio/isa/isa-18.mp3", seconds: 143 },
+      { file: "qisas-audio/isa/isa-19.mp3", seconds: 162 },
+      { file: "qisas-audio/isa/isa-20.mp3", seconds: 168 }
+    ],
     yunus: [
       { file: "qisas-audio/yunus/yunus-01.mp3", seconds: 123 },
       { file: "qisas-audio/yunus/yunus-02.mp3", seconds: 270 },
@@ -14885,7 +14933,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     }, [needed]);
     return text;
   }
-  var STORIES_VERSION = "105";
+  var STORIES_VERSION = "106";
   var storiesCache = null;
   var storiesPromise = null;
   function loadStories() {
