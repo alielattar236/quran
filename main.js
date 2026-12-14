@@ -15132,7 +15132,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     }, [needed]);
     return text;
   }
-  var STORIES_VERSION = "79";
+  var STORIES_VERSION = "80";
   var storiesCache = null;
   var storiesPromise = null;
   function loadStories() {
@@ -15255,7 +15255,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
           scene.img ? /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { className: "qg-qs-photo", children: /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(
             "img",
             {
-              src: `qisas/${scene.img}.webp`,
+              src: `qisas/${scene.img}.webp?v=${STORIES_VERSION}`,
               alt: scene.alt,
               width: 720,
               height: 405,
