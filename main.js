@@ -13417,7 +13417,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
   // src/Qibla.tsx
   var import_jsx_runtime27 = __toESM(require_jsx_runtime());
   var ALIGN_DEG = 5;
-  var ASSET_VERSION = "107";
+  var ASSET_VERSION = "108";
   var ALIGN_HOLD_MS = 700;
   var REARM_DEG = 14;
   var SMOOTH = 0.18;
@@ -14933,7 +14933,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     }, [needed]);
     return text;
   }
-  var STORIES_VERSION = "107";
+  var STORIES_VERSION = "108";
   var storiesCache = null;
   var storiesPromise = null;
   function loadStories() {
@@ -15350,7 +15350,19 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
             },
             children: [
               /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(SceneFigure, { scene, i }),
-              /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("h2", { className: "qg-qs-h", children: scene.t }),
+              /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)("div", { className: "qg-qs-h-row", children: [
+                /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("h2", { className: "qg-qs-h", children: scene.t }),
+                tracks[i] ? /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(
+                  "button",
+                  {
+                    type: "button",
+                    className: `qg-qs-audio${audioOn && audioAt === i ? " is-on" : ""}`,
+                    onClick: () => toggleAudio(i, "one"),
+                    "aria-label": "\u0627\u0633\u062A\u0645\u0639 \u0644\u0647\u0630\u0627 \u0627\u0644\u0645\u0634\u0647\u062F",
+                    children: audioOn && audioAt === i ? "\u0625\u064A\u0642\u0627\u0641" : "\u0627\u0633\u062A\u0645\u0639"
+                  }
+                ) : null
+              ] }),
               scene.body.map((para, j) => {
                 if (!words) {
                   return /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("p", { className: "qg-qs-p", children: para }, j);
@@ -15363,15 +15375,6 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
                   k3 < row.length - 1 ? " " : ""
                 ] }, k3)) }, j);
               }),
-              tracks[i] ? /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(
-                "button",
-                {
-                  type: "button",
-                  className: `qg-qs-audio${audioOn && audioAt === i ? " is-on" : ""}`,
-                  onClick: () => toggleAudio(i, "one"),
-                  children: audioOn && audioAt === i ? "\u0625\u064A\u0642\u0627\u0641" : "\u0627\u0633\u062A\u0645\u0639 \u0644\u0644\u0645\u0634\u0647\u062F"
-                }
-              ) : null,
               /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(AyahBlock, { scene, text: scene.ayah ? text[scene.ayah.s] : void 0 }),
               scene.note ? /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("p", { className: "qg-qs-note", children: scene.note }) : null,
               /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)("p", { className: "qg-qs-src", children: [
