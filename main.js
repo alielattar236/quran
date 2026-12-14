@@ -13416,6 +13416,8 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     const [accuracy, setAccuracy] = (0, import_react32.useState)(null);
     const [source, setSource] = (0, import_react32.useState)(null);
     const [compass, setCompass] = (0, import_react32.useState)("off");
+    const eventSeenRef = (0, import_react32.useRef)(false);
+    const silenceRef = (0, import_react32.useRef)(null);
     const [soundOn, setSoundOn] = useDeviceState("qg.qibla.sound.v1", true);
     const [calib, setCalib] = useDeviceState("qg.qibla.cal.v1", 0);
     const handlerRef = (0, import_react32.useRef)(null);
@@ -13518,6 +13520,11 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       }
       if (handlerRef.current) return;
       const handler = (event) => {
+        eventSeenRef.current = true;
+        if (silenceRef.current !== null) {
+          window.clearTimeout(silenceRef.current);
+          silenceRef.current = null;
+        }
         const detail = event;
         if (typeof detail.webkitCompassHeading === "number" && Number.isFinite(detail.webkitCompassHeading)) {
           absorb(
@@ -13535,9 +13542,13 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       window.addEventListener("deviceorientationabsolute", handler, true);
       window.addEventListener("deviceorientation", handler, true);
       setCompass("on");
+      silenceRef.current = window.setTimeout(() => {
+        if (!eventSeenRef.current) setCompass("silent");
+      }, 2600);
     };
     (0, import_react32.useEffect)(() => {
       return () => {
+        if (silenceRef.current !== null) window.clearTimeout(silenceRef.current);
         const handler = handlerRef.current;
         if (!handler) return;
         window.removeEventListener("deviceorientationabsolute", handler, true);
@@ -13692,7 +13703,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
           ] })
         ] }),
         heading === null ? /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("p", { className: "qg-qibla-status", children: [
-          steady ? "\u0627\u0644\u0628\u0648\u0635\u0644\u0629 \u063A\u064A\u0631 \u0645\u0639\u0627\u064A\u0631\u0629: \u0627\u0644\u062C\u0647\u0627\u0632 \u064A\u0631\u0633\u0644 \u0627\u062A\u062C\u0627\u0647\u064B\u0627 \u0646\u0633\u0628\u064A\u064B\u0627 \u064A\u062A\u062D\u0631\u0643 \u0645\u0646 \u062A\u0644\u0642\u0627\u0621 \u0646\u0641\u0633\u0647\u060C \u0644\u0630\u0644\u0643 \u0644\u0627 \u0646\u0639\u0631\u0636 \u0625\u0628\u0631\u0629 \u062A\u062F\u0651\u0639\u064A \u0627\u0644\u0636\u0628\u0637. \u0648\u062C\u0651\u0647 \u0623\u0639\u0644\u0649 \u0627\u0644\u0647\u0627\u062A\u0641 \u0646\u062D\u0648 \u0627\u0644\u0634\u0645\u0627\u0644\u060C \u0648\u0627\u0644\u0642\u0628\u0644\u0629 \u0639\u0644\u0649 " : compass === "on" ? "\u0627\u0644\u062C\u0647\u0627\u0632 \u0644\u0627 \u064A\u0631\u0633\u0644 \u0642\u0631\u0627\u0621\u0629 \u0628\u0648\u0635\u0644\u0629 \u062D\u0642\u064A\u0642\u064A\u0629\u060C \u0644\u0630\u0644\u0643 \u0644\u0627 \u0646\u0639\u0631\u0636 \u0625\u0628\u0631\u0629 \u0645\u062A\u062D\u0631\u0643\u0629. \u0648\u062C\u0651\u0647 \u0623\u0639\u0644\u0649 \u0627\u0644\u0647\u0627\u062A\u0641 \u0646\u062D\u0648 \u0627\u0644\u0634\u0645\u0627\u0644\u060C \u0648\u0627\u0644\u0642\u0628\u0644\u0629 \u0639\u0644\u0649 " : "\u0627\u0644\u0628\u0648\u0635\u0644\u0629 \u0644\u0627 \u062A\u0639\u0645\u0644. \u0648\u062C\u0651\u0647 \u0623\u0639\u0644\u0649 \u0627\u0644\u0647\u0627\u062A\u0641 \u0646\u062D\u0648 \u0627\u0644\u0634\u0645\u0627\u0644\u060C \u0648\u0627\u0644\u0642\u0628\u0644\u0629 \u0639\u0644\u0649 ",
+          compass === "unsupported" ? "\u0627\u0644\u0645\u062A\u0635\u0641\u062D \u062F\u0647 \u0645\u0634 \u0628\u064A\u062F\u0639\u0645 \u0628\u0648\u0635\u0644\u0629 \u0627\u0644\u062C\u0647\u0627\u0632. \u0627\u0644\u0642\u0628\u0644\u0629 \u0639\u0644\u0649 " : compass === "denied" ? "\u0644\u0627\u0632\u0645 \u062A\u0633\u0645\u062D \u0628\u0627\u0644\u0648\u0635\u0648\u0644 \u0644\u062D\u0633\u0651\u0627\u0633 \u0627\u0644\u062D\u0631\u0643\u0629 \u0645\u0646 \u0625\u0639\u062F\u0627\u062F\u0627\u062A \u0627\u0644\u0645\u062A\u0635\u0641\u062D\u060C \u0648\u0628\u0639\u062F\u0647\u0627 \u0627\u0636\u063A\u0637 \xAB\u0634\u063A\u0651\u0644 \u0627\u0644\u0628\u0648\u0635\u0644\u0629\xBB \u062A\u0627\u0646\u064A. \u0627\u0644\u0642\u0628\u0644\u0629 \u0639\u0644\u0649 " : compass === "silent" ? "\u0645\u0634 \u0644\u0627\u0642\u064A \u062D\u0633\u0651\u0627\u0633 \u0627\u0644\u062D\u0631\u0643\u0629 \u0641\u064A \u0627\u0644\u0645\u0648\u0628\u0627\u064A\u0644\u060C \u0641\u0645\u0634 \u0647\u0642\u062F\u0631 \u0623\u062D\u0631\u0651\u0643 \u0627\u0644\u0625\u0628\u0631\u0629. \u0627\u0644\u0642\u0628\u0644\u0629 \u0639\u0644\u0649 " : steady ? "\u0627\u0644\u0628\u0648\u0635\u0644\u0629 \u063A\u064A\u0631 \u0645\u0639\u0627\u064A\u0631\u0629: \u0627\u0644\u062C\u0647\u0627\u0632 \u064A\u0631\u0633\u0644 \u0627\u062A\u062C\u0627\u0647\u064B\u0627 \u0646\u0633\u0628\u064A\u064B\u0627 \u064A\u062A\u062D\u0631\u0643 \u0645\u0646 \u062A\u0644\u0642\u0627\u0621 \u0646\u0641\u0633\u0647\u060C \u0644\u0630\u0644\u0643 \u0644\u0627 \u0646\u0639\u0631\u0636 \u0625\u0628\u0631\u0629 \u062A\u062F\u0651\u0639\u064A \u0627\u0644\u0636\u0628\u0637. \u0648\u062C\u0651\u0647 \u0623\u0639\u0644\u0649 \u0627\u0644\u0647\u0627\u062A\u0641 \u0646\u062D\u0648 \u0627\u0644\u0634\u0645\u0627\u0644\u060C \u0648\u0627\u0644\u0642\u0628\u0644\u0629 \u0639\u0644\u0649 " : "\u0627\u0644\u062C\u0647\u0627\u0632 \u0644\u0627 \u064A\u0631\u0633\u0644 \u0642\u0631\u0627\u0621\u0629 \u0628\u0648\u0635\u0644\u0629 \u062D\u0642\u064A\u0642\u064A\u0629\u060C \u0644\u0630\u0644\u0643 \u0644\u0627 \u0646\u0639\u0631\u0636 \u0625\u0628\u0631\u0629 \u0645\u062A\u062D\u0631\u0643\u0629. \u0648\u062C\u0651\u0647 \u0623\u0639\u0644\u0649 \u0627\u0644\u0647\u0627\u062A\u0641 \u0646\u062D\u0648 \u0627\u0644\u0634\u0645\u0627\u0644\u060C \u0648\u0627\u0644\u0642\u0628\u0644\u0629 \u0639\u0644\u0649 ",
           /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("b", { children: [
             arNum(Math.round(bearing ?? 0)),
             "\xB0"
@@ -13722,7 +13733,18 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
           ] })
         ] }) : null,
         /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("div", { className: "qg-qibla-actions", children: [
-          compass === "off" || compass === "denied" || compass === "unsupported" ? /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("button", { type: "button", className: "qg-qibla-cta", onClick: startCompass, children: compass === "unsupported" ? "\u0634\u063A\u0651\u0644 \u0627\u0644\u0628\u0648\u0635\u0644\u0629" : "\u0634\u063A\u0651\u0644 \u0627\u0644\u0628\u0648\u0635\u0644\u0629" }) : null,
+          compass !== "on" ? /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(
+            "button",
+            {
+              type: "button",
+              className: "qg-qibla-cta",
+              onClick: () => {
+                eventSeenRef.current = false;
+                startCompass();
+              },
+              children: compass === "denied" ? "\u062C\u0631\u0651\u0628 \u062A\u0627\u0646\u064A \u0628\u0639\u062F \u0627\u0644\u0633\u0645\u0627\u062D" : compass === "silent" ? "\u0623\u0639\u062F \u0627\u0644\u0645\u062D\u0627\u0648\u0644\u0629" : "\u0634\u063A\u0651\u0644 \u0627\u0644\u0628\u0648\u0635\u0644\u0629"
+            }
+          ) : null,
           /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("button", { type: "button", className: "qg-qibla-ghost", onClick: askLocation, children: "\u062D\u062F\u0651\u062B \u0645\u0648\u0642\u0639\u064A" })
         ] }),
         weakFix ? /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("p", { className: "qg-note qg-note-center", children: [
