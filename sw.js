@@ -1,12 +1,14 @@
-const SHELL_CACHE = 'qg-shell-v60';
+const SHELL_CACHE = 'qg-shell-v61';
 const AUDIO_CACHE = 'qg-audio-v1';
-const SHELL = ['./', 'index.html', 'main.js?v=51', 'main.css?v=53', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png', 'apple-touch-180.png', 'favicon.ico', 'wordmark-gold.png', 'wordmark-wine.png', 'welcome-ar-v4.mp3'];
-const ASSETS = ['assets/2L3TNOC4.woff2','assets/6HBTCF3E.woff2','assets/7UAGB34N.woff2','assets/DCUCO6EG.woff2','assets/E34RMFMI.woff2','assets/EDUFJISK.woff2','assets/ESVYJHOG.woff2','assets/GWBPHQBQ.woff2','assets/KZYIEKM3.woff2','assets/PWNICP73.woff2','assets/RK4X2PXO.woff2','assets/Z55ER44I.woff2','assets/ZITNQAWX.woff2'];
-
+const SHELL = ['./', 'index.html', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png', 'apple-touch-180.png', 'favicon.ico', 'wordmark-gold.png', 'wordmark-wine.png', 'welcome-ar-v4.mp3'];
 self.addEventListener('install', (event) => {
+  /* Only the tiny shell is precached. main.js is 550 KB compressed and the fonts are another
+     580 KB: downloading them a second time here stalled the first visit and made every deploy
+     feel like the site had hung. The runtime handler below caches them after the app asks for
+     them, so offline still works after one normal load. */
   event.waitUntil(
     caches.open(SHELL_CACHE)
-      .then((cache) => cache.addAll(SHELL.concat(ASSETS)))
+      .then((cache) => Promise.allSettled(SHELL.map((url) => cache.add(url))))
       .then(() => self.skipWaiting())
   );
 });
