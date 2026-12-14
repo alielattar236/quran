@@ -13644,7 +13644,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     return /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("div", { className: "qg-view", children: [
       /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("div", { className: "qg-hero", children: [
         /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("h1", { className: "qg-h1", children: "\u0627\u062A\u062C\u0627\u0647 \u0627\u0644\u0642\u0628\u0644\u0629" }),
-        /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("p", { className: "qg-hero-sub", children: "\u0645\u0646 \u0645\u0648\u0642\u0639\u0643 \u0625\u0644\u0649 \u0627\u0644\u0643\u0639\u0628\u0629 \xB7 \u0627\u0644\u062D\u0633\u0627\u0628 \u0639\u0644\u0649 \u0627\u0644\u062C\u0647\u0627\u0632\u060C \u0628\u062F\u0648\u0646 \u0623\u064A \u0627\u062A\u0635\u0627\u0644" }),
+        heading === null ? /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("p", { className: "qg-hero-sub", children: "\u0645\u0646 \u0645\u0648\u0642\u0639\u0643 \u0625\u0644\u0649 \u0627\u0644\u0643\u0639\u0628\u0629 \xB7 \u0627\u0644\u062D\u0633\u0627\u0628 \u0639\u0644\u0649 \u0627\u0644\u062C\u0647\u0627\u0632\u060C \u0628\u062F\u0648\u0646 \u0623\u064A \u0627\u062A\u0635\u0627\u0644" }) : null,
         /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(Ornament, {})
       ] }),
       !geo ? /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("div", { className: "qg-qibla-card", children: [
