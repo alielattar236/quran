@@ -9785,7 +9785,7 @@
       return entries[index];
     }
     function createMemoryLocation(to, state = null, key, mask) {
-      let location = createLocation(
+      let location2 = createLocation(
         entries ? getCurrentLocation().pathname : "/",
         to,
         state,
@@ -9793,12 +9793,12 @@
         mask
       );
       warning(
-        location.pathname.charAt(0) === "/",
+        location2.pathname.charAt(0) === "/",
         `relative pathnames are not supported in memory history: ${JSON.stringify(
           to
         )}`
       );
-      return location;
+      return location2;
     }
     function createHref2(to) {
       return typeof to === "string" ? to : createPath(to);
@@ -9878,7 +9878,7 @@
     return Math.random().toString(36).substring(2, 10);
   }
   function createLocation(current, to, state = null, key, mask) {
-    let location = {
+    let location2 = {
       pathname: typeof current === "string" ? current : current.pathname,
       search: "",
       hash: "",
@@ -9891,7 +9891,7 @@
       key: to && to.key || key || createKey(),
       mask
     };
-    return location;
+    return location2;
   }
   function createPath({
     pathname = "/",
@@ -9929,8 +9929,8 @@
     return matchRoutesImpl(routes, locationArg, basename, false);
   }
   function matchRoutesImpl(routes, locationArg, basename, allowPartial, precomputedBranches) {
-    let location = typeof locationArg === "string" ? parsePath(locationArg) : locationArg;
-    let pathname = stripBasename(location.pathname || "/", basename);
+    let location2 = typeof locationArg === "string" ? parsePath(locationArg) : locationArg;
+    let pathname = stripBasename(location2.pathname || "/", basename);
     if (pathname == null) {
       return null;
     }
@@ -10486,9 +10486,9 @@
     // eslint-disable-next-line no-script-url
     "javascript:"
   ];
-  function hasInvalidProtocol(location) {
+  function hasInvalidProtocol(location2) {
     try {
-      return invalidProtocols.includes(new URL(location).protocol);
+      return invalidProtocols.includes(new URL(location2).protocol);
     } catch {
       return false;
     }
@@ -10692,18 +10692,18 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       );
     }
     let locationFromContext = useLocation();
-    let location;
+    let location2;
     if (locationArg) {
       let parsedLocationArg = typeof locationArg === "string" ? parsePath(locationArg) : locationArg;
       invariant(
         parentPathnameBase === "/" || parsedLocationArg.pathname?.startsWith(parentPathnameBase),
         `When overriding the location using \`<Routes location>\` or \`useRoutes(routes, location)\`, the location pathname must begin with the portion of the URL pathname that was matched by all parent routes. The current pathname base is "${parentPathnameBase}" but pathname "${parsedLocationArg.pathname}" was given in the \`location\` prop.`
       );
-      location = parsedLocationArg;
+      location2 = parsedLocationArg;
     } else {
-      location = locationFromContext;
+      location2 = locationFromContext;
     }
-    let pathname = location.pathname || "/";
+    let pathname = location2.pathname || "/";
     let remainingPathname = pathname;
     if (parentPathnameBase !== "/") {
       let parentSegments = parentPathnameBase.replace(/^\//, "").split("/");
@@ -10722,11 +10722,11 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     if (ENABLE_DEV_WARNINGS) {
       warning(
         parentRoute || matches != null,
-        `No routes matched location "${location.pathname}${location.search}${location.hash}" `
+        `No routes matched location "${location2.pathname}${location2.search}${location2.hash}" `
       );
       warning(
         matches == null || matches[matches.length - 1].route.element !== void 0 || matches[matches.length - 1].route.Component !== void 0 || matches[matches.length - 1].route.lazy !== void 0,
-        `Matched leaf route at location "${location.pathname}${location.search}${location.hash}" does not have an element or Component. This means it will render an <Outlet /> with a null value by default resulting in an "empty" page.`
+        `Matched leaf route at location "${location2.pathname}${location2.search}${location2.hash}" does not have an element or Component. This means it will render an <Outlet /> with a null value by default resulting in an "empty" page.`
       );
     }
     let renderedMatches = _renderMatches(
@@ -10770,7 +10770,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
               state: null,
               key: "default",
               mask: void 0,
-              ...location
+              ...location2
             },
             navigationType: "POP"
             /* Pop */
@@ -11459,7 +11459,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       )
     );
   }
-  function getNewMatchesForLinks(page, nextMatches, currentMatches, manifest, location, mode) {
+  function getNewMatchesForLinks(page, nextMatches, currentMatches, manifest, location2, mode) {
     let isNew = (match, index) => {
       if (!currentMatches[index]) return true;
       return match.route.id !== currentMatches[index].route.id;
@@ -11489,7 +11489,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
         if (match.route.shouldRevalidate) {
           let routeChoice = match.route.shouldRevalidate({
             currentUrl: new URL(
-              location.pathname + location.search + location.hash,
+              location2.pathname + location2.search + location2.hash,
               window.origin
             ),
             currentParams: currentMatches[0]?.params || {},
@@ -11689,11 +11689,11 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     matches: nextMatches,
     ...linkProps
   }) {
-    let location = useLocation();
+    let location2 = useLocation();
     let { future } = useFrameworkContext();
     let { basename } = useDataRouterContext2();
     let dataHrefs = React8.useMemo(() => {
-      if (page === location.pathname + location.search + location.hash) {
+      if (page === location2.pathname + location2.search + location2.hash) {
         return [];
       }
       let url = singleFetchUrl(
@@ -11719,7 +11719,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       basename,
       future.v8_trailingSlashAwareDataRequests,
       page,
-      location,
+      location2,
       nextMatches
     ]);
     return /* @__PURE__ */ React8.createElement(React8.Fragment, null, dataHrefs.map((href) => /* @__PURE__ */ React8.createElement("link", { key: href, rel: "prefetch", as: "fetch", href, ...linkProps })));
@@ -11729,7 +11729,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     matches: nextMatches,
     ...linkProps
   }) {
-    let location = useLocation();
+    let location2 = useLocation();
     let { future, manifest, routeModules } = useFrameworkContext();
     let { basename } = useDataRouterContext2();
     let { loaderData, matches } = useDataRouterStateContext();
@@ -11739,10 +11739,10 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
         nextMatches,
         matches,
         manifest,
-        location,
+        location2,
         "data"
       ),
-      [page, nextMatches, matches, manifest, location]
+      [page, nextMatches, matches, manifest, location2]
     );
     let newMatchesForAssets = React8.useMemo(
       () => getNewMatchesForLinks(
@@ -11750,13 +11750,13 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
         nextMatches,
         matches,
         manifest,
-        location,
+        location2,
         "assets"
       ),
-      [page, nextMatches, matches, manifest, location]
+      [page, nextMatches, matches, manifest, location2]
     );
     let dataHrefs = React8.useMemo(() => {
-      if (page === location.pathname + location.search + location.hash) {
+      if (page === location2.pathname + location2.search + location2.hash) {
         return [];
       }
       let routesParams = /* @__PURE__ */ new Set();
@@ -11794,7 +11794,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       basename,
       future.v8_trailingSlashAwareDataRequests,
       loaderData,
-      location,
+      location2,
       manifest,
       newMatchesForData,
       nextMatches,
@@ -11895,13 +11895,13 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       let parsed = parseToInfo(to, basename);
       to = parsed.to;
       let href = useHref(to, { relative });
-      let location = useLocation();
+      let location2 = useLocation();
       let maskedHref = null;
       if (mask) {
         let resolved = resolveTo(
           mask,
           [],
-          location.mask ? location.mask.pathname : "/",
+          location2.mask ? location2.mask.pathname : "/",
           true
         );
         if (basename !== "/") {
@@ -11963,14 +11963,14 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       ...rest
     }, ref) {
       let path = useResolvedPath(to, { relative: rest.relative });
-      let location = useLocation();
+      let location2 = useLocation();
       let routerState = React10.useContext(DataRouterStateContext);
       let { navigator: navigator2, basename } = React10.useContext(NavigationContext);
       let isTransitioning = routerState != null && // Conditional usage is OK here because the usage of a data router is static
       // eslint-disable-next-line react-hooks/rules-of-hooks
       useViewTransitionState(path) && viewTransition === true;
       let toPathname = navigator2.encodeLocation ? navigator2.encodeLocation(path).pathname : path.pathname;
-      let locationPathname = location.pathname;
+      let locationPathname = location2.pathname;
       let nextLocationPathname = routerState && routerState.navigation && routerState.navigation.location ? routerState.navigation.location.pathname : null;
       if (!caseSensitive) {
         locationPathname = locationPathname.toLowerCase();
@@ -12083,19 +12083,19 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
   }) {
     let remixContext = React10.useContext(FrameworkContext);
     let { basename } = React10.useContext(NavigationContext);
-    let location = useLocation();
+    let location2 = useLocation();
     let matches = useMatches();
     useScrollRestoration({ getKey, storageKey });
     let ssrKey = React10.useMemo(
       () => {
         if (!remixContext || !getKey) return null;
         let userKey = getScrollRestorationKey(
-          location,
+          location2,
           matches,
           basename,
           getKey
         );
-        return userKey !== location.key ? userKey : null;
+        return userKey !== location2.key ? userKey : null;
       },
       // Nah, we only need this the first time for the SSR render
       // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -12162,13 +12162,13 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     useTransitions
   } = {}) {
     let navigate = useNavigate();
-    let location = useLocation();
+    let location2 = useLocation();
     let path = useResolvedPath(to, { relative });
     return React10.useCallback(
       (event) => {
         if (shouldProcessLinkClick(event, target)) {
           event.preventDefault();
-          let replace2 = replaceProp !== void 0 ? replaceProp : createPath(location) === createPath(path);
+          let replace2 = replaceProp !== void 0 ? replaceProp : createPath(location2) === createPath(path);
           let doNavigate = () => navigate(to, {
             replace: replace2,
             mask,
@@ -12186,7 +12186,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
         }
       },
       [
-        location,
+        location2,
         navigate,
         path,
         replaceProp,
@@ -12255,9 +12255,9 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     invariant(routeContext, "useFormAction must be used inside a RouteContext");
     let [match] = routeContext.matches.slice(-1);
     let path = { ...useResolvedPath(action ? action : ".", { relative }) };
-    let location = useLocation();
+    let location2 = useLocation();
     if (action == null) {
-      path.search = location.search;
+      path.search = location2.search;
       let params = new URLSearchParams(path.search);
       let indexValues = params.getAll("index");
       let hasNakedIndexParam = indexValues.some((v) => v === "");
@@ -12278,23 +12278,23 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
   }
   var SCROLL_RESTORATION_STORAGE_KEY = "react-router-scroll-positions";
   var savedScrollPositions = {};
-  function getScrollRestorationKey(location, matches, basename, getKey) {
+  function getScrollRestorationKey(location2, matches, basename, getKey) {
     let key = null;
     if (getKey) {
       if (basename !== "/") {
         key = getKey(
           {
-            ...location,
-            pathname: stripBasename(location.pathname, basename) || location.pathname
+            ...location2,
+            pathname: stripBasename(location2.pathname, basename) || location2.pathname
           },
           matches
         );
       } else {
-        key = getKey(location, matches);
+        key = getKey(location2, matches);
       }
     }
     if (key == null) {
-      key = location.key;
+      key = location2.key;
     }
     return key;
   }
@@ -12311,7 +12311,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       /* UseScrollRestoration */
     );
     let { basename } = React10.useContext(NavigationContext);
-    let location = useLocation();
+    let location2 = useLocation();
     let matches = useMatches();
     let navigation = useNavigation();
     React10.useEffect(() => {
@@ -12323,7 +12323,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     usePageHide(
       React10.useCallback(() => {
         if (navigation.state === "idle") {
-          let key = getScrollRestorationKey(location, matches, basename, getKey);
+          let key = getScrollRestorationKey(location2, matches, basename, getKey);
           savedScrollPositions[key] = window.scrollY;
         }
         try {
@@ -12338,7 +12338,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
           );
         }
         window.history.scrollRestoration = "auto";
-      }, [navigation.state, getKey, basename, location, matches, storageKey])
+      }, [navigation.state, getKey, basename, location2, matches, storageKey])
     );
     if (typeof document !== "undefined") {
       React10.useLayoutEffect(() => {
@@ -12356,7 +12356,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
         let disableScrollRestoration = router?.enableScrollRestoration(
           savedScrollPositions,
           () => window.scrollY,
-          getKey ? (location2, matches2) => getScrollRestorationKey(location2, matches2, basename, getKey) : void 0
+          getKey ? (location22, matches2) => getScrollRestorationKey(location22, matches2, basename, getKey) : void 0
         );
         return () => disableScrollRestoration && disableScrollRestoration();
       }, [router, basename, getKey]);
@@ -12369,9 +12369,9 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
           return;
         }
         try {
-          if (location.hash) {
+          if (location2.hash) {
             let el2 = document.getElementById(
-              decodeURIComponent(location.hash.slice(1))
+              decodeURIComponent(location2.hash.slice(1))
             );
             if (el2) {
               el2.scrollIntoView();
@@ -12381,7 +12381,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
         } catch {
           warning(
             false,
-            `"${location.hash.slice(
+            `"${location2.hash.slice(
               1
             )}" is not a decodable element ID. The view will not scroll to it.`
           );
@@ -12390,7 +12390,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
           return;
         }
         window.scrollTo(0, 0);
-      }, [location, restoreScrollPosition, preventScrollReset]);
+      }, [location2, restoreScrollPosition, preventScrollReset]);
     }
   }
   function usePageHide(callback, options) {
@@ -12425,11 +12425,11 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
   // ../../opt/files/kit/index.tsx
   var import_jsx_runtime26 = __toESM(require_jsx_runtime());
   function RouteBridge() {
-    const location = useLocation();
+    const location2 = useLocation();
     const navigate = useNavigate();
     (0, import_react29.useEffect)(() => {
-      window.instinctFile.route(location.pathname + location.search + location.hash);
-    }, [location]);
+      window.instinctFile.route(location2.pathname + location2.search + location2.hash);
+    }, [location2]);
     (0, import_react29.useEffect)(() => {
       const restore = (event) => navigate(event.detail, { replace: true });
       window.addEventListener("instinct-route", restore);
@@ -13253,6 +13253,59 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
   // src/data/pages.json
   var pages_default = [[1, 1], [2, 1], [2, 6], [2, 17], [2, 25], [2, 30], [2, 38], [2, 49], [2, 58], [2, 62], [2, 70], [2, 77], [2, 84], [2, 89], [2, 94], [2, 102], [2, 106], [2, 113], [2, 120], [2, 127], [2, 135], [2, 142], [2, 146], [2, 154], [2, 164], [2, 170], [2, 177], [2, 182], [2, 187], [2, 191], [2, 197], [2, 203], [2, 211], [2, 216], [2, 220], [2, 225], [2, 231], [2, 234], [2, 238], [2, 246], [2, 249], [2, 253], [2, 257], [2, 260], [2, 265], [2, 270], [2, 275], [2, 282], [2, 283], [3, 1], [3, 10], [3, 16], [3, 23], [3, 30], [3, 38], [3, 46], [3, 53], [3, 62], [3, 71], [3, 78], [3, 84], [3, 92], [3, 101], [3, 109], [3, 116], [3, 122], [3, 133], [3, 141], [3, 149], [3, 154], [3, 158], [3, 166], [3, 174], [3, 181], [3, 187], [3, 195], [4, 1], [4, 7], [4, 12], [4, 15], [4, 20], [4, 24], [4, 27], [4, 34], [4, 38], [4, 45], [4, 52], [4, 60], [4, 66], [4, 75], [4, 80], [4, 87], [4, 92], [4, 95], [4, 102], [4, 106], [4, 114], [4, 122], [4, 128], [4, 135], [4, 141], [4, 148], [4, 155], [4, 163], [4, 171], [4, 176], [5, 3], [5, 6], [5, 10], [5, 14], [5, 18], [5, 24], [5, 32], [5, 37], [5, 42], [5, 46], [5, 51], [5, 58], [5, 65], [5, 71], [5, 77], [5, 83], [5, 90], [5, 96], [5, 104], [5, 109], [5, 114], [6, 1], [6, 9], [6, 19], [6, 28], [6, 36], [6, 45], [6, 53], [6, 60], [6, 69], [6, 74], [6, 82], [6, 91], [6, 95], [6, 102], [6, 111], [6, 119], [6, 125], [6, 132], [6, 138], [6, 143], [6, 147], [6, 152], [6, 158], [7, 1], [7, 12], [7, 23], [7, 31], [7, 38], [7, 44], [7, 52], [7, 58], [7, 68], [7, 74], [7, 82], [7, 88], [7, 96], [7, 105], [7, 121], [7, 131], [7, 138], [7, 144], [7, 150], [7, 156], [7, 160], [7, 164], [7, 171], [7, 179], [7, 188], [7, 196], [8, 1], [8, 9], [8, 17], [8, 26], [8, 34], [8, 41], [8, 46], [8, 53], [8, 62], [8, 70], [9, 1], [9, 7], [9, 14], [9, 21], [9, 27], [9, 32], [9, 37], [9, 41], [9, 48], [9, 55], [9, 62], [9, 69], [9, 73], [9, 80], [9, 87], [9, 94], [9, 100], [9, 107], [9, 112], [9, 118], [9, 123], [10, 1], [10, 7], [10, 15], [10, 21], [10, 26], [10, 34], [10, 43], [10, 54], [10, 62], [10, 71], [10, 79], [10, 89], [10, 98], [10, 107], [11, 6], [11, 13], [11, 20], [11, 29], [11, 38], [11, 46], [11, 54], [11, 63], [11, 72], [11, 82], [11, 89], [11, 98], [11, 109], [11, 118], [12, 5], [12, 15], [12, 23], [12, 31], [12, 38], [12, 44], [12, 53], [12, 64], [12, 70], [12, 79], [12, 87], [12, 96], [12, 104], [13, 1], [13, 6], [13, 14], [13, 19], [13, 29], [13, 35], [13, 43], [14, 6], [14, 11], [14, 19], [14, 25], [14, 34], [14, 43], [15, 1], [15, 16], [15, 32], [15, 52], [15, 71], [15, 91], [16, 7], [16, 15], [16, 27], [16, 35], [16, 43], [16, 55], [16, 65], [16, 73], [16, 80], [16, 88], [16, 94], [16, 103], [16, 111], [16, 119], [17, 1], [17, 8], [17, 18], [17, 28], [17, 39], [17, 50], [17, 59], [17, 67], [17, 76], [17, 87], [17, 97], [17, 105], [18, 5], [18, 16], [18, 21], [18, 28], [18, 35], [18, 46], [18, 54], [18, 62], [18, 75], [18, 84], [18, 98], [19, 1], [19, 12], [19, 26], [19, 39], [19, 52], [19, 65], [19, 77], [19, 96], [20, 13], [20, 38], [20, 52], [20, 65], [20, 77], [20, 88], [20, 99], [20, 114], [20, 126], [21, 1], [21, 11], [21, 25], [21, 36], [21, 45], [21, 58], [21, 73], [21, 82], [21, 91], [21, 102], [22, 1], [22, 6], [22, 16], [22, 24], [22, 31], [22, 39], [22, 47], [22, 56], [22, 65], [22, 73], [23, 1], [23, 18], [23, 28], [23, 43], [23, 60], [23, 75], [23, 90], [23, 105], [24, 1], [24, 11], [24, 21], [24, 28], [24, 32], [24, 37], [24, 44], [24, 54], [24, 59], [24, 62], [25, 3], [25, 12], [25, 21], [25, 33], [25, 44], [25, 56], [25, 68], [26, 1], [26, 20], [26, 40], [26, 61], [26, 84], [26, 112], [26, 137], [26, 160], [26, 184], [26, 207], [27, 1], [27, 14], [27, 23], [27, 36], [27, 45], [27, 56], [27, 64], [27, 77], [27, 89], [28, 6], [28, 14], [28, 22], [28, 29], [28, 36], [28, 44], [28, 51], [28, 60], [28, 71], [28, 78], [28, 85], [29, 7], [29, 15], [29, 24], [29, 31], [29, 39], [29, 46], [29, 53], [29, 64], [30, 6], [30, 16], [30, 25], [30, 33], [30, 42], [30, 51], [31, 1], [31, 12], [31, 20], [31, 29], [32, 1], [32, 12], [32, 21], [33, 1], [33, 7], [33, 16], [33, 23], [33, 31], [33, 36], [33, 44], [33, 51], [33, 55], [33, 63], [34, 1], [34, 8], [34, 15], [34, 23], [34, 32], [34, 40], [34, 49], [35, 4], [35, 12], [35, 19], [35, 31], [35, 39], [35, 45], [36, 13], [36, 28], [36, 41], [36, 55], [36, 71], [37, 1], [37, 25], [37, 52], [37, 77], [37, 103], [37, 127], [37, 154], [38, 1], [38, 17], [38, 27], [38, 43], [38, 62], [38, 84], [39, 6], [39, 11], [39, 22], [39, 32], [39, 41], [39, 48], [39, 57], [39, 68], [39, 75], [40, 8], [40, 17], [40, 26], [40, 34], [40, 41], [40, 50], [40, 59], [40, 67], [40, 78], [41, 1], [41, 12], [41, 21], [41, 30], [41, 39], [41, 47], [42, 1], [42, 11], [42, 16], [42, 23], [42, 32], [42, 45], [42, 52], [43, 11], [43, 23], [43, 34], [43, 48], [43, 61], [43, 74], [44, 1], [44, 19], [44, 40], [45, 1], [45, 14], [45, 23], [45, 33], [46, 6], [46, 15], [46, 21], [46, 29], [47, 1], [47, 12], [47, 20], [47, 30], [48, 1], [48, 10], [48, 16], [48, 24], [48, 29], [49, 5], [49, 12], [50, 1], [50, 16], [50, 36], [51, 7], [51, 31], [51, 52], [52, 15], [52, 32], [53, 1], [53, 27], [53, 45], [54, 7], [54, 28], [54, 50], [55, 17], [55, 41], [55, 68], [56, 17], [56, 51], [56, 77], [57, 4], [57, 12], [57, 19], [57, 25], [58, 1], [58, 7], [58, 12], [58, 22], [59, 4], [59, 10], [59, 17], [60, 1], [60, 6], [60, 12], [61, 6], [62, 1], [62, 9], [63, 5], [64, 1], [64, 10], [65, 1], [65, 6], [66, 1], [66, 8], [67, 1], [67, 13], [67, 27], [68, 16], [68, 43], [69, 9], [69, 35], [70, 11], [70, 40], [71, 11], [72, 1], [72, 14], [73, 1], [73, 20], [74, 18], [74, 48], [75, 20], [76, 6], [76, 26], [77, 20], [78, 1], [78, 31], [79, 16], [80, 1], [81, 1], [82, 1], [83, 7], [83, 35], [85, 1], [86, 1], [87, 16], [89, 1], [89, 24], [91, 1], [92, 15], [95, 1], [97, 1], [98, 8], [100, 10], [103, 1], [106, 1], [109, 1], [112, 1]];
 
+  // src/asset-url.ts
+  var lease = (() => {
+    try {
+      return new URLSearchParams(location.search).get("lease");
+    } catch {
+      return null;
+    }
+  })();
+  function assetUrl(path) {
+    if (!lease) return path;
+    const sep = path.includes("?") ? "&" : "?";
+    return `${path}${sep}lease=${encodeURIComponent(lease)}`;
+  }
+  function readStoredEntry(bytes) {
+    const view = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
+    let eocd = -1;
+    for (let i = bytes.length - 22; i >= 0 && i > bytes.length - 65558; i -= 1) {
+      if (view.getUint32(i, true) === 101010256) {
+        eocd = i;
+        break;
+      }
+    }
+    if (eocd < 0) throw new Error("zip: no index");
+    const count = view.getUint16(eocd + 10, true);
+    const cdOffset = view.getUint32(eocd + 16, true);
+    if (count < 1) throw new Error("zip: empty");
+    if (view.getUint32(cdOffset, true) !== 33639248) throw new Error("zip: bad entry");
+    const method = view.getUint16(cdOffset + 10, true);
+    const size = view.getUint32(cdOffset + 20, true);
+    const localOffset = view.getUint32(cdOffset + 42, true);
+    if (method !== 0) throw new Error("zip: not stored");
+    if (view.getUint32(localOffset, true) !== 67324752) throw new Error("zip: bad local header");
+    const nameLen = view.getUint16(localOffset + 26, true);
+    const extraLen = view.getUint16(localOffset + 28, true);
+    const start = localOffset + 30 + nameLen + extraLen;
+    return bytes.subarray(start, start + size);
+  }
+  async function gunzipText(bytes) {
+    const stream = new Blob([bytes]).stream().pipeThrough(new DecompressionStream("gzip"));
+    return new Response(stream).text();
+  }
+  async function fetchZippedText(url) {
+    const response = await fetch(assetUrl(url));
+    if (!response.ok) throw new Error(`${url} ${response.status}`);
+    const packed = new Uint8Array(await response.arrayBuffer());
+    return gunzipText(readStoredEntry(packed));
+  }
+  async function fetchZippedBytes(url) {
+    const response = await fetch(assetUrl(url));
+    if (!response.ok) throw new Error(`${url} ${response.status}`);
+    return readStoredEntry(new Uint8Array(await response.arrayBuffer()));
+  }
+
   // src/data.ts
   var surahs = surahs_default;
   var adhkarCats = adhkar_default.cats;
@@ -13288,9 +13341,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
   var allText = null;
   var inflating = null;
   async function fetchTextBytes() {
-    const response = await fetch("quran/text.bin", { cache: "force-cache" });
-    if (!response.ok) throw new Error(`quran text ${response.status}`);
-    return new Uint8Array(await response.arrayBuffer());
+    return fetchZippedBytes("quran/text.zip");
   }
   async function ensureText() {
     if (allText) return allText;
@@ -13417,7 +13468,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
   // src/Qibla.tsx
   var import_jsx_runtime27 = __toESM(require_jsx_runtime());
   var ALIGN_DEG = 5;
-  var ASSET_VERSION = "108";
+  var ASSET_VERSION = "109";
   var ALIGN_HOLD_MS = 700;
   var REARM_DEG = 14;
   var SMOOTH = 0.18;
@@ -14418,7 +14469,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
   var cache = /* @__PURE__ */ new Map();
   async function collectionSize(file3) {
     try {
-      const response = await fetch(file3, { method: "HEAD" });
+      const response = await fetch(assetUrl(file3.replace(/\.json\.gz$/, ".zip")), { method: "HEAD" });
       if (!response.ok) return null;
       const length = response.headers.get("content-length");
       return length ? Number(length) : null;
@@ -14429,11 +14480,8 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
   async function loadCollection(collection) {
     const hit = cache.get(collection.file);
     if (hit) return hit;
-    const response = await fetch(collection.file);
-    if (!response.ok) throw new Error("unavailable");
-    if (!response.body || typeof DecompressionStream === "undefined") throw new Error("unsupported");
-    const stream = response.body.pipeThrough(new DecompressionStream("gzip"));
-    const text = await new Response(stream).text();
+    if (typeof DecompressionStream === "undefined") throw new Error("unsupported");
+    const text = await fetchZippedText(collection.file.replace(/\.json\.gz$/, ".zip"));
     const parsed = JSON.parse(text);
     const data2 = {
       sections: parsed.sections,
@@ -14451,7 +14499,6 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
   var PAGE = 40;
   function CollectionScreen({ collection }) {
     const [size, setSize] = (0, import_react34.useState)(null);
-    const [checked, setChecked] = (0, import_react34.useState)(false);
     const [state, setState] = (0, import_react34.useState)("idle");
     const [data2, setData] = (0, import_react34.useState)(null);
     const [query, setQuery] = (0, import_react34.useState)("");
@@ -14462,7 +14509,6 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       collectionSize(collection.file).then((bytes) => {
         if (!alive) return;
         setSize(bytes);
-        setChecked(true);
       });
       return () => {
         alive = false;
@@ -14500,11 +14546,11 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
             " \u0643\u062A\u0627\u0628"
           ] }),
           size ? /* @__PURE__ */ (0, import_jsx_runtime30.jsx)("p", { className: "qg-note qg-note-center", children: `\u062D\u062C\u0645 \u0627\u0644\u062A\u0646\u0632\u064A\u0644 ${megabytes2(size)}\u060C \u0648\u0628\u0639\u062F\u0647 \u064A\u0642\u0631\u0623 \u062F\u0648\u0646 \u0625\u0646\u062A\u0631\u0646\u062A.` }) : null,
-          checked && size === null ? /* @__PURE__ */ (0, import_jsx_runtime30.jsxs)(import_jsx_runtime30.Fragment, { children: [
-            /* @__PURE__ */ (0, import_jsx_runtime30.jsx)("p", { className: "qg-note qg-note-center", children: "\u062A\u064F\u0641\u062A\u062D \u0647\u0630\u0647 \u0627\u0644\u0645\u062C\u0645\u0648\u0639\u0629 \u0645\u0646 \u0646\u0633\u062E\u0629 GitHub\u060C \u0644\u0623\u0646 \u0627\u0644\u0635\u0641\u062D\u0629 \u0627\u0644\u0645\u0633\u062A\u0636\u0627\u0641\u0629 \u0644\u0627 \u062A\u0642\u062F\u0651\u0645 \u0645\u0644\u0641 \u0627\u0644\u062A\u0646\u0632\u064A\u0644." }),
+          /* @__PURE__ */ (0, import_jsx_runtime30.jsx)("button", { type: "button", className: "qg-qibla-cta", onClick: start, disabled: state === "loading", children: state === "loading" ? "\u062C\u0627\u0631\u064D \u0627\u0644\u062A\u0646\u0632\u064A\u0644\u2026" : "\u0646\u0632\u0651\u0644 \u0648\u0627\u0641\u062A\u062D" }),
+          state === "error" ? /* @__PURE__ */ (0, import_jsx_runtime30.jsxs)(import_jsx_runtime30.Fragment, { children: [
+            /* @__PURE__ */ (0, import_jsx_runtime30.jsx)("p", { className: "qg-note qg-note-center", children: "\u062A\u0639\u0630\u0651\u0631 \u0627\u0644\u062A\u0646\u0632\u064A\u0644. \u0623\u0639\u062F \u0627\u0644\u0645\u062D\u0627\u0648\u0644\u0629 \u0639\u0646\u062F \u0639\u0648\u062F\u0629 \u0627\u0644\u0627\u062A\u0635\u0627\u0644." }),
             /* @__PURE__ */ (0, import_jsx_runtime30.jsx)("a", { className: "qg-qibla-cta qg-qibla-cta-link", href: "https://alielattar236.github.io/quran/", target: "_blank", rel: "noreferrer", children: "\u0627\u0641\u062A\u062D \u0645\u0646 \u0644\u064A\u0646\u0643 GitHub" })
-          ] }) : /* @__PURE__ */ (0, import_jsx_runtime30.jsx)("button", { type: "button", className: "qg-qibla-cta", onClick: start, disabled: state === "loading" || !size, children: state === "loading" ? "\u062C\u0627\u0631\u064D \u0627\u0644\u062A\u0646\u0632\u064A\u0644\u2026" : "\u0646\u0632\u0651\u0644 \u0648\u0627\u0641\u062A\u062D" }),
-          state === "error" ? /* @__PURE__ */ (0, import_jsx_runtime30.jsx)("p", { className: "qg-note qg-note-center", children: "\u062A\u0639\u0630\u0651\u0631 \u0627\u0644\u062A\u0646\u0632\u064A\u0644. \u0623\u0639\u062F \u0627\u0644\u0645\u062D\u0627\u0648\u0644\u0629 \u0639\u0646\u062F \u0639\u0648\u062F\u0629 \u0627\u0644\u0627\u062A\u0635\u0627\u0644." }) : null,
+          ] }) : null,
           /* @__PURE__ */ (0, import_jsx_runtime30.jsxs)("p", { className: "qg-note qg-note-center", children: [
             collection.source,
             ". ",
@@ -14933,13 +14979,13 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     }, [needed]);
     return text;
   }
-  var STORIES_VERSION = "108";
+  var STORIES_VERSION = "109";
   var storiesCache = null;
   var storiesPromise = null;
   function loadStories() {
     if (storiesCache) return Promise.resolve(storiesCache);
     if (!storiesPromise) {
-      storiesPromise = fetch(`qisas/stories.json?v=${STORIES_VERSION}`).then((response) => response.json()).then((data2) => {
+      storiesPromise = fetchZippedText(`qisas/stories.zip?v=${STORIES_VERSION}`).then((text) => JSON.parse(text)).then((data2) => {
         storiesCache = data2;
         return data2;
       }).catch((error) => {
@@ -15003,7 +15049,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
               thumb ? /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("span", { className: "qg-qs-thumb", children: /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(
                 "img",
                 {
-                  src: `qisas/${thumb.img}.webp?v=${STORIES_VERSION}`,
+                  src: assetUrl(`qisas/${thumb.img}.webp?v=${STORIES_VERSION}`),
                   alt: "",
                   loading: "lazy",
                   decoding: "async"
@@ -15055,7 +15101,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("span", { className: "qg-qs-photo", children: /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(
         "img",
         {
-          src: `qisas/${scene.img}.webp?v=${STORIES_VERSION}`,
+          src: assetUrl(`qisas/${scene.img}.webp?v=${STORIES_VERSION}`),
           alt: scene.alt,
           width: 720,
           height: 405,
@@ -15103,8 +15149,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
         return;
       }
       let alive = true;
-      void fetch(`qisas-timing/${storyId}.json`).then((response) => response.ok ? response.json() : null).then((data2) => {
-        const parsed = parseTiming(data2);
+      void fetchZippedText(`qisas-timing/${storyId}.zip`).then((text) => parseTiming(JSON.parse(text))).then((parsed) => {
         timingCache.set(storyId, parsed);
         if (alive) setTiming(parsed);
       }).catch(() => {
@@ -15232,7 +15277,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       setAudioOn(true);
       activeWord.current = -1;
       pendingSeek.current = typeof seekTo === "number" ? seekTo : null;
-      el2.src = track.file;
+      el2.src = assetUrl(track.file);
       void el2.play().catch(() => {
         setAudioOn(false);
         setAudioFailed(true);
