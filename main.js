@@ -14736,7 +14736,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     ] });
   }
   var TABS = [
-    { to: "/", label: "\u0627\u0644\u0642\u0631\u0622\u0646", end: true },
+    { to: "/", label: "\u0627\u0644\u0643\u0644", end: true },
     { to: "/listen", label: "\u0627\u0644\u0627\u0633\u062A\u0645\u0627\u0639", end: true },
     { to: "/adhkar", label: "\u0627\u0644\u0623\u0630\u0643\u0627\u0631", end: false },
     { to: "/saved", label: "\u0627\u0644\u0645\u062D\u0641\u0648\u0638\u0627\u062A", end: true },
