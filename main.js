@@ -13417,7 +13417,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
   // src/Qibla.tsx
   var import_jsx_runtime27 = __toESM(require_jsx_runtime());
   var ALIGN_DEG = 5;
-  var ASSET_VERSION = "89";
+  var ASSET_VERSION = "90";
   var ALIGN_HOLD_MS = 700;
   var REARM_DEG = 14;
   var SMOOTH = 0.18;
@@ -15138,7 +15138,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     }, [needed]);
     return text;
   }
-  var STORIES_VERSION = "89";
+  var STORIES_VERSION = "90";
   var storiesCache = null;
   var storiesPromise = null;
   function loadStories() {
@@ -15242,6 +15242,24 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     if (!stories) return /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(QisasLoading, { failed, onRetry: retry });
     return /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(QisasStoryBody, { stories });
   }
+  var MISSING_FRAMES = /* @__PURE__ */ new Set(["un-13", "un-14"]);
+  function SceneFrame({ scene, i, seed }) {
+    const [broken, setBroken] = (0, import_react36.useState)(!scene.img || MISSING_FRAMES.has(scene.img));
+    if (broken) return /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(SceneArt, { kind: scene.art, seed });
+    return /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { className: "qg-qs-photo", children: /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(
+      "img",
+      {
+        src: `qisas/${scene.img}.webp?v=${STORIES_VERSION}`,
+        alt: scene.alt,
+        width: 720,
+        height: 405,
+        loading: i === 0 ? "eager" : "lazy",
+        decoding: "async",
+        fetchPriority: i === 0 ? "high" : "auto",
+        onError: () => setBroken(true)
+      }
+    ) });
+  }
   function QisasStoryBody({ stories }) {
     const { pathname } = useLocation();
     const id2 = pathname.split("/")[2] || stories[0].id;
@@ -15258,18 +15276,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       ] }),
       story.scenes.map((scene, i) => /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("section", { className: "qg-qs-scene", children: [
         /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("figure", { className: "qg-qs-figure", children: [
-          scene.img ? /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { className: "qg-qs-photo", children: /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(
-            "img",
-            {
-              src: `qisas/${scene.img}.webp?v=${STORIES_VERSION}`,
-              alt: scene.alt,
-              width: 720,
-              height: 405,
-              loading: i === 0 ? "eager" : "lazy",
-              decoding: "async",
-              fetchPriority: i === 0 ? "high" : "auto"
-            }
-          ) }) : /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(SceneArt, { kind: scene.art, seed: i + index }),
+          /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(SceneFrame, { scene, i, seed: i + index }),
           /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("figcaption", { className: "qg-qs-cap", children: [
             /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { className: "qg-qs-num", children: arNum(i + 1) }),
             scene.alt
