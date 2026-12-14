@@ -12523,6 +12523,68 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     return [value, set, { ready }];
   }
 
+  // src/ibtihalat.ts
+  var ARCHIVE = "https://archive.org/download";
+  var file = (item, name) => `${ARCHIVE}/${item}/${encodeURIComponent(name)}`;
+  var IBTIHALAT = [
+    {
+      id: "naqshbandi-wisal",
+      title: "\u0639\u064A\u062F\u0648\u0627 \u0639\u0644\u064A\u0627 \u0627\u0644\u0648\u0635\u0627\u0644",
+      reciter: "\u0633\u064A\u062F \u0627\u0644\u0646\u0642\u0634\u0628\u0646\u062F\u064A",
+      seconds: 369,
+      url: file(
+        "Sheikh-Sayed-Al-Naqshbandi-Ibtihalat",
+        "\u0627\u0644\u0634\u064A\u062E \u0633\u064A\u062F \u0627\u0644\u0646\u0642\u0634\u0628\u0646\u062F\u0649    \u0639\u064A\u062F\u0648\u0627 \u0639\u0644\u064A\u0627 \u0627\u0644\u0648\u0635\u0627\u0644 _ \u0627\u0628\u062A\u0647\u0627\u0644 \u0646\u0627\u062F\u0631 \u0645\u0646 \u0633\u0648\u0631\u064A\u0627 1958 \u0645.mp3"
+      )
+    },
+    {
+      id: "naqshbandi-salat",
+      title: "\u0627\u0644\u0644\u0647\u0645 \u0635\u0644\u0650\u0651 \u0639\u0644\u0649 \u0633\u064A\u062F\u0646\u0627 \u0645\u062D\u0645\u062F",
+      reciter: "\u0633\u064A\u062F \u0627\u0644\u0646\u0642\u0634\u0628\u0646\u062F\u064A",
+      seconds: 1158,
+      url: file(
+        "Sheikh-Sayed-Al-Naqshbandi-Ibtihalat",
+        "\u0627\u0644\u0644\u0647\u0645 \u0635\u0644\u0650 \u0639\u0644\u0649 \u0633\u064A\u062F\u0646\u0627 \u0645\u062D\u0645\u062F + \u0646\u0633\u0628 \u0634\u0631\u064A\u0641  \u0627\u0644\u0634\u064A\u062E \u0633\u064A\u062F \u0627\u0644\u0646\u0642\u0634\u0628\u0646\u062F\u064A  \u0627\u0644\u0645\u0633\u062C\u062F \u0627\u0644\u0627\u062D\u0645\u062F\u0649 \u0628\u0640 \u0637\u0646\u0637\u0627.mp3"
+      )
+    },
+    {
+      id: "tobar-fajr",
+      title: "\u062F\u0639\u0627\u0621 \u0627\u0644\u0641\u062C\u0631",
+      reciter: "\u0646\u0635\u0631 \u0627\u0644\u062F\u064A\u0646 \u0637\u0648\u0628\u0627\u0631",
+      seconds: 2700,
+      url: file("doaaelfajr", "\u062F\u0639\u0627\u0621 \u0627\u0644\u0641\u062C\u0631.mp3")
+    },
+    {
+      id: "tobar-ibtihalat-fajr",
+      title: "\u0627\u0628\u062A\u0647\u0627\u0644\u0627\u062A \u0627\u0644\u0641\u062C\u0631",
+      reciter: "\u0646\u0635\u0631 \u0627\u0644\u062F\u064A\u0646 \u0637\u0648\u0628\u0627\u0631",
+      seconds: 1380,
+      url: file("tubar", "tubar.mp3")
+    },
+    {
+      id: "omran-baraya",
+      title: "\u0625\u0644\u0647\u064A \u062A\u0628\u0627\u0631\u0643\u062A \u0631\u0628 \u0627\u0644\u0628\u0631\u0627\u064A\u0627",
+      reciter: "\u0645\u062D\u0645\u062F \u0639\u0645\u0631\u0627\u0646 \u0648\u0633\u0639\u064A\u062F \u062D\u0627\u0641\u0638",
+      seconds: 178,
+      url: file("Mohamed-Omran-and-Said-Hafez-Ibtihalat", "\u0625\u0644\u0647\u064A \u062A\u0628\u0627\u0631\u0643\u062A \u0631\u0628 \u0627\u0644\u0628\u0631\u0627\u064A\u0627   \u0645\u062D\u0645\u062F \u0639\u0645\u0631\u0627\u0646 \u0648 \u0633\u0639\u064A\u062F \u062D\u0627\u0641\u0638.mp3")
+    },
+    {
+      id: "omran-afwak",
+      title: "\u0631\u0628\u0627\u0647 \u0639\u0641\u0648\u0643 \u0625\u0646\u064A \u0648\u062C\u0647\u062A \u0648\u062C\u0647\u064A \u0625\u0644\u064A\u0643",
+      reciter: "\u0645\u062D\u0645\u062F \u0639\u0645\u0631\u0627\u0646 \u0648\u0633\u0639\u064A\u062F \u062D\u0627\u0641\u0638",
+      seconds: 85,
+      url: file("Mohamed-Omran-and-Said-Hafez-Ibtihalat", "\u0631\u0628\u0627\u0647 \u0639\u0641\u0648\u0643 \u0625\u0646\u064A \u0648\u062C\u0647\u062A \u0648\u062C\u0647\u064A \u0625\u0644\u064A\u0643   \u0645\u062D\u0645\u062F \u0639\u0645\u0631\u0627\u0646 \u0648 \u0633\u0639\u064A\u062F \u062D\u0627\u0641\u0638.mp3")
+    },
+    {
+      id: "omran-khaliqi",
+      title: "\u064A\u0627 \u062E\u0627\u0644\u0642\u064A \u0648\u0631\u0627\u0632\u0642\u064A",
+      reciter: "\u0645\u062D\u0645\u062F \u0639\u0645\u0631\u0627\u0646 \u0648\u0633\u0639\u064A\u062F \u062D\u0627\u0641\u0638",
+      seconds: 102,
+      url: file("Mohamed-Omran-and-Said-Hafez-Ibtihalat", "\u064A\u0627 \u062E\u0627\u0644\u0642\u064A \u0648 \u0631\u0627\u0632\u0642\u064A \u0648 \u0639\u0627\u0644\u0645\u0627 \u0628\u062E\u0627\u0641\u0642\u064A   \u0645\u062D\u0645\u062F \u0639\u0645\u0631\u0627\u0646 \u0648 \u0633\u0639\u064A\u062F \u062D\u0627\u0641\u0638.mp3")
+    }
+  ];
+  var ibtihalReciters = () => Array.from(new Set(IBTIHALAT.map((item) => item.reciter)));
+
   // src/hifz-asr.ts
   var split = (transcript) => transcript.split(/\s+/).filter(Boolean);
   function webAsr() {
@@ -12645,68 +12707,6 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       }
     }
   };
-
-  // src/ibtihalat.ts
-  var ARCHIVE = "https://archive.org/download";
-  var file = (item, name) => `${ARCHIVE}/${item}/${encodeURIComponent(name)}`;
-  var IBTIHALAT = [
-    {
-      id: "naqshbandi-wisal",
-      title: "\u0639\u064A\u062F\u0648\u0627 \u0639\u0644\u064A\u0627 \u0627\u0644\u0648\u0635\u0627\u0644",
-      reciter: "\u0633\u064A\u062F \u0627\u0644\u0646\u0642\u0634\u0628\u0646\u062F\u064A",
-      seconds: 369,
-      url: file(
-        "Sheikh-Sayed-Al-Naqshbandi-Ibtihalat",
-        "\u0627\u0644\u0634\u064A\u062E \u0633\u064A\u062F \u0627\u0644\u0646\u0642\u0634\u0628\u0646\u062F\u0649    \u0639\u064A\u062F\u0648\u0627 \u0639\u0644\u064A\u0627 \u0627\u0644\u0648\u0635\u0627\u0644 _ \u0627\u0628\u062A\u0647\u0627\u0644 \u0646\u0627\u062F\u0631 \u0645\u0646 \u0633\u0648\u0631\u064A\u0627 1958 \u0645.mp3"
-      )
-    },
-    {
-      id: "naqshbandi-salat",
-      title: "\u0627\u0644\u0644\u0647\u0645 \u0635\u0644\u0650\u0651 \u0639\u0644\u0649 \u0633\u064A\u062F\u0646\u0627 \u0645\u062D\u0645\u062F",
-      reciter: "\u0633\u064A\u062F \u0627\u0644\u0646\u0642\u0634\u0628\u0646\u062F\u064A",
-      seconds: 1158,
-      url: file(
-        "Sheikh-Sayed-Al-Naqshbandi-Ibtihalat",
-        "\u0627\u0644\u0644\u0647\u0645 \u0635\u0644\u0650 \u0639\u0644\u0649 \u0633\u064A\u062F\u0646\u0627 \u0645\u062D\u0645\u062F + \u0646\u0633\u0628 \u0634\u0631\u064A\u0641  \u0627\u0644\u0634\u064A\u062E \u0633\u064A\u062F \u0627\u0644\u0646\u0642\u0634\u0628\u0646\u062F\u064A  \u0627\u0644\u0645\u0633\u062C\u062F \u0627\u0644\u0627\u062D\u0645\u062F\u0649 \u0628\u0640 \u0637\u0646\u0637\u0627.mp3"
-      )
-    },
-    {
-      id: "tobar-fajr",
-      title: "\u062F\u0639\u0627\u0621 \u0627\u0644\u0641\u062C\u0631",
-      reciter: "\u0646\u0635\u0631 \u0627\u0644\u062F\u064A\u0646 \u0637\u0648\u0628\u0627\u0631",
-      seconds: 2700,
-      url: file("doaaelfajr", "\u062F\u0639\u0627\u0621 \u0627\u0644\u0641\u062C\u0631.mp3")
-    },
-    {
-      id: "tobar-ibtihalat-fajr",
-      title: "\u0627\u0628\u062A\u0647\u0627\u0644\u0627\u062A \u0627\u0644\u0641\u062C\u0631",
-      reciter: "\u0646\u0635\u0631 \u0627\u0644\u062F\u064A\u0646 \u0637\u0648\u0628\u0627\u0631",
-      seconds: 1380,
-      url: file("tubar", "tubar.mp3")
-    },
-    {
-      id: "omran-baraya",
-      title: "\u0625\u0644\u0647\u064A \u062A\u0628\u0627\u0631\u0643\u062A \u0631\u0628 \u0627\u0644\u0628\u0631\u0627\u064A\u0627",
-      reciter: "\u0645\u062D\u0645\u062F \u0639\u0645\u0631\u0627\u0646 \u0648\u0633\u0639\u064A\u062F \u062D\u0627\u0641\u0638",
-      seconds: 178,
-      url: file("Mohamed-Omran-and-Said-Hafez-Ibtihalat", "\u0625\u0644\u0647\u064A \u062A\u0628\u0627\u0631\u0643\u062A \u0631\u0628 \u0627\u0644\u0628\u0631\u0627\u064A\u0627   \u0645\u062D\u0645\u062F \u0639\u0645\u0631\u0627\u0646 \u0648 \u0633\u0639\u064A\u062F \u062D\u0627\u0641\u0638.mp3")
-    },
-    {
-      id: "omran-afwak",
-      title: "\u0631\u0628\u0627\u0647 \u0639\u0641\u0648\u0643 \u0625\u0646\u064A \u0648\u062C\u0647\u062A \u0648\u062C\u0647\u064A \u0625\u0644\u064A\u0643",
-      reciter: "\u0645\u062D\u0645\u062F \u0639\u0645\u0631\u0627\u0646 \u0648\u0633\u0639\u064A\u062F \u062D\u0627\u0641\u0638",
-      seconds: 85,
-      url: file("Mohamed-Omran-and-Said-Hafez-Ibtihalat", "\u0631\u0628\u0627\u0647 \u0639\u0641\u0648\u0643 \u0625\u0646\u064A \u0648\u062C\u0647\u062A \u0648\u062C\u0647\u064A \u0625\u0644\u064A\u0643   \u0645\u062D\u0645\u062F \u0639\u0645\u0631\u0627\u0646 \u0648 \u0633\u0639\u064A\u062F \u062D\u0627\u0641\u0638.mp3")
-    },
-    {
-      id: "omran-khaliqi",
-      title: "\u064A\u0627 \u062E\u0627\u0644\u0642\u064A \u0648\u0631\u0627\u0632\u0642\u064A",
-      reciter: "\u0645\u062D\u0645\u062F \u0639\u0645\u0631\u0627\u0646 \u0648\u0633\u0639\u064A\u062F \u062D\u0627\u0641\u0638",
-      seconds: 102,
-      url: file("Mohamed-Omran-and-Said-Hafez-Ibtihalat", "\u064A\u0627 \u062E\u0627\u0644\u0642\u064A \u0648 \u0631\u0627\u0632\u0642\u064A \u0648 \u0639\u0627\u0644\u0645\u0627 \u0628\u062E\u0627\u0641\u0642\u064A   \u0645\u062D\u0645\u062F \u0639\u0645\u0631\u0627\u0646 \u0648 \u0633\u0639\u064A\u062F \u062D\u0627\u0641\u0638.mp3")
-    }
-  ];
-  var ibtihalReciters = () => Array.from(new Set(IBTIHALAT.map((item) => item.reciter)));
 
   // src/install.ts
   var import_react31 = __toESM(require_react());
@@ -14144,14 +14144,6 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       /* @__PURE__ */ (0, import_jsx_runtime29.jsx)("path", { d: "M17 27l4 4 8-9", fill: "none", stroke: `url(#${id2}-g)`, strokeWidth: "2.6", strokeLinecap: "round", strokeLinejoin: "round" })
     ] });
   }
-  var IconIbtihal = () => /* @__PURE__ */ (0, import_jsx_runtime29.jsxs)("svg", { viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: "1.4", strokeLinecap: "round", strokeLinejoin: "round", children: [
-    /* @__PURE__ */ (0, import_jsx_runtime29.jsx)("path", { d: "M12 3.2c2.6 0 4.6 2 4.6 4.5 0 2.1-1.4 3.5-2.6 4.3-.7.5-1 1-1 1.7v.6" }),
-    /* @__PURE__ */ (0, import_jsx_runtime29.jsx)("path", { d: "M9.4 9.1c-.7-.7-1.1-1.6-1.1-2.6" }),
-    /* @__PURE__ */ (0, import_jsx_runtime29.jsx)("path", { d: "M12 17.2v3.3" }),
-    /* @__PURE__ */ (0, import_jsx_runtime29.jsx)("path", { d: "M8.6 20.5h6.8" }),
-    /* @__PURE__ */ (0, import_jsx_runtime29.jsx)("path", { d: "M5.4 6.2c.9.4 1.5 1.1 1.8 1.9" }),
-    /* @__PURE__ */ (0, import_jsx_runtime29.jsx)("path", { d: "M18.6 6.2c-.9.4-1.5 1.1-1.8 1.9" })
-  ] });
   function IconQisas({ id: id2 = "i-qis" }) {
     return /* @__PURE__ */ (0, import_jsx_runtime29.jsxs)("svg", { viewBox: VB, width: "40", height: "40", "aria-hidden": "true", children: [
       /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(Defs, { id: id2 }),
@@ -14163,6 +14155,14 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       /* @__PURE__ */ (0, import_jsx_runtime29.jsx)("path", { d: "M9 38h30", stroke: `url(#${id2}-gold)`, strokeWidth: "1.1", strokeLinecap: "round", opacity: "0.8" })
     ] });
   }
+  var IconIbtihal = () => /* @__PURE__ */ (0, import_jsx_runtime29.jsxs)("svg", { viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: "1.4", strokeLinecap: "round", strokeLinejoin: "round", children: [
+    /* @__PURE__ */ (0, import_jsx_runtime29.jsx)("path", { d: "M12 3.2c2.6 0 4.6 2 4.6 4.5 0 2.1-1.4 3.5-2.6 4.3-.7.5-1 1-1 1.7v.6" }),
+    /* @__PURE__ */ (0, import_jsx_runtime29.jsx)("path", { d: "M9.4 9.1c-.7-.7-1.1-1.6-1.1-2.6" }),
+    /* @__PURE__ */ (0, import_jsx_runtime29.jsx)("path", { d: "M12 17.2v3.3" }),
+    /* @__PURE__ */ (0, import_jsx_runtime29.jsx)("path", { d: "M8.6 20.5h6.8" }),
+    /* @__PURE__ */ (0, import_jsx_runtime29.jsx)("path", { d: "M5.4 6.2c.9.4 1.5 1.1 1.8 1.9" }),
+    /* @__PURE__ */ (0, import_jsx_runtime29.jsx)("path", { d: "M18.6 6.2c-.9.4-1.5 1.1-1.8 1.9" })
+  ] });
   var TILE_ART = {
     mushaf: IconMushaf,
     beads: IconBeads,
@@ -16991,7 +16991,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     const total = Math.max(0, Math.round(seconds || 0));
     const m = Math.floor(total / 60);
     const s = total % 60;
-    return `${arNum(m)}:${String(arNum(s)).padStart(2, "\u0660")}`;
+    return `${arNum(m)}:${String(s).padStart(2, "0")}`;
   }
   function IbtihalatScreen() {
     const [current, setCurrent] = (0, import_react38.useState)(null);
@@ -17015,10 +17015,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
           el2.pause();
           setPlaying(false);
         } else {
-          void el2.play().then(() => {
-            setPlaying(true);
-            setError("");
-          }).catch(() => {
+          void el2.play().then(() => setPlaying(true)).catch(() => {
             setError("\u062A\u0639\u0630\u0651\u0631 \u0627\u0644\u062A\u0634\u063A\u064A\u0644 \u2014 \u062A\u062D\u0642\u0651\u0642 \u0645\u0646 \u0627\u0644\u0627\u062A\u0635\u0627\u0644 \u0628\u0627\u0644\u0625\u0646\u062A\u0631\u0646\u062A.");
           });
         }
@@ -17034,7 +17031,6 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       void el2.play().then(() => {
         setPlaying(true);
         setLoading(null);
-        setError("");
       }).catch(() => {
         setError("\u062A\u0639\u0630\u0651\u0631 \u0627\u0644\u062A\u0634\u063A\u064A\u0644 \u2014 \u062A\u062D\u0642\u0651\u0642 \u0645\u0646 \u0627\u0644\u0627\u062A\u0635\u0627\u0644 \u0628\u0627\u0644\u0625\u0646\u062A\u0631\u0646\u062A.");
         setPlaying(false);
@@ -17990,6 +17986,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     return "\u0637\u0627\u0628 \u0644\u064A\u0644\u0643\u060C \u0648\u0642\u0631\u0627\u0621\u0629\u064C \u0647\u0627\u062F\u0626\u0629 \u062A\u064F\u0637\u0645\u0626\u0646 \u0627\u0644\u0642\u0644\u0628.";
   }
   var WELCOME_CLIP = "welcome-ar-v4.mp3";
+  var welcomePlayedThisLaunch = false;
   var WELCOME_CLIP_READY = true;
   function Greeting() {
     const player = usePlayer();
@@ -18048,6 +18045,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     const play = (0, import_react38.useCallback)(
       (force = false) => {
         if (!on2 || playingRef.current) return;
+        if (welcomePlayedThisLaunch) return;
         if (!force && playedRef.current) return;
         const now = Date.now();
         if (force && now - startedRef.current < 600) return;
@@ -18062,6 +18060,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
         void playClip().then((result) => {
           if (result === "ok") {
             playedRef.current = true;
+            welcomePlayedThisLaunch = true;
             setMode("clip");
             return;
           }
@@ -18079,7 +18078,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       [on2, playClip, playDevice]
     );
     (0, import_react38.useEffect)(() => {
-      if (!on2 || autoRef.current) return;
+      if (!on2 || autoRef.current || welcomePlayedThisLaunch) return;
       autoRef.current = true;
       const boot = async () => {
         if (WELCOME_CLIP_READY && typeof Audio !== "undefined") {
@@ -18095,6 +18094,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
           audio.muted = false;
           if (!audio.paused) {
             playedRef.current = true;
+            welcomePlayedThisLaunch = true;
             setMode("clip");
             return;
           }
