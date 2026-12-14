@@ -13305,6 +13305,16 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     if (!response.ok) throw new Error(`${url} ${response.status}`);
     return readStoredEntry(new Uint8Array(await response.arrayBuffer()));
   }
+  var narrationHosted = null;
+  function narrationAvailable() {
+    if (!narrationHosted) {
+      narrationHosted = fetchZippedText("qisas-audio/library.zip").then((text) => {
+        const data2 = JSON.parse(text);
+        return !!data2.stories && Object.keys(data2.stories).length > 0;
+      }).catch(() => false);
+    }
+    return narrationHosted;
+  }
 
   // src/data.ts
   var surahs = surahs_default;
@@ -15117,6 +15127,19 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       ] })
     ] });
   }
+  function useNarrationHosted() {
+    const [hosted, setHosted] = (0, import_react35.useState)(false);
+    (0, import_react35.useEffect)(() => {
+      let alive = true;
+      void narrationAvailable().then((value) => {
+        if (alive) setHosted(value);
+      });
+      return () => {
+        alive = false;
+      };
+    }, []);
+    return hosted;
+  }
   var timingCache = /* @__PURE__ */ new Map();
   function parseTiming(raw) {
     const holder = raw;
@@ -15215,7 +15238,8 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     const story = stories[index] ?? stories[0];
     const text = useAyahText(story);
     const next = stories[index + 1];
-    const tracks = STORY_AUDIO[story.id] ?? [];
+    const narrationHosted2 = useNarrationHosted();
+    const tracks = narrationHosted2 ? STORY_AUDIO[story.id] ?? [] : [];
     const timing = useStoryTiming(story.id, tracks.length > 0);
     const audioRef = (0, import_react35.useRef)(null);
     const sceneRefs = (0, import_react35.useRef)([]);
