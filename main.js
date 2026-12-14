@@ -13417,7 +13417,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
   // src/Qibla.tsx
   var import_jsx_runtime27 = __toESM(require_jsx_runtime());
   var ALIGN_DEG = 5;
-  var ASSET_VERSION = "102";
+  var ASSET_VERSION = "103";
   var ALIGN_HOLD_MS = 700;
   var REARM_DEG = 14;
   var SMOOTH = 0.18;
@@ -14867,7 +14867,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     }, [needed]);
     return text;
   }
-  var STORIES_VERSION = "102";
+  var STORIES_VERSION = "103";
   var storiesCache = null;
   var storiesPromise = null;
   function loadStories() {
@@ -15005,6 +15005,98 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       ] })
     ] });
   }
+  var timingCache = /* @__PURE__ */ new Map();
+  function parseTiming(raw) {
+    const holder = raw;
+    const list = Array.isArray(holder) ? holder : holder && Array.isArray(holder.scenes) ? holder.scenes : null;
+    if (!list) return null;
+    const out = [];
+    list.forEach((entry, i) => {
+      const item = entry;
+      const words = Array.isArray(item.words) ? item.words.map((word) => {
+        const w2 = word;
+        return { w: String(w2.w ?? w2.word ?? ""), start: Number(w2.start ?? 0), end: Number(w2.end ?? 0) };
+      }) : [];
+      out.push({
+        scene: Number(item.scene ?? item.index ?? i + 1),
+        duration: Number(item.duration ?? 0) || void 0,
+        words
+      });
+    });
+    return out;
+  }
+  function useStoryTiming(storyId, enabled) {
+    const [timing, setTiming] = (0, import_react35.useState)(() => timingCache.get(storyId) ?? null);
+    (0, import_react35.useEffect)(() => {
+      if (!enabled) {
+        setTiming(null);
+        return;
+      }
+      if (timingCache.has(storyId)) {
+        setTiming(timingCache.get(storyId) ?? null);
+        return;
+      }
+      let alive = true;
+      void fetch(`qisas-timing/${storyId}.json`).then((response) => response.ok ? response.json() : null).then((data2) => {
+        const parsed = parseTiming(data2);
+        timingCache.set(storyId, parsed);
+        if (alive) setTiming(parsed);
+      }).catch(() => {
+        timingCache.set(storyId, null);
+        if (alive) setTiming(null);
+      });
+      return () => {
+        alive = false;
+      };
+    }, [storyId, enabled]);
+    return timing;
+  }
+  var POSITION_PREFIX = "qg-qisas-pos-";
+  function readPosition(storyId) {
+    try {
+      const raw = window.localStorage.getItem(POSITION_PREFIX + storyId);
+      if (!raw) return null;
+      const value = JSON.parse(raw);
+      if (!value || !Number.isFinite(value.scene) || !Number.isFinite(value.seconds)) return null;
+      if (value.seconds <= 0) return null;
+      return value;
+    } catch {
+      return null;
+    }
+  }
+  function writePosition(storyId, value) {
+    try {
+      window.localStorage.setItem(POSITION_PREFIX + storyId, JSON.stringify(value));
+    } catch {
+    }
+  }
+  function clearPosition(storyId) {
+    try {
+      window.localStorage.removeItem(POSITION_PREFIX + storyId);
+    } catch {
+    }
+  }
+  function sceneWords(paragraphs, timing) {
+    if (!timing || !timing.words.length) return null;
+    const rows = paragraphs.map((para) => para.trim().split(/\s+/).filter(Boolean));
+    const total = rows.reduce((sum, row) => sum + row.length, 0);
+    if (total !== timing.words.length) return null;
+    return rows;
+  }
+  function wordIndexAt(words, ms2) {
+    let low = 0;
+    let high = words.length - 1;
+    while (low <= high) {
+      const mid = low + high >> 1;
+      if (ms2 < words[mid].start) high = mid - 1;
+      else if (ms2 > words[mid].end) low = mid + 1;
+      else return mid;
+    }
+    for (let i = 0; i < words.length; i += 1) {
+      if (words[i].start > ms2) return i;
+    }
+    return words.length - 1;
+  }
   function QisasStoryBody({ stories }) {
     const { pathname } = useLocation();
     const id2 = pathname.split("/")[2] || stories[0].id;
@@ -15013,26 +15105,54 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     const text = useAyahText(story);
     const next = stories[index + 1];
     const tracks = STORY_AUDIO[story.id] ?? [];
+    const timing = useStoryTiming(story.id, tracks.length > 0);
     const audioRef = (0, import_react35.useRef)(null);
+    const sceneRefs = (0, import_react35.useRef)([]);
+    const activeWord = (0, import_react35.useRef)(-1);
+    const lastSaved = (0, import_react35.useRef)(0);
+    const pendingSeek = (0, import_react35.useRef)(null);
+    const audioMode = (0, import_react35.useRef)("one");
     const [audioAt, setAudioAt] = (0, import_react35.useState)(null);
     const [audioOn, setAudioOn] = (0, import_react35.useState)(false);
     const [audioFailed, setAudioFailed] = (0, import_react35.useState)(false);
-    const audioMode = (0, import_react35.useRef)("one");
-    const stopAudio = () => {
+    const [resume, setResume] = (0, import_react35.useState)(null);
+    const timingAt = (at3) => (timing ?? []).find((entry) => entry.scene === at3 + 1);
+    const markWord = (at3, word) => {
+      const host = sceneRefs.current[at3];
+      if (!host) return;
+      const previous = host.querySelector(".qg-qs-w.is-on");
+      if (previous) previous.classList.remove("is-on");
+      if (word >= 0) {
+        const nextWord = host.querySelector(`.qg-qs-w[data-w="${word}"]`);
+        if (nextWord) nextWord.classList.add("is-on");
+      }
+    };
+    const remember = () => {
+      const el2 = audioRef.current;
+      if (!el2 || audioAt === null || !Number.isFinite(el2.currentTime) || el2.currentTime <= 0) return;
+      const value = { scene: audioAt, word: activeWord.current, seconds: el2.currentTime };
+      writePosition(story.id, value);
+      setResume(value);
+    };
+    const stopAudio = (save) => {
+      if (save) remember();
       const el2 = audioRef.current;
       if (el2) {
         el2.pause();
         el2.removeAttribute("src");
         el2.load();
       }
+      if (audioAt !== null) markWord(audioAt, -1);
+      activeWord.current = -1;
       setAudioOn(false);
       setAudioAt(null);
       setAudioFailed(false);
     };
     (0, import_react35.useEffect)(() => {
-      stopAudio();
+      stopAudio(false);
+      setResume(readPosition(story.id));
     }, [story.id]);
-    const startAudio = (at3, how) => {
+    const startAudio = (at3, how, seekTo) => {
       const el2 = audioRef.current;
       const track = tracks[at3];
       if (!el2 || !track) return;
@@ -15040,6 +15160,8 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       setAudioFailed(false);
       setAudioAt(at3);
       setAudioOn(true);
+      activeWord.current = -1;
+      pendingSeek.current = typeof seekTo === "number" ? seekTo : null;
       el2.src = track.file;
       void el2.play().catch(() => {
         setAudioOn(false);
@@ -15048,19 +15170,56 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     };
     const toggleAudio = (at3, how) => {
       if (audioOn && audioAt === at3) {
-        stopAudio();
+        stopAudio(true);
         return;
       }
+      if (audioAt !== null) markWord(audioAt, -1);
       startAudio(at3, how);
     };
     const audioEnded = () => {
       if (audioAt === null) return;
+      markWord(audioAt, -1);
       if (audioMode.current === "all" && audioAt + 1 < tracks.length) {
         startAudio(audioAt + 1, "all");
         return;
       }
+      if (audioAt + 1 >= tracks.length) {
+        clearPosition(story.id);
+        setResume(null);
+      }
+      activeWord.current = -1;
       setAudioOn(false);
       setAudioAt(null);
+    };
+    const audioTicking = () => {
+      const el2 = audioRef.current;
+      if (!el2 || audioAt === null) return;
+      const entry = timingAt(audioAt);
+      if (entry && entry.words.length) {
+        const word = wordIndexAt(entry.words, el2.currentTime * 1e3);
+        if (word !== activeWord.current) {
+          activeWord.current = word;
+          markWord(audioAt, word);
+        }
+      }
+      if (el2.currentTime - lastSaved.current > 5) {
+        lastSaved.current = el2.currentTime;
+        writePosition(story.id, { scene: audioAt, word: activeWord.current, seconds: el2.currentTime });
+      }
+    };
+    const audioLoaded = () => {
+      const el2 = audioRef.current;
+      const target = pendingSeek.current;
+      pendingSeek.current = null;
+      if (!el2 || target === null || !Number.isFinite(target) || target <= 0) return;
+      if (!Number.isFinite(el2.duration) || target < el2.duration) el2.currentTime = target;
+    };
+    const continueFrom = (position) => {
+      if (!tracks.length) return;
+      const at3 = Math.min(Math.max(0, Math.round(position.scene)), tracks.length - 1);
+      startAudio(at3, "one", position.seconds);
+      const host = sceneRefs.current[at3];
+      if (host) host.scrollIntoView({ block: "start" });
     };
     const audioMinutes = Math.max(1, Math.round(tracks.reduce((total, track) => total + track.seconds, 0) / 60));
     return /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)("div", { className: "qg-view qg-qs-story", children: [
@@ -15076,10 +15235,14 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
           {
             type: "button",
             className: "qg-qs-listen-btn",
-            onClick: () => audioOn ? stopAudio() : startAudio(0, "all"),
+            onClick: () => audioOn ? stopAudio(true) : startAudio(0, "all"),
             children: audioOn ? "\u0625\u064A\u0642\u0627\u0641 \u0627\u0644\u0633\u0645\u0627\u0639" : `\u0627\u0633\u062A\u0645\u0639 \u0644\u0644\u0642\u0635\u0629 \xB7 ${arNum(audioMinutes)} \u062F`
           }
         ),
+        resume ? /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)("button", { type: "button", className: "qg-qs-listen-btn qg-qs-resume", onClick: () => continueFrom(resume), children: [
+          "\u0643\u0645\u0651\u0644 \u0645\u0646 \u0647\u0646\u0627 \xB7 \u0627\u0644\u0645\u0634\u0647\u062F ",
+          arNum(resume.scene + 1)
+        ] }) : null,
         audioOn && audioAt !== null ? /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)("span", { className: "qg-qs-listen-now", children: [
           "\u0627\u0644\u0645\u0634\u0647\u062F ",
           arNum(audioAt + 1),
@@ -15093,6 +15256,8 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
             ref: audioRef,
             preload: "none",
             onEnded: audioEnded,
+            onTimeUpdate: audioTicking,
+            onLoadedMetadata: audioLoaded,
             onError: () => {
               setAudioOn(false);
               setAudioFailed(true);
@@ -15100,26 +15265,51 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
           }
         )
       ] }) : null,
-      story.scenes.map((scene, i) => /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)("section", { className: "qg-qs-scene", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(SceneFigure, { scene, i }),
-        /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("h2", { className: "qg-qs-h", children: scene.t }),
-        scene.body.map((para, j) => /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("p", { className: "qg-qs-p", children: para }, j)),
-        tracks[i] ? /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(
-          "button",
+      story.scenes.map((scene, i) => {
+        const words = sceneWords(scene.body, timingAt(i));
+        let base = 0;
+        return /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)(
+          "section",
           {
-            type: "button",
-            className: `qg-qs-audio${audioOn && audioAt === i ? " is-on" : ""}`,
-            onClick: () => toggleAudio(i, "one"),
-            children: audioOn && audioAt === i ? "\u0625\u064A\u0642\u0627\u0641" : "\u0627\u0633\u062A\u0645\u0639 \u0644\u0644\u0645\u0634\u0647\u062F"
-          }
-        ) : null,
-        /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(AyahBlock, { scene, text: scene.ayah ? text[scene.ayah.s] : void 0 }),
-        scene.note ? /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("p", { className: "qg-qs-note", children: scene.note }) : null,
-        /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)("p", { className: "qg-qs-src", children: [
-          scene.ayah ? `\u0627\u0644\u0622\u064A\u0629: \u0633\u0648\u0631\u0629 ${surahByNumber(scene.ayah.s)?.name ?? ""} ${arNum(scene.ayah.from)}` : "\u0645\u0646 \u0627\u0644\u0642\u0635\u0629",
-          scene.page ? ` \xB7 ${story.kind === "sahabi" ? scene.page : `\u0627\u0628\u0646 \u0643\u062B\u064A\u0631 ${scene.page}`}` : ""
-        ] })
-      ] }, scene.t)),
+            className: "qg-qs-scene",
+            ref: (el2) => {
+              sceneRefs.current[i] = el2;
+            },
+            children: [
+              /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(SceneFigure, { scene, i }),
+              /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("h2", { className: "qg-qs-h", children: scene.t }),
+              scene.body.map((para, j) => {
+                if (!words) {
+                  return /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("p", { className: "qg-qs-p", children: para }, j);
+                }
+                const row = words[j];
+                const start = base;
+                base += row.length;
+                return /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("p", { className: "qg-qs-p", children: row.map((word, k3) => /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)(import_react35.Fragment, { children: [
+                  /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("span", { className: "qg-qs-w", "data-w": start + k3, children: word }),
+                  k3 < row.length - 1 ? " " : ""
+                ] }, k3)) }, j);
+              }),
+              tracks[i] ? /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(
+                "button",
+                {
+                  type: "button",
+                  className: `qg-qs-audio${audioOn && audioAt === i ? " is-on" : ""}`,
+                  onClick: () => toggleAudio(i, "one"),
+                  children: audioOn && audioAt === i ? "\u0625\u064A\u0642\u0627\u0641" : "\u0627\u0633\u062A\u0645\u0639 \u0644\u0644\u0645\u0634\u0647\u062F"
+                }
+              ) : null,
+              /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(AyahBlock, { scene, text: scene.ayah ? text[scene.ayah.s] : void 0 }),
+              scene.note ? /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("p", { className: "qg-qs-note", children: scene.note }) : null,
+              /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)("p", { className: "qg-qs-src", children: [
+                scene.ayah ? `\u0627\u0644\u0622\u064A\u0629: \u0633\u0648\u0631\u0629 ${surahByNumber(scene.ayah.s)?.name ?? ""} ${arNum(scene.ayah.from)}` : "\u0645\u0646 \u0627\u0644\u0642\u0635\u0629",
+                scene.page ? ` \xB7 ${story.kind === "sahabi" ? scene.page : `\u0627\u0628\u0646 \u0643\u062B\u064A\u0631 ${scene.page}`}` : ""
+              ] })
+            ]
+          },
+          scene.t
+        );
+      }),
       /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)("div", { className: "qg-qs-idea", children: [
         /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("h2", { className: "qg-qs-h", children: "\u0627\u0644\u0641\u0643\u0631\u0629" }),
         /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("p", { className: "qg-qs-p", children: story.idea.idea }),
