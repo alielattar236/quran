@@ -16987,11 +16987,13 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       ] })
     ] });
   }
+  var AR_DIGITS2 = "\u0660\u0661\u0662\u0663\u0664\u0665\u0666\u0667\u0668\u0669";
+  var arabicNumber = (value, pad = 0) => String(value).padStart(pad, "0").replace(/\d/g, (digit) => AR_DIGITS2[Number(digit)]);
   function clockTime(seconds) {
     const total = Math.max(0, Math.round(seconds || 0));
     const m = Math.floor(total / 60);
     const s = total % 60;
-    return `${arNum(m)}:${String(s).padStart(2, "0")}`;
+    return `${arabicNumber(m)}:${arabicNumber(s, 2)}`;
   }
   function IbtihalatScreen() {
     const [current, setCurrent] = (0, import_react38.useState)(null);
