@@ -12523,6 +12523,129 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     return [value, set, { ready }];
   }
 
+  // src/hifz-asr.ts
+  var split = (transcript) => transcript.split(/\s+/).filter(Boolean);
+  function webAsr() {
+    if (typeof window === "undefined") return null;
+    const Ctor = window.SpeechRecognition ?? window.webkitSpeechRecognition;
+    if (!Ctor) return null;
+    let rec = null;
+    return {
+      available: true,
+      start(handlers, lang = "ar-SA") {
+        rec = new Ctor();
+        rec.lang = lang;
+        rec.continuous = true;
+        rec.interimResults = true;
+        rec.maxAlternatives = 1;
+        let finalText = "";
+        rec.onresult = (event) => {
+          let interim = "";
+          for (let i = event.resultIndex; i < event.results.length; i += 1) {
+            const row = event.results[i];
+            const text = row[0]?.transcript ?? "";
+            if (row.isFinal) finalText = `${finalText} ${text}`.trim();
+            else interim = `${interim} ${text}`.trim();
+          }
+          const all = `${finalText} ${interim}`.trim();
+          if (interim) handlers.onPartial({ words: split(all), transcript: all });
+          if (finalText) handlers.onFinal({ words: split(all), transcript: all });
+        };
+        rec.onerror = (event) => handlers.onError(event.error ?? "error");
+        rec.onend = () => handlers.onEnd();
+        rec.start();
+        return Promise.resolve();
+      },
+      stop() {
+        try {
+          rec?.stop();
+        } catch {
+        }
+      }
+    };
+  }
+  function getAsr() {
+    if (typeof window !== "undefined") {
+      const injected = window.__qgAsr;
+      if (injected && typeof injected.start === "function") return injected;
+    }
+    return webAsr();
+  }
+  var HARAKAT = /[\u0610-\u061a\u064b-\u065f\u0670\u06d6-\u06ed\u0640]/g;
+  function normalizeWord(word) {
+    return word.replace(HARAKAT, "").replace(/[أإآٱ]/g, "\u0627").replace(/ى/g, "\u064A").replace(/ؤ/g, "\u0648").replace(/ئ/g, "\u064A").replace(/ة/g, "\u0647").replace(/[^\u0621-\u064a]/g, "");
+  }
+  function distance(a, b) {
+    if (a === b) return 0;
+    if (!a.length) return b.length;
+    if (!b.length) return a.length;
+    let prev = Array.from({ length: b.length + 1 }, (_2, i) => i);
+    for (let i = 1; i <= a.length; i += 1) {
+      const row = [i];
+      for (let j = 1; j <= b.length; j += 1) {
+        const cost = a[i - 1] === b[j - 1] ? 0 : 1;
+        row[j] = Math.min(prev[j] + 1, row[j - 1] + 1, prev[j - 1] + cost);
+      }
+      prev = row;
+    }
+    return prev[b.length];
+  }
+  function similarity(expected, heard) {
+    const a = normalizeWord(expected);
+    const b = normalizeWord(heard);
+    if (!a || !b) return 0;
+    if (a === b) return 1;
+    const d = distance(a, b);
+    const longest = Math.max(a.length, b.length);
+    const score = 1 - d / longest;
+    if (longest <= 3) return score >= 0.99 ? 1 : 0;
+    return score;
+  }
+  var Aligner = class {
+    expected;
+    states;
+    pointer = 0;
+    constructor(expectedWords) {
+      this.expected = expectedWords;
+      this.states = expectedWords.map(() => "pending");
+    }
+    reset() {
+      this.states = this.expected.map(() => "pending");
+      this.pointer = 0;
+    }
+    get result() {
+      const hits = this.states.filter((state) => state === "hit").length;
+      return { states: [...this.states], pointer: this.pointer, hits };
+    }
+    /** Consume one recognised word. Returns true when something changed. */
+    feed(heard) {
+      if (this.pointer >= this.expected.length) return false;
+      const scores = [];
+      for (let k3 = 0; k3 < 4; k3 += 1) {
+        const index = this.pointer + k3;
+        scores[k3] = index < this.expected.length ? similarity(this.expected[index], heard) : 0;
+      }
+      const threshold = 0.72;
+      for (let k3 = 0; k3 < scores.length; k3 += 1) {
+        if (scores[k3] >= threshold) {
+          for (let skipped = this.pointer; skipped < this.pointer + k3; skipped += 1) {
+            if (this.states[skipped] === "pending") this.states[skipped] = "missed";
+          }
+          this.states[this.pointer + k3] = "hit";
+          this.pointer += k3 + 1;
+          return true;
+        }
+      }
+      return false;
+    }
+    /** Everything before the pointer that was never heard is a miss. */
+    closeGaps() {
+      for (let i = 0; i < this.pointer; i += 1) {
+        if (this.states[i] === "pending") this.states[i] = "missed";
+      }
+    }
+  };
+
   // src/install.ts
   var import_react31 = __toESM(require_react());
   var deferred = null;
@@ -13293,7 +13416,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       };
     }, []);
     const bearing = geo ? qiblaBearing(geo.lat, geo.lon) : null;
-    const distance = geo ? qiblaDistanceKm(geo.lat, geo.lon) : null;
+    const distance2 = geo ? qiblaDistanceKm(geo.lat, geo.lon) : null;
     const heading = rawHeading === null ? null : wrap(rawHeading - calib);
     const needleAngle = bearing === null ? 0 : heading === null ? bearing : wrap(bearing - heading);
     const unreliable = accuracy !== null && accuracy < 0;
@@ -13435,7 +13558,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
             /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("span", { className: "qg-qibla-cap", children: "\u0645\u0646 \u0627\u0644\u0634\u0645\u0627\u0644" })
           ] }),
           /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("div", { className: "qg-qibla-fig", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("span", { className: "qg-qibla-num", children: formatKm(distance ?? 0) }),
+            /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("span", { className: "qg-qibla-num", children: formatKm(distance2 ?? 0) }),
             /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("span", { className: "qg-qibla-cap", children: "\u0643\u0645 \u0644\u0644\u0643\u0639\u0628\u0629" })
           ] })
         ] }),
@@ -13948,6 +14071,17 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       /* @__PURE__ */ (0, import_jsx_runtime29.jsx)("path", { d: "M34.4 8.2l1.4-1.4a1.3 1.3 0 0 1 1.9 0l1.5 1.5a1.3 1.3 0 0 1 0 1.9l-1.4 1.4z", fill: `url(#${id2}-ivory)` })
     ] });
   }
+  function IconHifz({ id: id2 = "i-hifz" }) {
+    return /* @__PURE__ */ (0, import_jsx_runtime29.jsxs)("svg", { viewBox: "0 0 48 48", width: "34", height: "34", "aria-hidden": "true", id: id2, children: [
+      /* @__PURE__ */ (0, import_jsx_runtime29.jsx)("defs", { children: /* @__PURE__ */ (0, import_jsx_runtime29.jsxs)("linearGradient", { id: `${id2}-g`, x1: "0", y1: "0", x2: "0", y2: "1", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime29.jsx)("stop", { offset: "0", stopColor: "#f7e3ae" }),
+        /* @__PURE__ */ (0, import_jsx_runtime29.jsx)("stop", { offset: "1", stopColor: "#b8862f" })
+      ] }) }),
+      /* @__PURE__ */ (0, import_jsx_runtime29.jsx)("path", { d: "M10 8h17l11 10v22a2 2 0 0 1-2 2H12a2 2 0 0 1-2-2V10a2 2 0 0 1 2-2z", fill: "none", stroke: `url(#${id2}-g)`, strokeWidth: "2.2", strokeLinejoin: "round" }),
+      /* @__PURE__ */ (0, import_jsx_runtime29.jsx)("path", { d: "M26 8v11h11", fill: "none", stroke: `url(#${id2}-g)`, strokeWidth: "2.2", strokeLinejoin: "round" }),
+      /* @__PURE__ */ (0, import_jsx_runtime29.jsx)("path", { d: "M17 27l4 4 8-9", fill: "none", stroke: `url(#${id2}-g)`, strokeWidth: "2.6", strokeLinecap: "round", strokeLinejoin: "round" })
+    ] });
+  }
   var TILE_ART = {
     mushaf: IconMushaf,
     beads: IconBeads,
@@ -13959,7 +14093,8 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     palette: IconPalette,
     bukhari: IconBukhari,
     muslim: IconMuslim,
-    tirmidhi: IconTirmidhi
+    tirmidhi: IconTirmidhi,
+    hifz: IconHifz
   };
 
   // src/Collection.tsx
@@ -14937,6 +15072,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
   var HOME_TILES = [
     { to: "/", label: "\u0627\u0644\u0645\u0635\u062D\u0641", icon: "mushaf" },
     { to: "/wird", label: "\u0648\u0631\u062F \u0627\u0644\u064A\u0648\u0645", icon: "wird" },
+    { to: "/hifz", label: "\u0627\u0644\u062D\u0641\u0638", icon: "hifz" },
     { to: "/adhkar", label: "\u0627\u0644\u0623\u0630\u0643\u0627\u0631", icon: "beads" },
     { to: "/bukhari", label: "\u0627\u0644\u0628\u062E\u0627\u0631\u064A", icon: "bukhari" },
     { to: "/muslim", label: "\u0645\u0633\u0644\u0645", icon: "muslim" },
@@ -15015,6 +15151,278 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("span", { className: "qg-tile-art", children: TILE_ART[tile.icon] ? import_react36.default.createElement(TILE_ART[tile.icon], { id: `t-${tile.icon}` }) : null }),
       /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("span", { className: "qg-tile-label", children: tile.label })
     ] }, tile.to + tile.label)) });
+  }
+  function HifzPage() {
+    const { pathname } = useLocation();
+    const [lessons, setLessons, saved] = useDeviceState("qg.hifz.v1", []);
+    const items = lessons ?? [];
+    const [active, setActive] = (0, import_react36.useState)(pathname.split("/")[2] || "");
+    const lesson = items.find((item) => item.id === active);
+    if (lesson) {
+      return /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(
+        HifzSession,
+        {
+          lesson,
+          items,
+          setLessons,
+          ready: saved.ready,
+          onExit: () => setActive("")
+        }
+      );
+    }
+    return /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(HifzHome, { items, setLessons, ready: saved.ready, onOpen: setActive });
+  }
+  function HifzHome({
+    items,
+    setLessons,
+    ready,
+    onOpen
+  }) {
+    const [s, setS] = (0, import_react36.useState)(1);
+    const [a, setA] = (0, import_react36.useState)(1);
+    const [b, setB] = (0, import_react36.useState)(7);
+    const surah = surahByNumber(s);
+    const count = surah?.ayahCount ?? 7;
+    (0, import_react36.useEffect)(() => {
+      setA(1);
+      setB(Math.min(7, count));
+    }, [s, count]);
+    const start = () => {
+      if (!ready) return;
+      const from = Math.min(Math.max(1, a), count);
+      const to = Math.min(Math.max(from, b), count);
+      const id2 = `h${s}-${from}-${to}-${Date.now().toString(36)}`;
+      setLessons([{ id: id2, s, a: from, b: to, shown: 0, at: Date.now() }, ...items].slice(0, 40));
+      onOpen(id2);
+    };
+    const remove = (id2) => {
+      if (!ready) return;
+      setLessons(items.filter((lesson) => lesson.id !== id2));
+    };
+    return /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)("div", { className: "qg-view", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)("div", { className: "qg-hero", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("h1", { className: "qg-h1", children: "\u0627\u0644\u062D\u0641\u0638 \u0648\u0627\u0644\u062A\u0633\u0645\u064A\u0639" }),
+        /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("p", { className: "qg-hero-sub", children: "\u0627\u062E\u062A\u0631 \u0633\u0648\u0631\u0629 \u0648\u0645\u062F\u0649 \u0627\u0644\u0622\u064A\u0627\u062A\u060C \u062B\u0645 \u0633\u0645\u0651\u0639 \u0645\u0646 \u062D\u0641\u0638\u0643: \u0627\u0644\u0643\u0644\u0645\u0627\u062A \u0627\u0644\u062A\u064A \u062A\u0635\u064A\u0628\u0647\u0627 \u062A\u0638\u0647\u0631\u060C \u0648\u0645\u0627 \u062A\u062E\u0637\u0626 \u0641\u064A\u0647 \u064A\u0638\u0647\u0631 \u0644\u0643 \u0635\u0648\u0627\u0628\u0647." }),
+        /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(Ornament4, {})
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)("section", { className: "qg-hifz-new", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("h2", { className: "qg-hifz-title", children: "\u062F\u0631\u0633 \u062C\u062F\u064A\u062F" }),
+        /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)("label", { className: "qg-hifz-field", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("span", { children: "\u0627\u0644\u0633\u0648\u0631\u0629" }),
+          /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("select", { value: s, onChange: (event) => setS(Number(event.target.value)), children: surahs.map((item) => /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("option", { value: item.n, children: `${arNum(item.n)} \xB7 ${item.name}` }, item.n)) })
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)("div", { className: "qg-hifz-row", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)("label", { className: "qg-hifz-field", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("span", { children: "\u0645\u0646 \u0627\u0644\u0622\u064A\u0629" }),
+            /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("select", { value: a, onChange: (event) => setA(Number(event.target.value)), children: Array.from({ length: count }, (_2, i) => i + 1).map((n) => /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("option", { value: n, children: arNum(n) }, n)) })
+          ] }),
+          /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)("label", { className: "qg-hifz-field", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("span", { children: "\u0625\u0644\u0649 \u0627\u0644\u0622\u064A\u0629" }),
+            /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("select", { value: b, onChange: (event) => setB(Number(event.target.value)), children: Array.from({ length: count }, (_2, i) => i + 1).map((n) => /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("option", { value: n, children: arNum(n) }, n)) })
+          ] })
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("button", { type: "button", className: "qg-hifz-start", onClick: start, disabled: !ready, children: "\u0627\u0628\u062F\u0623 \u0627\u0644\u062D\u0641\u0638" })
+      ] }),
+      items.length ? /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("div", { className: "qg-list", children: items.map((lesson) => {
+        const name = surahByNumber(lesson.s)?.name ?? "";
+        const total = lesson.b - lesson.a + 1;
+        return /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)("div", { className: "qg-hifz-lesson", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)("button", { type: "button", className: "qg-hifz-lesson-main", onClick: () => onOpen(lesson.id), children: [
+            /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)("span", { className: "qg-hifz-lesson-name", children: [
+              "\u0633\u0648\u0631\u0629 ",
+              name
+            ] }),
+            /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)("span", { className: "qg-hifz-lesson-range", children: [
+              "\u0627\u0644\u0622\u064A\u0627\u062A ",
+              arNum(lesson.a),
+              "\u2013",
+              arNum(lesson.b)
+            ] }),
+            /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)("span", { className: "qg-hifz-lesson-prog", children: [
+              "\u062A\u0645 ",
+              arNum(lesson.shown),
+              " \u0645\u0646 ",
+              arNum(total)
+            ] })
+          ] }),
+          /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("button", { type: "button", className: "qg-saved-remove", onClick: () => remove(lesson.id), "aria-label": "\u062D\u0630\u0641 \u0627\u0644\u062F\u0631\u0633", children: "\xD7" })
+        ] }, lesson.id);
+      }) }) : /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("p", { className: "qg-hifz-empty", children: "\u0644\u0627 \u062F\u0631\u0648\u0633 \u0628\u0639\u062F. \u0627\u0628\u062F\u0623 \u062F\u0631\u0633\u064B\u0627 \u062C\u062F\u064A\u062F\u064B\u0627 \u0645\u0646 \u0627\u0644\u0623\u0639\u0644\u0649." })
+    ] });
+  }
+  function HifzSession({
+    lesson,
+    items,
+    setLessons,
+    ready,
+    onExit
+  }) {
+    const surahNumber = lesson.s;
+    const [text, setText] = (0, import_react36.useState)(() => cachedSurahText(surahNumber));
+    const total = lesson.b - lesson.a + 1;
+    const rows = text ?? [];
+    const shown = Math.min(lesson.shown, total);
+    const pos = Math.min(shown, total - 1);
+    const [mode, setMode] = (0, import_react36.useState)(() => getAsr() ? "listen" : "reveal");
+    const [listening, setListening] = (0, import_react36.useState)(false);
+    const [states, setStates] = (0, import_react36.useState)([]);
+    const [note, setNote] = (0, import_react36.useState)("");
+    const alignerRef = (0, import_react36.useRef)(null);
+    const cursorRef = (0, import_react36.useRef)(0);
+    const asrRef = (0, import_react36.useRef)(null);
+    (0, import_react36.useEffect)(() => {
+      const cached = cachedSurahText(surahNumber);
+      if (cached) {
+        setText(cached);
+        return;
+      }
+      let alive = true;
+      void loadSurahText(surahNumber).then((loaded) => {
+        if (alive) setText(loaded);
+      });
+      return () => {
+        alive = false;
+      };
+    }, [surahNumber]);
+    const body = rows[lesson.a + pos - 1] ?? "";
+    const words = (0, import_react36.useMemo)(() => body.split(/\s+/).filter(Boolean), [body]);
+    const wordKey = words.join(" ");
+    (0, import_react36.useEffect)(() => {
+      alignerRef.current = new Aligner(words);
+      cursorRef.current = 0;
+      setStates(words.map(() => "pending"));
+    }, [wordKey]);
+    (0, import_react36.useEffect)(() => () => asrRef.current?.stop(), []);
+    const setShown = (n) => {
+      if (!ready) return;
+      setLessons(
+        items.map(
+          (item) => item.id === lesson.id ? { ...item, shown: Math.max(0, Math.min(total, n)), at: Date.now() } : item
+        )
+      );
+    };
+    const feed = (heard) => {
+      const aligner = alignerRef.current;
+      if (!aligner) return;
+      let changed = false;
+      for (let i = cursorRef.current; i < heard.length; i += 1) {
+        if (aligner.feed(heard[i])) changed = true;
+      }
+      cursorRef.current = heard.length;
+      if (changed) setStates(aligner.result.states);
+    };
+    const startListening = async () => {
+      const asr = getAsr();
+      if (!asr) {
+        setMode("reveal");
+        setNote("\u0627\u0644\u062A\u0633\u0645\u064A\u0639 \u0628\u0627\u0644\u0635\u0648\u062A \u063A\u064A\u0631 \u0645\u062A\u0627\u062D \u0639\u0644\u0649 \u0647\u0630\u0627 \u0627\u0644\u0645\u062A\u0635\u0641\u062D.");
+        return;
+      }
+      asrRef.current = asr;
+      alignerRef.current = new Aligner(words);
+      cursorRef.current = 0;
+      setStates(words.map(() => "pending"));
+      setNote("");
+      setListening(true);
+      try {
+        await asr.start(
+          {
+            onPartial: (stream) => feed(stream.words),
+            onFinal: (stream) => feed(stream.words),
+            onError: (code) => {
+              setListening(false);
+              if (code === "not-allowed" || code === "service-not-allowed") setNote("\u0644\u0645 \u064A\u064F\u0633\u0645\u062D \u0628\u0627\u0633\u062A\u062E\u062F\u0627\u0645 \u0627\u0644\u0645\u064A\u0643\u0631\u0648\u0641\u0648\u0646.");
+              else if (code === "network") setNote("\u0627\u0644\u062A\u0639\u0631\u0651\u0641 \u0627\u0644\u0635\u0648\u062A\u064A \u064A\u062D\u062A\u0627\u062C \u0625\u0646\u062A\u0631\u0646\u062A. \u0627\u0633\u062A\u062E\u062F\u0645 \u0627\u0644\u0643\u0634\u0641 \u0627\u0644\u064A\u062F\u0648\u064A.");
+              else if (code === "no-speech") setNote("\u0644\u0645 \u0623\u0633\u0645\u0639 \u0635\u0648\u062A\u064B\u0627. \u0623\u0639\u062F \u0627\u0644\u0645\u062D\u0627\u0648\u0644\u0629.");
+              else setNote("\u062A\u0639\u0630\u0651\u0631 \u0627\u0644\u062A\u0639\u0631\u0651\u0641 \u0639\u0644\u0649 \u0627\u0644\u0635\u0648\u062A. \u0627\u0633\u062A\u062E\u062F\u0645 \u0627\u0644\u0643\u0634\u0641 \u0627\u0644\u064A\u062F\u0648\u064A.");
+            },
+            onEnd: () => setListening(false)
+          },
+          "ar-SA"
+        );
+      } catch {
+        setListening(false);
+        setNote("\u062A\u0639\u0630\u0651\u0631 \u062A\u0634\u063A\u064A\u0644 \u0627\u0644\u0645\u064A\u0643\u0631\u0648\u0641\u0648\u0646.");
+      }
+    };
+    const stopListening = () => {
+      asrRef.current?.stop();
+      setListening(false);
+    };
+    const advance2 = () => {
+      stopListening();
+      setShown(shown + 1);
+    };
+    const hits = states.filter((state) => state === "hit").length;
+    const missed = states.filter((state) => state === "missed").length;
+    const complete = states.length > 0 && hits === states.length;
+    return /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)("div", { className: "qg-view", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("button", { type: "button", className: "qg-back", onClick: onExit, children: "\u2039 \u0627\u0644\u062D\u0641\u0638" }),
+      /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)("div", { className: "qg-hero", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)("h1", { className: "qg-h1", children: [
+          "\u0633\u0648\u0631\u0629 ",
+          surahByNumber(lesson.s)?.name
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)("p", { className: "qg-hero-sub", children: [
+          "\u0627\u0644\u0622\u064A\u0627\u062A ",
+          arNum(lesson.a),
+          "\u2013",
+          arNum(lesson.b),
+          " \xB7 \u062A\u0645 ",
+          arNum(shown),
+          " \u0645\u0646 ",
+          arNum(total),
+          mode === "listen" && words.length ? ` \xB7 \u0623\u0635\u0628\u062A ${arNum(hits)} \u0645\u0646 ${arNum(words.length)}` : ""
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(Ornament4, {})
+      ] }),
+      mode === "listen" ? /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)(import_jsx_runtime31.Fragment, { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("div", { className: "qg-hifz-ayahs", children: /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)("div", { className: "qg-hifz-ayah is-open", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("span", { className: "qg-hifz-num is-static", children: arNum(lesson.a + pos) }),
+          /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("p", { className: "qg-ayah", children: /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("span", { className: "qg-ayah-text", children: words.map((word, index) => /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)("span", { className: `qg-word is-${states[index] ?? "pending"}`, children: [
+            word,
+            " "
+          ] }, `${index}-${word}`)) }) })
+        ] }) }),
+        /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)("div", { className: `qg-hifz-live${listening ? " is-on" : ""}`, children: [
+          /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("span", { className: "qg-hifz-dot" }),
+          /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("span", { children: listening ? "\u064A\u0633\u0645\u0639 \u0627\u0644\u0622\u0646\u2026 \u0627\u0642\u0631\u0623 \u0628\u0627\u0644\u0635\u0648\u062A" : complete ? "\u0623\u062A\u0645\u0645\u062A \u0627\u0644\u0622\u064A\u0629" : "\u0627\u0644\u062A\u0633\u0645\u064A\u0639 \u0628\u0627\u0644\u0635\u0648\u062A" })
+        ] }),
+        note ? /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("p", { className: "qg-hifz-note", children: note }) : null,
+        /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)("div", { className: "qg-hifz-actions", children: [
+          listening ? /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("button", { type: "button", className: "qg-hifz-start is-live", onClick: stopListening, children: "\u0623\u0648\u0642\u0641 \u0627\u0644\u062A\u0633\u0645\u064A\u0639" }) : /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("button", { type: "button", className: "qg-hifz-start", onClick: startListening, children: hits || missed ? "\u0623\u0639\u062F \u0627\u0644\u062A\u0633\u0645\u064A\u0639" : "\u0627\u0628\u062F\u0623 \u0627\u0644\u062A\u0633\u0645\u064A\u0639" }),
+          /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("button", { type: "button", className: "qg-hifz-ghost", onClick: advance2, disabled: pos + 1 >= total && complete, children: "\u0627\u0644\u0622\u064A\u0629 \u0627\u0644\u062A\u0627\u0644\u064A\u0629" })
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("button", { type: "button", className: "qg-hifz-switch", onClick: () => {
+          stopListening();
+          setMode("reveal");
+        }, children: "\u0627\u0644\u062A\u0633\u0645\u064A\u0639 \u0628\u0627\u0644\u0643\u0634\u0641 \u0627\u0644\u064A\u062F\u0648\u064A" })
+      ] }) : /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)(import_jsx_runtime31.Fragment, { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("div", { className: "qg-hifz-ayahs", children: Array.from({ length: total }, (_2, i) => {
+          const num = lesson.a + i;
+          const row = rows[num - 1] ?? "";
+          const open = i < shown;
+          return /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)("div", { className: `qg-hifz-ayah${open ? " is-open" : ""}`, children: [
+            /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(
+              "button",
+              {
+                type: "button",
+                className: "qg-hifz-num",
+                onClick: () => setShown(open ? i : i + 1),
+                "aria-label": open ? "\u0623\u062E\u0641\u0650 \u0627\u0644\u0622\u064A\u0629" : "\u0623\u0638\u0647\u0631 \u0627\u0644\u0622\u064A\u0629",
+                children: arNum(num)
+              }
+            ),
+            open ? /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("p", { className: "qg-ayah", children: /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("span", { className: "qg-ayah-text", children: row }) }) : /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("button", { type: "button", className: "qg-hifz-hide", onClick: () => setShown(i + 1), children: "\u0627\u0636\u063A\u0637 \u0644\u0644\u0643\u0634\u0641" })
+          ] }, num);
+        }) }),
+        /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)("div", { className: "qg-hifz-actions", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("button", { type: "button", className: "qg-hifz-start", onClick: () => setShown(shown + 1), disabled: shown >= total, children: shown >= total ? "\u062A\u0645 \u0627\u0644\u062A\u0633\u0645\u064A\u0639" : "\u0627\u0644\u0622\u064A\u0629 \u0627\u0644\u062A\u0627\u0644\u064A\u0629" }),
+          /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("button", { type: "button", className: "qg-hifz-ghost", onClick: () => setShown(0), children: "\u0623\u0639\u062F \u0645\u0646 \u0627\u0644\u0628\u062F\u0627\u064A\u0629" })
+        ] }),
+        getAsr() ? /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("button", { type: "button", className: "qg-hifz-switch", onClick: () => setMode("listen"), children: "\u0627\u0644\u062A\u0633\u0645\u064A\u0639 \u0628\u0627\u0644\u0635\u0648\u062A" }) : null
+      ] })
+    ] });
   }
   function WirdPage() {
     const [state, setWird] = useWird();
@@ -15698,6 +16106,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     if (segments[0] === "qibla") return /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(Qibla, {});
     if (segments[0] === "prayer") return /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(Prayer, {});
     if (segments[0] === "wird") return /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(WirdPage, {});
+    if (segments[0] === "hifz") return /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(HifzPage, {});
     if (segments[0] === "bukhari") return /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(CollectionScreen, { collection: COLLECTIONS.bukhari });
     if (segments[0] === "muslim") return /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(CollectionScreen, { collection: COLLECTIONS.muslim });
     if (segments[0] === "tirmidhi") return /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(CollectionScreen, { collection: COLLECTIONS.tirmidhi });
