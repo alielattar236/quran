@@ -15905,8 +15905,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     if (hour >= 17 && hour < 22) return "\u0645\u0633\u0627\u0621 \u0627\u0644\u062E\u064A\u0631\u060C \u0637\u0627\u0628 \u0633\u0645\u0639\u0643 \u0644\u062A\u0644\u0627\u0648\u0629 \u0647\u0627\u062F\u0626\u0629.";
     return "\u0637\u0627\u0628 \u0644\u064A\u0644\u0643\u060C \u0648\u0642\u0631\u0627\u0621\u0629\u064C \u0647\u0627\u062F\u0626\u0629 \u062A\u064F\u0637\u0645\u0626\u0646 \u0627\u0644\u0642\u0644\u0628.";
   }
-  var IconStar4 = () => /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("svg", { viewBox: "0 0 24 24", width: "15", height: "15", "aria-hidden": "true", children: /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("path", { d: "M12 3.4l1.9 5.7 5.7 1.9-5.7 1.9L12 18.6l-1.9-5.7L4.4 11l5.7-1.9z", fill: "none", stroke: "currentColor", strokeWidth: "1.1", strokeLinejoin: "round" }) });
-  var WELCOME_CLIP = "welcome-ar-v3.mp3";
+  var WELCOME_CLIP = "welcome-ar-v4.mp3";
   var WELCOME_CLIP_READY = true;
   function Greeting() {
     const player = usePlayer();
@@ -15986,7 +15985,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
             setMode("clip");
             return;
           }
-          if (playDevice()) {
+          if (false) {
             setMode("device");
             return;
           }
@@ -16030,13 +16029,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     (0, import_react36.useEffect)(() => {
       if (mode === "text" && voice2) setMode("device");
     }, [mode, voice2]);
-    return /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)("section", { className: "qg-greet", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("span", { className: "qg-greet-mark", "aria-hidden": "true", children: /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(IconStar4, {}) }),
-      /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)("span", { className: "qg-greet-text", children: [
-        "\u062A\u0631\u062D\u064A\u0628 \u0635\u0648\u062A\u064A",
-        mode === "text" ? /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("span", { className: "qg-greet-sub", children: text }) : null
-      ] })
-    ] });
+    return null;
   }
   function Browse({ marked }) {
     const [filter, setFilter] = (0, import_react36.useState)("all");
