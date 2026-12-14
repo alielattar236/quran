@@ -13520,12 +13520,15 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       }
       if (handlerRef.current) return;
       const handler = (event) => {
-        eventSeenRef.current = true;
-        if (silenceRef.current !== null) {
-          window.clearTimeout(silenceRef.current);
-          silenceRef.current = null;
-        }
         const detail = event;
+        const usable = typeof detail.webkitCompassHeading === "number" && Number.isFinite(detail.webkitCompassHeading) || typeof detail.alpha === "number" && Number.isFinite(detail.alpha);
+        if (usable) {
+          eventSeenRef.current = true;
+          if (silenceRef.current !== null) {
+            window.clearTimeout(silenceRef.current);
+            silenceRef.current = null;
+          }
+        }
         if (typeof detail.webkitCompassHeading === "number" && Number.isFinite(detail.webkitCompassHeading)) {
           absorb(
             wrap(detail.webkitCompassHeading),
