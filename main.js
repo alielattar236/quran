@@ -13443,6 +13443,8 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     const targetRef = (0, import_react32.useRef)(null);
     const shownRef = (0, import_react32.useRef)(null);
     const degRef = (0, import_react32.useRef)(null);
+    const tickRef = (0, import_react32.useRef)(null);
+    const lastTickRef = (0, import_react32.useRef)(0);
     const dirRef = (0, import_react32.useRef)(null);
     (0, import_react32.useEffect)(() => {
       calibRef.current = calib;
@@ -13491,6 +13493,24 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
         { enableHighAccuracy: true, timeout: 15e3, maximumAge: 0 }
       );
     };
+    const playTick = () => {
+      if (typeof document !== "undefined" && document.visibilityState !== "visible") return;
+      const now = performance.now();
+      if (now - lastTickRef.current < 150) return;
+      lastTickRef.current = now;
+      let audio = tickRef.current;
+      if (!audio) {
+        audio = new Audio("compass-tick.mp3");
+        audio.preload = "auto";
+        audio.volume = 0.18;
+        tickRef.current = audio;
+      }
+      try {
+        audio.currentTime = 0;
+        void audio.play().catch(() => void 0);
+      } catch {
+      }
+    };
     const absorb = (value, absolute, acc) => {
       setSource(absolute ? "absolute" : "relative");
       if (!absolute) {
@@ -13514,6 +13534,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
         state.cos = state.cos * (1 - weight) + cos * weight;
       }
       const smoothed = wrap(Math.atan2(state.sin, state.cos) * 180 / Math.PI);
+      if (Math.abs((smoothed - (rawHeading ?? smoothed) + 540) % 360 - 180) >= 1) playTick();
       setRawHeading(smoothed);
       setAccuracy(acc);
       headingRef.current = { value: wrap(smoothed - calibRef.current), at: performance.now() };
