@@ -13417,6 +13417,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
   // src/Qibla.tsx
   var import_jsx_runtime27 = __toESM(require_jsx_runtime());
   var ALIGN_DEG = 5;
+  var ASSET_VERSION = "87";
   var ALIGN_HOLD_MS = 700;
   var REARM_DEG = 14;
   var SMOOTH = 0.18;
@@ -13467,6 +13468,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     const tickRef = (0, import_react32.useRef)(null);
     const lastTickRef = (0, import_react32.useRef)(0);
     const lastHeardRef = (0, import_react32.useRef)(null);
+    const absoluteTypeAtRef = (0, import_react32.useRef)(0);
     const dirRef = (0, import_react32.useRef)(null);
     (0, import_react32.useEffect)(() => {
       calibRef.current = calib;
@@ -13522,7 +13524,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       lastTickRef.current = now;
       let audio = tickRef.current;
       if (!audio) {
-        audio = new Audio("compass-tick.mp3");
+        audio = new Audio(`compass-tick.mp3?v=${ASSET_VERSION}`);
         audio.preload = "auto";
         audio.volume = 0.18;
         tickRef.current = audio;
@@ -13590,6 +13592,11 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       }
       const handler = (event) => {
         const detail = event;
+        if (event.type === "deviceorientationabsolute") {
+          absoluteTypeAtRef.current = performance.now();
+        } else if (performance.now() - absoluteTypeAtRef.current < 1e3) {
+          return;
+        }
         const iosHeading = typeof detail.webkitCompassHeading === "number" && Number.isFinite(detail.webkitCompassHeading);
         const hasAlpha = typeof detail.alpha === "number" && Number.isFinite(detail.alpha);
         const isAbsolute = iosHeading || detail.absolute === true;
