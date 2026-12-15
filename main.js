@@ -13506,7 +13506,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
   // src/Qibla.tsx
   var import_jsx_runtime27 = __toESM(require_jsx_runtime());
   var ALIGN_DEG = 5;
-  var ASSET_VERSION = "139";
+  var ASSET_VERSION = "140";
   var ALIGN_HOLD_MS = 700;
   var REARM_DEG = 14;
   var SMOOTH = 0.18;
@@ -14728,6 +14728,10 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     "c-18",
     "c-19",
     "c-20",
+    "c-21",
+    "c-22",
+    "c-23",
+    "c-24",
     "h-01",
     "h-02",
     "h-03",
@@ -14923,7 +14927,8 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     "y-21",
     "y-22",
     "y-23",
-    "y-24"
+    "y-24",
+    "z-01"
   ]);
 
   // src/qisas-audio.ts
@@ -15110,7 +15115,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     }, [needed]);
     return text;
   }
-  var STORIES_VERSION = "139";
+  var STORIES_VERSION = "140";
   var storiesCache = null;
   var storiesPromise = null;
   function loadStories() {
