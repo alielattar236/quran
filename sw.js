@@ -1,4 +1,4 @@
-const SHELL_CACHE = 'qg-shell-v122';
+const SHELL_CACHE = 'qg-shell-v123';
 const AUDIO_CACHE = 'qg-audio-v1';
 const SHELL = ['./', 'index.html', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png', 'apple-touch-180.png', 'favicon.ico', 'wordmark-gold.png', 'wordmark-wine.png', 'welcome-ar-v4.mp3'];
 self.addEventListener('install', (event) => {
