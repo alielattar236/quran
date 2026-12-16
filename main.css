@@ -4986,14 +4986,14 @@ button.file-compare-head {
 /* src/style.css */
 @font-face {
   font-family: "Amiri Quran";
-  src: url("https://filerevision-01m9y8vsva3mq2757vgpqaybph.instinctusercontent.com/assets/Z55ER44I.woff2?lease=eyJmIjoiZmlsZS0wMU05UjU3NjJSS01XRzNTMDVEN04zM0JOSiIsInIiOiJmaWxlcmV2aXNpb24tMDFNOVk4VlNWQTNNUTI3NTdWR1BRQVlCUEgiLCJvIjoidXNlci0wMU04NTRGNldXRUJCOE1ZNFdYREFOOUQyMCIsInUiOiJ1c2VyLTAxTTg1NEY2V1dFQkI4TVk0V1hEQU45RDIwIiwibSI6ImxhcmdlLXBheWxvYWRzL3VzZXItMDFNODU0RjZXV0VCQjhNWTRXWERBTjlEMjAvaG9zdGVkLWZpbGUvZmlsZS0wMU05UjU3NjJSS01XRzNTMDVEN04zM0JOSi9kYTE2ZDllZTZmMzZmM2FkODYwYWQ4YTdlOGRhNjU4YWY0ODE2N2RjMWMxMTEyZGZiOTRhMjlkNWY0M2YyNTBjIiwiaSI6MTc5NzM4NjAxMiwiZSI6MTc5NzM4NjA3Mn0.8RnjvwpM7IGSRMjXNkBazNioaTNmFHGGgoFLpuseQHU") format("woff2");
+  src: url("fonts/amiri-quran-arabic.woff2") format("woff2");
   font-weight: 400;
   font-style: normal;
   font-display: swap;
 }
 @font-face {
   font-family: "Cairo Arabic";
-  src: url("https://filerevision-01m9y8vsva3mq2757vgpqaybph.instinctusercontent.com/assets/PWNICP73.woff2?lease=eyJmIjoiZmlsZS0wMU05UjU3NjJSS01XRzNTMDVEN04zM0JOSiIsInIiOiJmaWxlcmV2aXNpb24tMDFNOVk4VlNWQTNNUTI3NTdWR1BRQVlCUEgiLCJvIjoidXNlci0wMU04NTRGNldXRUJCOE1ZNFdYREFOOUQyMCIsInUiOiJ1c2VyLTAxTTg1NEY2V1dFQkI4TVk0V1hEQU45RDIwIiwibSI6ImxhcmdlLXBheWxvYWRzL3VzZXItMDFNODU0RjZXV0VCQjhNWTRXWERBTjlEMjAvaG9zdGVkLWZpbGUvZmlsZS0wMU05UjU3NjJSS01XRzNTMDVEN04zM0JOSi9kYTE2ZDllZTZmMzZmM2FkODYwYWQ4YTdlOGRhNjU4YWY0ODE2N2RjMWMxMTEyZGZiOTRhMjlkNWY0M2YyNTBjIiwiaSI6MTc5NzM4NjAxMiwiZSI6MTc5NzM4NjA3Mn0.8RnjvwpM7IGSRMjXNkBazNioaTNmFHGGgoFLpuseQHU") format("woff2");
+  src: url("fonts/cairo-arabic.woff2") format("woff2");
   font-weight: 400 700;
   font-style: normal;
   font-display: swap;
@@ -8557,20 +8557,3 @@ body {
   color: rgba(243, 232, 234, 0.78);
 }
 /*! tailwindcss v3.4.19 | MIT License | https://tailwindcss.com*/
-
-/* خطوط التطبيق تُخدَم من الريبو نفسه: عناوين استضافة الملفات في الأعلى تنتهي صلاحيتها
-   فيرجع النص إلى خط النظام. القواعد هنا تأتي بعدها فتغلبها. */
-@font-face {
-  font-family: "Amiri Quran";
-  src: url("fonts/amiri-quran-arabic.woff2") format("woff2");
-  font-weight: 400;
-  font-style: normal;
-  font-display: swap;
-}
-@font-face {
-  font-family: "Cairo Arabic";
-  src: url("fonts/cairo-arabic.woff2") format("woff2");
-  font-weight: 400 700;
-  font-style: normal;
-  font-display: swap;
-}
