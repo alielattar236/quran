@@ -13610,7 +13610,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
   // src/Qibla.tsx
   var import_jsx_runtime27 = __toESM(require_jsx_runtime());
   var ALIGN_DEG = 5;
-  var ASSET_VERSION = "194";
+  var ASSET_VERSION = "195";
   var ALIGN_HOLD_MS = 700;
   var REARM_DEG = 14;
   var SMOOTH = 0.18;
@@ -15235,6 +15235,11 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     "sb-zb-04",
     "sb-zb-05",
     "sb-zb-06",
+    "sb-zb-07",
+    "sb-zb-08",
+    "sb-zb-09",
+    "sb-zb-10",
+    "sb-zb-11",
     "un-01",
     "un-02",
     "un-03",
@@ -15479,7 +15484,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     }, [needed]);
     return text;
   }
-  var STORIES_VERSION = "194";
+  var STORIES_VERSION = "195";
   var storiesCache = null;
   var storiesPromise = null;
   function loadStories() {
