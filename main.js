@@ -12492,6 +12492,110 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     return { url: URL.createObjectURL(blob), bytes: blob.size };
   }
 
+  // src/surah-downloads.ts
+  var DOWNLOAD_CACHE = "qg-surah-v1";
+  var DB_NAME = "qg-surah-db";
+  var DB_VERSION = 1;
+  var STORE = "meta";
+  var downloadKey = (reciterId, surah) => `${reciterId}/${surah}`;
+  function openDb() {
+    return new Promise((resolve, reject) => {
+      const request = indexedDB.open(DB_NAME, DB_VERSION);
+      request.onupgradeneeded = () => {
+        const db = request.result;
+        if (!db.objectStoreNames.contains(STORE)) db.createObjectStore(STORE, { keyPath: "key" });
+      };
+      request.onsuccess = () => resolve(request.result);
+      request.onerror = () => reject(request.error);
+    });
+  }
+  async function run(mode, act) {
+    const db = await openDb();
+    try {
+      return await new Promise((resolve, reject) => {
+        const transaction = db.transaction(STORE, mode);
+        const request = act(transaction.objectStore(STORE));
+        request.onsuccess = () => resolve(request.result);
+        request.onerror = () => reject(request.error);
+      });
+    } finally {
+      db.close();
+    }
+  }
+  async function listDownloads() {
+    try {
+      const rows = await run("readonly", (store) => store.getAll()) ?? [];
+      const map = {};
+      for (const row of rows) map[row.key] = row;
+      return map;
+    } catch {
+      return {};
+    }
+  }
+  async function spaceInfo() {
+    try {
+      const estimate = await navigator.storage?.estimate?.();
+      if (!estimate || typeof estimate.quota !== "number") return null;
+      return { usage: estimate.usage ?? 0, quota: estimate.quota };
+    } catch {
+      return null;
+    }
+  }
+  async function persistStorage() {
+    try {
+      return await navigator.storage?.persist?.() ?? false;
+    } catch {
+      return false;
+    }
+  }
+  async function downloadSurah(key, url, options = {}) {
+    const { expectedBytes, onProgress, signal } = options;
+    if (expectedBytes && expectedBytes > 0) {
+      const space = await spaceInfo();
+      if (space) {
+        const free = space.quota - space.usage;
+        if (expectedBytes + 5 * 1024 * 1024 > free) {
+          throw new Error(`space:${free}:${expectedBytes}`);
+        }
+      }
+    }
+    const cache2 = await caches.open(DOWNLOAD_CACHE);
+    const response = await fetch(url, { signal });
+    if (!response.ok || !response.body) throw new Error(`http:${response.status}`);
+    const total = Number(response.headers.get("content-length") || 0) || expectedBytes || 0;
+    const [toCache, toCount] = response.body.tee();
+    const headers = { "Content-Type": "audio/mpeg", "Accept-Ranges": "bytes" };
+    if (total > 0) headers["Content-Length"] = String(total);
+    let received = 0;
+    try {
+      const stored = cache2.put(url, new Response(toCache, { headers }));
+      const reader = toCount.getReader();
+      for (; ; ) {
+        const { done, value } = await reader.read();
+        if (done) break;
+        if (value) {
+          received += value.byteLength;
+          onProgress?.(received, total);
+        }
+      }
+      await stored;
+      if (total > 0 && received !== total) throw new Error(`short:${received}:${total}`);
+    } catch (failure) {
+      await cache2.delete(url).catch(() => false);
+      throw failure;
+    }
+    const meta = { key, url, bytes: received, savedAt: Date.now() };
+    await run("readwrite", (store) => store.put(meta));
+    return meta;
+  }
+  async function deleteSurah(key, url) {
+    const cache2 = await caches.open(DOWNLOAD_CACHE);
+    const freed = await cache2.delete(url).catch(() => false);
+    const before = await run("readonly", (store) => store.get(key)).catch(() => void 0);
+    await run("readwrite", (store) => store.delete(key)).catch(() => void 0);
+    return freed && before ? before.bytes : 0;
+  }
+
   // src/store.ts
   var import_react30 = __toESM(require_react());
   var memory = /* @__PURE__ */ new Map();
@@ -18135,6 +18239,74 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     const [sizes, setSizes] = (0, import_react37.useState)({});
     const [pending, setPending] = (0, import_react37.useState)(false);
     const [started, setStarted] = (0, import_react37.useState)(false);
+    const [downloads, setDownloads] = (0, import_react37.useState)({});
+    const [progress, setProgress] = (0, import_react37.useState)({});
+    const [space, setSpace] = (0, import_react37.useState)(null);
+    const [note, setNote] = (0, import_react37.useState)(null);
+    const [busy, setBusy] = (0, import_react37.useState)(null);
+    const [canStore] = (0, import_react37.useState)(() => {
+      try {
+        return typeof window !== "undefined" && !!window.caches;
+      } catch {
+        return false;
+      }
+    });
+    const refreshDownloads = (0, import_react37.useCallback)(async () => {
+      setDownloads(await listDownloads());
+      setSpace(await spaceInfo());
+    }, []);
+    (0, import_react37.useEffect)(() => {
+      void refreshDownloads();
+    }, [refreshDownloads]);
+    const startDownload = (0, import_react37.useCallback)(
+      async (n) => {
+        const name = surahByNumber(n)?.name ?? "";
+        const expected = typeof sizes[n] === "number" ? sizes[n] : null;
+        const available = space ? space.quota - space.usage : null;
+        if (expected && available !== null && expected + 5 * 1024 * 1024 > available) {
+          setNote(
+            `\u0645\u0633\u0627\u062D\u0629 \u0627\u0644\u062C\u0647\u0627\u0632 \u0645\u0634 \u0643\u0641\u0627\u064A\u0629 \u0644\u0633\u0648\u0631\u0629 ${name}: \u0645\u062D\u062A\u0627\u062C\u0629 ${arNum(megabytes(expected))} \u0645\u064A\u062C\u0627 \u0648\u0627\u0644\u0645\u062A\u0627\u062D ${arNum(
+              megabytes(available)
+            )} \u0645\u064A\u062C\u0627. \u0627\u0645\u0633\u062D \u0633\u0648\u0631\u0629 \u0645\u0646\u0632\u0651\u0644\u0629 \u0623\u0648 \u0641\u0636\u0651\u064A \u0645\u0633\u0627\u062D\u0629\u060C \u0648\u0627\u0644\u062A\u0646\u0632\u064A\u0644 \u0645\u0627 \u0628\u062F\u0623\u0634.`
+          );
+          return;
+        }
+        setNote(null);
+        setBusy(n);
+        await persistStorage();
+        try {
+          await downloadSurah(downloadKey(reciter.id, n), audioUrl(reciter, n), {
+            expectedBytes: expected,
+            onProgress: (received, total2) => setProgress((prev) => ({ ...prev, [n]: { received, total: total2 || expected || 0 } }))
+          });
+          await refreshDownloads();
+        } catch (failure) {
+          const message = String(failure?.message || "");
+          if (message.startsWith("space:")) setNote("\u0645\u0633\u0627\u062D\u0629 \u0627\u0644\u062C\u0647\u0627\u0632 \u0645\u0634 \u0643\u0641\u0627\u064A\u0629\u060C \u0648\u0627\u0644\u062A\u0646\u0632\u064A\u0644 \u0645\u0627 \u0628\u062F\u0623\u0634.");
+          else if (failure?.name === "AbortError") setNote("\u0627\u062A\u0644\u063A\u0649 \u0627\u0644\u062A\u0646\u0632\u064A\u0644\u060C \u0648\u0645\u0627 \u0627\u062A\u062D\u0641\u0638\u0634 \u0645\u0646\u0647 \u062D\u0627\u062C\u0629.");
+          else setNote(`\u062A\u0639\u0630\u0651\u0631 \u062A\u0646\u0632\u064A\u0644 \u0633\u0648\u0631\u0629 ${name}. \u0623\u0639\u062F \u0627\u0644\u0645\u062D\u0627\u0648\u0644\u0629 \u0639\u0646\u062F \u0639\u0648\u062F\u0629 \u0627\u0644\u0627\u062A\u0635\u0627\u0644.`);
+        } finally {
+          setBusy(null);
+          setProgress((prev) => {
+            const next = { ...prev };
+            delete next[n];
+            return next;
+          });
+        }
+      },
+      [reciter.id, sizes, space, refreshDownloads]
+    );
+    const removeDownload = (0, import_react37.useCallback)(
+      async (n) => {
+        setNote(null);
+        await deleteSurah(downloadKey(reciter.id, n), audioUrl(reciter, n));
+        await refreshDownloads();
+      },
+      [reciter.id, refreshDownloads]
+    );
+    const mine = Object.values(downloads).filter((row) => row.key.startsWith(`${reciter.id}/`));
+    const savedBytes = mine.reduce((sum, row) => sum + row.bytes, 0);
+    const savedCount = mine.length;
     (0, import_react37.useEffect)(() => {
       if (!started) return;
       let cancelled = false;
@@ -18178,6 +18350,9 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
         started ? /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(Link, { className: "qg-total-link", to: "/reciters", children: "\u062A\u063A\u064A\u064A\u0631 \u0627\u0644\u0642\u0627\u0631\u0626" }) : /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("button", { type: "button", className: "qg-total-link", onClick: () => setStarted(true), children: "\u0627\u062D\u0633\u0628 \u0627\u0644\u0623\u062D\u062C\u0627\u0645" })
       ] }),
       /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(NowPlaying, {}),
+      savedCount ? /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("p", { className: "qg-note qg-note-center", children: `\u0645\u0646\u0632\u0651\u0644 \u0639\u0644\u0649 \u0627\u0644\u062C\u0647\u0627\u0632: ${arNum(megabytes(savedBytes))} \u0645\u064A\u062C\u0627 \u0641\u064A ${surahWord(savedCount)}${space ? ` \xB7 \u0627\u0644\u0645\u062A\u0627\u062D ${arNum(megabytes(space.quota - space.usage))} \u0645\u064A\u062C\u0627` : ""}` }) : space ? /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("p", { className: "qg-note qg-note-center", children: `\u0627\u0644\u0645\u062A\u0627\u062D \u0639\u0644\u0649 \u0627\u0644\u062C\u0647\u0627\u0632 ${arNum(megabytes(space.quota - space.usage))} \u0645\u064A\u062C\u0627 \xB7 \u0646\u0632\u0651\u0644 \u0627\u0644\u0633\u0648\u0631\u0629 \u0644\u062A\u0633\u0645\u0639\u0647\u0627 \u0628\u0644\u0627 \u0625\u0646\u062A\u0631\u0646\u062A.` }) : null,
+      !canStore ? /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("p", { className: "qg-note qg-note-center", children: "\u0627\u0644\u062A\u0646\u0632\u064A\u0644 \u0644\u0644\u0627\u0633\u062A\u0645\u0627\u0639 \u0628\u0644\u0627 \u0625\u0646\u062A\u0631\u0646\u062A \u0645\u062A\u0627\u062D \u0641\u064A \u0646\u0633\u062E\u0629 \u0627\u0644\u0645\u0648\u0642\u0639\u060C \u0648\u0627\u0644\u0646\u0633\u062E\u0629 \u0627\u0644\u0645\u0636\u0645\u0651\u0646\u0629 \u0647\u0646\u0627 \u0645\u0627\u0628\u062A\u0633\u0645\u062D\u0634 \u0628\u0627\u0644\u062A\u062E\u0632\u064A\u0646." }) : null,
+      note ? /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("p", { className: "qg-note qg-note-center", children: note }) : null,
       player.previewBytes !== null ? /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("p", { className: "qg-note qg-note-center", children: [
         "\u0627\u0644\u0645\u0639\u0627\u064A\u0646\u0629 \u0646\u0632\u0651\u0644\u062A ",
         arNum(Math.round(player.previewBytes / 1024)),
@@ -18208,10 +18383,34 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
                 "\u0663\u0660 \u062B\u0627\u0646\u064A\u0629"
               ]
             }
+          ),
+          !canStore ? null : downloads[downloadKey(reciter.id, n)] ? /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(
+            "button",
+            {
+              type: "button",
+              className: "qg-prev qg-prev-saved",
+              onClick: () => void removeDownload(n),
+              "aria-label": `\u0627\u0645\u0633\u062D \u062A\u0646\u0632\u064A\u0644 \u0633\u0648\u0631\u0629 ${surah?.name} \u0645\u0646 \u0627\u0644\u062C\u0647\u0627\u0632`,
+              children: "\u0645\u0646\u0632\u0651\u0644\u0629 \xB7 \u0627\u0645\u0633\u062D"
+            }
+          ) : /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(
+            "button",
+            {
+              type: "button",
+              className: "qg-prev",
+              onClick: () => void startDownload(n),
+              disabled: busy === n,
+              "aria-label": `\u0646\u0632\u0651\u0644 \u0633\u0648\u0631\u0629 ${surah?.name} \u0644\u0644\u0627\u0633\u062A\u0645\u0627\u0639 \u0628\u0644\u0627 \u0625\u0646\u062A\u0631\u0646\u062A`,
+              children: busy === n ? `${arNum(
+                Math.round(
+                  (progress[n]?.received ?? 0) / Math.max(1, progress[n]?.total ?? 1) * 100
+                )
+              )}\u066A` : "\u0646\u0632\u0651\u0644"
+            }
           )
         ] }, n);
       }) }),
-      /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("p", { className: "qg-note", children: "\u062A\u0646\u0632\u0651\u0644 \u0627\u0644\u0645\u0639\u0627\u064A\u0646\u0629 \u0646\u062D\u0648 \u0664\u0668\u0660 \u0643\u064A\u0644\u0648\u0628\u0627\u064A\u062A \u0645\u0646 \u0623\u0648\u0644 \u0627\u0644\u0633\u0648\u0631\u0629 \u0641\u0642\u0637\u060C \u0648\u062A\u062A\u0648\u0642\u0641 \u0628\u0639\u062F \u0663\u0660 \u062B\u0627\u0646\u064A\u0629. \u062A\u064F\u0646\u0632\u064E\u0651\u0644 \u0627\u0644\u0633\u0648\u0631\u0629 \u0643\u0627\u0645\u0644\u0629 \u0639\u0646\u062F \u062A\u0634\u063A\u064A\u0644\u0647\u0627 \u0645\u0646 \u0635\u0641\u062D\u0629 \u0627\u0644\u0642\u0631\u0627\u0621\u0629\u060C \u0648\u0627\u0644\u062A\u0644\u0627\u0648\u0629 \u062A\u062D\u062A\u0627\u062C \u0625\u0646\u062A\u0631\u0646\u062A." })
+      /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("p", { className: "qg-note", children: "\u062A\u0646\u0632\u0651\u0644 \u0627\u0644\u0645\u0639\u0627\u064A\u0646\u0629 \u0646\u062D\u0648 \u0664\u0668\u0660 \u0643\u064A\u0644\u0648\u0628\u0627\u064A\u062A \u0645\u0646 \u0623\u0648\u0644 \u0627\u0644\u0633\u0648\u0631\u0629 \u0641\u0642\u0637\u060C \u0648\u062A\u062A\u0648\u0642\u0641 \u0628\u0639\u062F \u0663\u0660 \u062B\u0627\u0646\u064A\u0629. \u0648\u0632\u0631\u0627\u0631 \xAB\u0646\u0632\u0651\u0644\xBB \u064A\u062D\u0641\u0638 \u0627\u0644\u0633\u0648\u0631\u0629 \u0643\u0627\u0645\u0644\u0629 \u0639\u0644\u0649 \u0627\u0644\u062C\u0647\u0627\u0632 \u0628\u062D\u062C\u0645\u0647\u0627 \u0627\u0644\u0638\u0627\u0647\u0631 \u062C\u0646\u0628 \u0627\u0644\u0627\u0633\u0645\u060C \u0641\u062A\u0634\u062A\u063A\u0644 \u0628\u0644\u0627 \u0625\u0646\u062A\u0631\u0646\u062A\u060C \u0648\xAB\u0627\u0645\u0633\u062D\xBB \u064A\u0631\u062C\u0651\u0639 \u0627\u0644\u0645\u0633\u0627\u062D\u0629." })
     ] });
   }
   function greetingText() {
